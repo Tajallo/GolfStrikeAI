@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [5.6.0] - 2026-10-26
+### Added & Workspace Reorganization
+- **Landing Page Oficial de GolfStrike AI (`landing.html`)**: Web de presentación y marketing de alta conversión con diseño dark mode premium, tipografías Google Fonts (Outfit & Inter), maqueta interactiva de iPhone con telemetría en tiempo real, desglose de los 5 pilares, tabla comparativa contra TrackMan y Golfboy, planes de precios y FAQ.
+- **Acceso Bidireccional App ⇄ Landing**: Botón directo `🌐 Web Oficial` en la cabecera de la aplicación y botón `⚡ Abrir App` en la landing page.
+- **Reorganización Estructural del Workspace**: Limpieza de 63 archivos dispersos en la raíz en 4 carpetas organizadas:
+  - `swings_and_media/`: Vídeos, grabaciones de swings (.mov, .mp4) y capturas.
+  - `tools_and_scripts/`: Scripts Python de automatización y mantenimiento.
+  - `archive_legacy/`: Archivos históricos de versiones anteriores (v3.x, v4.x).
+  - `GolfAnalyzer/`: Núcleo central del repositorio Git.
+
 ## [5.5.0] - 2026-10-26
 ### Rebranded to GolfStrike AI
 - **Rebautizo Oficial de Marca ("GolfStrike AI")**: Actualización unificada del nombre e identidad visual en toda la aplicación, títulos HTML, metadatos PWA, cabecera de la app, tarjetas sociales, mensajes de bienvenida y almacenamiento de perfil.
