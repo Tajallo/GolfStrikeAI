@@ -76,20 +76,84 @@ h2{font-size:13px;color:var(--mu);text-transform:uppercase;letter-spacing:1px;ma
 </header>
 
 <section class="card">
- <label class="drop">📹 Elegir vídeo del swing (1 swing por vídeo)<input id="file" type="file" accept="video/*" hidden></label>
+ <!-- Smart Unified Dropzone (1 or 2 videos simultaneously) -->
+ <div id="wrap-smart-drop">
+  <label class="drop" id="drop-main" style="padding:20px 14px;border:2px dashed var(--ok);border-radius:12px;background:linear-gradient(135deg,rgba(0,230,164,0.05),rgba(0,209,255,0.05));cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;transition:all .2s">
+   <span style="font-size:32px">📹📹</span>
+   <b id="drop-main-title" style="font-size:15px;color:#f8fafc;letter-spacing:0.3px">Toca aquí para elegir tu(s) swing(s)</b>
+   <span id="drop-main-desc" style="font-size:12px;color:var(--mu);line-height:1.4;max-width:320px">
+    Puedes seleccionar <b>1 vídeo</b> o <b>los 2 vídeos a la vez</b> (Frente y Atrás grabados con 2 móviles)
+   </span>
+   <input id="file" type="file" accept="video/*" multiple hidden onchange="handleSmartUpload(this.files)">
+  </label>
+ </div>
+
+ <!-- Dual Videos Detected Preview Card -->
+ <div id="dual-selected-card" hidden style="background:#0b111d;border:1px solid #1e293b;border-radius:10px;padding:12px;margin:10px 0;animation:fadeIn .25s ease">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+   <span style="font-size:12px;color:var(--ok);font-weight:700;display:flex;align-items:center;gap:5px">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    2 VÍDEOS DETECTADOS (MODO DUAL)
+   </span>
+   <button type="button" onclick="swapDualFiles()" style="font-size:11px;background:#1b2438;border:1px solid #334155;color:#f8fafc;padding:5px 9px;border-radius:6px;cursor:pointer;font-weight:600;display:flex;align-items:center;gap:4px">
+    ⇄ Invertir Frente/Atrás
+   </button>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+   <div style="background:#080d17;padding:8px 10px;border-radius:8px;border-left:3.5px solid var(--ok)">
+    <small style="color:var(--ok);font-size:10px;font-weight:700;display:block">👤 CÁMARA FRENTE (Face-on)</small>
+    <div id="dual-label-face" style="color:#f8fafc;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">--</div>
+   </div>
+   <div style="background:#080d17;padding:8px 10px;border-radius:8px;border-left:3.5px solid var(--lead)">
+    <small style="color:var(--lead);font-size:10px;font-weight:700;display:block">🏌️ CÁMARA ATRÁS (DTL)</small>
+    <div id="dual-label-dtl" style="color:#f8fafc;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">--</div>
+   </div>
+  </div>
+  <div style="display:flex;justify-content:flex-end;margin-top:6px">
+   <button type="button" onclick="resetUpload()" style="background:none;border:none;color:var(--mu);font-size:11px;cursor:pointer;text-decoration:underline">✕ Elegir otros vídeos</button>
+  </div>
+ </div>
+
+ <!-- Collapsible Manual 1-by-1 upload (optional for advanced users) -->
+ <details style="margin:8px 0;font-size:11px;color:var(--mu)">
+  <summary style="cursor:pointer;user-select:none;color:var(--mu)">¿Prefieres elegirlos uno a uno por separado?</summary>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
+   <label class="drop" id="drop-face" style="padding:10px 8px;border-color:rgba(0,230,164,0.4);background:rgba(0,230,164,0.03);cursor:pointer;text-align:center">
+    <span style="font-size:18px">👤</span>
+    <b style="display:block;color:var(--ok);font-size:11px;margin:2px 0">1. Cámara Frente</b>
+    <span id="name-face" style="display:block;color:var(--mu);font-size:10px;word-break:break-all">Toca para elegir</span>
+    <input id="file-face" type="file" accept="video/*" hidden onchange="onDualFilePick('face', this)">
+   </label>
+   <label class="drop" id="drop-dtl" style="padding:10px 8px;border-color:rgba(0,209,255,0.4);background:rgba(0,209,255,0.03);cursor:pointer;text-align:center">
+    <span style="font-size:18px">🏌️</span>
+    <b style="display:block;color:var(--lead);font-size:11px;margin:2px 0">2. Cámara Atrás</b>
+    <span id="name-dtl" style="display:block;color:var(--mu);font-size:10px;word-break:break-all">Toca para elegir</span>
+    <input id="file-dtl" type="file" accept="video/*" hidden onchange="onDualFilePick('dtl', this)">
+   </label>
+  </div>
+ </details>
+
  <div class="row">
   <label>Mano<select id="hand" onchange="onHandChange()"><option value="L" selected>Zurdo</option><option value="R">Diestro</option></select></label>
-  <label>Cámara<select id="view"><option value="auto" selected>Auto (detectar)</option><option value="dtl">Desde atrás (DTL)</option><option value="face">De frente (face-on)</option></select></label>
+  <label id="lbl-camera">Cámara<select id="view"><option value="auto" selected>Auto (detectar)</option><option value="dtl">Desde atrás (DTL)</option><option value="face">De frente (face-on)</option></select></label>
   <label>Palo<input id="club" type="text" maxlength="4" placeholder="8" value="8" onchange="recalcFlight()"></label>
  </div>
- <div style="display:flex;justify-content:space-between;align-items:center;margin:-2px 0 10px">
+ 
+ <div style="display:flex;justify-content:space-between;align-items:center;margin:-2px 0 10px;flex-wrap:wrap;gap:8px">
   <button type="button" onclick="openFramingGuideModal()" style="background:none;border:none;color:var(--lead);font-size:12px;padding:2px 0;cursor:pointer;display:flex;align-items:center;gap:5px;font-weight:500">
-   📷 Ver guía de encuadre correcto (DTL vs Frente)
+   📷 Ver guía de encuadre (DTL vs Frente)
+  </button>
+  <button type="button" onclick="openTwoPhonesHelpModal()" style="background:none;border:none;color:var(--ok);font-size:12px;padding:2px 0;cursor:pointer;display:flex;align-items:center;gap:5px;font-weight:600">
+   📱 ¿Cómo grabar con 2 móviles a la vez?
   </button>
  </div>
 
- <label style="flex-direction:row;align-items:center;gap:6px;margin:8px 0 10px"><input type="checkbox" id="sim" onchange="renderDual()"> Las dos cámaras grabaron los mismos swings a la vez</label>
+ <label id="lbl-sim" style="flex-direction:row;align-items:center;gap:6px;margin:8px 0 10px"><input type="checkbox" id="sim" onchange="renderDual()"> Las dos cámaras grabaron los mismos swings a la vez</label>
+ 
+ <!-- Action Buttons -->
  <button id="go" class="main" disabled onclick="analyze()">Analizar swing</button>
+ <button id="go-dual" class="main" hidden disabled onclick="analyzeDual()" style="background:linear-gradient(135deg,#00e6a4,#00d1ff);color:#06120d;font-weight:800;font-size:15px;box-shadow:0 4px 18px rgba(0,230,164,0.35)">⚡ Analizar las 2 Cámaras a la vez (Dual 3D)</button>
+
  <div class="pb"><i id="bar"></i></div><p id="st"></p>
 </section>
 
@@ -247,6 +311,10 @@ async function grab(t0,t1){
 
 async function analyze(){
  if(credits<=0){openStoreModal();$('st').textContent='⚠️ Sin créditos disponibles. Adquiere créditos para analizar nuevos swings.';return}
+ await analyzeInternal(true);
+}
+
+async function analyzeInternal(deductCredit=true){
  $('go').disabled=true;SW=[];$('out').hidden=true;
  const opt=c=>pose.setOptions({modelComplexity:c,smoothLandmarks:false,minDetectionConfidence:.5,minTrackingConfidence:.5});
  try{
@@ -274,7 +342,7 @@ async function analyze(){
   if(!SW.length)throw Error('No pude medir ningún swing completo.');
   $('sw').innerHTML=SW.map((_,i)=>`<option value="${i}">Swing ${i+1}</option>`).join('');
   $('bar').style.width='100%';$('ctl').hidden=$('ctl2').hidden=$('ctl-export').hidden=$('ph').hidden=false;$('out').hidden=false;pick(0);DATA[view()]=SW.slice();renderDual();
-  if(credits>0){credits--;updateCreditsUI()}
+  if(deductCredit&&credits>0){credits--;updateCreditsUI()}
   $('st').textContent=`${SW.length} swing(s) medidos a ${FPS} fps (vídeo ≈${Math.round(src)} fps). Revisa las fases y corrige Top/Impacto si hace falta.`;
  }catch(e){$('st').textContent='Error: '+e.message}
  $('go').disabled=false;
@@ -1033,6 +1101,182 @@ function drawBallFlightOverlay(targetCtx, width, height, i, curPH, lw){
  targetCtx.restore();
 }
 
+
+let dualFiles = { face: null, dtl: null };
+
+function openTwoPhonesHelpModal() { $('two-phones-modal').hidden = false; }
+function closeTwoPhonesHelpModal() { $('two-phones-modal').hidden = true; }
+
+function resetUpload() {
+ dualFiles = { face: null, dtl: null };
+ $('dual-selected-card').hidden = true;
+ $('go-dual').hidden = true;
+ $('go').hidden = false;
+ $('go').disabled = true;
+ $('lbl-camera').hidden = false;
+ $('drop-main-title').textContent = 'Toca aquí para elegir tu(s) swing(s)';
+ $('drop-main-desc').innerHTML = 'Puedes seleccionar <b>1 vídeo</b> o <b>los 2 vídeos a la vez</b> (Frente y Atrás)';
+ $('file').value = '';
+ $('st').textContent = 'Subida reseteada. Selecciona 1 o 2 vídeos.';
+}
+
+function handleSmartUpload(fileList) {
+ if (!fileList || !fileList.length) return;
+
+ if (fileList.length === 1) {
+  // Modo 1 cámara
+  dualFiles = { face: null, dtl: null };
+  $('dual-selected-card').hidden = true;
+  $('go-dual').hidden = true;
+  $('go').hidden = false;
+  $('lbl-camera').hidden = false;
+  
+  const f = fileList[0];
+  v.onerror = () => { $('st').textContent = HEV; };
+  v.src = URL.createObjectURL(f);
+  F = []; PH = null;
+  $('res').hidden = false; $('out').hidden = true;
+  $('ctl').hidden = $('ctl2').hidden = $('ctl-export').hidden = $('ph').hidden = true;
+  $('go').disabled = false;
+  $('st').textContent = 'Vídeo cargado: ' + f.name;
+  $('drop-main-title').textContent = '✓ ' + f.name;
+  renderHist();
+  return;
+ }
+
+ if (fileList.length >= 2) {
+  // Modo 2 cámaras automático
+  const f1 = fileList[0];
+  const f2 = fileList[1];
+  
+  const n1 = f1.name.toLowerCase();
+  const n2 = f2.name.toLowerCase();
+  
+  const isBack1 = n1.includes('back') || n1.includes('dtl') || n1.includes('atras') || n1.includes('detras') || n1.includes('rear');
+  const isFront1 = n1.includes('front') || n1.includes('face') || n1.includes('frente') || n1.includes('cara');
+  const isBack2 = n2.includes('back') || n2.includes('dtl') || n2.includes('atras') || n2.includes('detras') || n2.includes('rear');
+  const isFront2 = n2.includes('front') || n2.includes('face') || n2.includes('frente') || n2.includes('cara');
+  
+  if (isBack1 || isFront2) {
+   dualFiles.dtl = f1;
+   dualFiles.face = f2;
+  } else {
+   dualFiles.face = f1;
+   dualFiles.dtl = f2;
+  }
+  
+  $('dual-label-face').textContent = dualFiles.face.name;
+  $('dual-label-dtl').textContent = dualFiles.dtl.name;
+  $('dual-selected-card').hidden = false;
+  
+  $('drop-main-title').textContent = '✓ 2 Vídeos listos para análisis Dual';
+  $('go').hidden = true;
+  $('go-dual').hidden = false;
+  $('go-dual').disabled = false;
+  $('lbl-camera').hidden = true;
+  $('sim').checked = true;
+  $('st').textContent = '✅ 2 vídeos asignados automáticamente: ' + dualFiles.face.name + ' (Frente) y ' + dualFiles.dtl.name + ' (Atrás). Pulsa el botón brillante para analizar.';
+ }
+}
+
+function swapDualFiles() {
+ if (!dualFiles.face || !dualFiles.dtl) return;
+ const temp = dualFiles.face;
+ dualFiles.face = dualFiles.dtl;
+ dualFiles.dtl = temp;
+ $('dual-label-face').textContent = dualFiles.face.name;
+ $('dual-label-dtl').textContent = dualFiles.dtl.name;
+ $('st').textContent = '⇄ Orden invertido: ' + dualFiles.face.name + ' (Frente) y ' + dualFiles.dtl.name + ' (Atrás).';
+}
+
+function onDualFilePick(side, input) {
+ const f = input.files[0];
+ if (!f) return;
+ dualFiles[side] = f;
+ const nameEl = $('name-' + side);
+ const dropEl = $('drop-' + side);
+ if (nameEl) {
+  nameEl.textContent = '✓ ' + f.name;
+  nameEl.style.color = '#f8fafc';
+  nameEl.style.fontWeight = '700';
+ }
+ if (dropEl) {
+  dropEl.style.borderColor = side === 'face' ? 'var(--ok)' : 'var(--lead)';
+  dropEl.style.background = side === 'face' ? 'rgba(0,230,164,0.12)' : 'rgba(0,209,255,0.12)';
+ }
+ 
+ if (dualFiles.face && dualFiles.dtl) {
+  $('dual-label-face').textContent = dualFiles.face.name;
+  $('dual-label-dtl').textContent = dualFiles.dtl.name;
+  $('dual-selected-card').hidden = false;
+  $('go').hidden = true;
+  $('go-dual').hidden = false;
+  $('go-dual').disabled = false;
+  $('lbl-camera').hidden = true;
+  $('sim').checked = true;
+  $('st').textContent = '✅ Ambas cámaras listas (' + dualFiles.face.name + ' y ' + dualFiles.dtl.name + '). Pulsa el botón para analizar ambas a la vez.';
+ }
+}
+
+function loadVideoPromise(file) {
+ return new Promise((resolve, reject) => {
+  v.onerror = () => reject(Error(HEV));
+  const onLoaded = () => {
+   v.removeEventListener('loadedmetadata', onLoaded);
+   resolve();
+  };
+  v.addEventListener('loadedmetadata', onLoaded);
+  v.src = URL.createObjectURL(file);
+ });
+}
+
+async function analyzeDual() {
+ if (!dualFiles.face || !dualFiles.dtl) return;
+ if (credits < 2) {
+  openStoreModal();
+  $('st').textContent = '⚠️ Se requieren 2 créditos (1 por cámara) para el análisis Dual.';
+  return;
+ }
+ 
+ $('go-dual').disabled = true;
+ $('res').hidden = false;
+ $('out').hidden = true;
+ 
+ try {
+  // 1. Process Face video
+  $('st').textContent = 'Paso 1/2: Analizando cámara de Frente (' + dualFiles.face.name + ')...';
+  $('bar').style.width = '10%';
+  await loadVideoPromise(dualFiles.face);
+  VIEW = 'face';
+  $('view').value = 'face';
+  await analyzeInternal(false);
+  DATA.face = SW.slice();
+  
+  // 2. Process DTL video
+  $('st').textContent = 'Paso 2/2: Analizando cámara Trasera (' + dualFiles.dtl.name + ')...';
+  $('bar').style.width = '55%';
+  await loadVideoPromise(dualFiles.dtl);
+  VIEW = 'dtl';
+  $('view').value = 'dtl';
+  await analyzeInternal(false);
+  DATA.dtl = SW.slice();
+  
+  // 3. Complete Dual integration
+  $('sim').checked = true;
+  renderDual();
+  $('st').textContent = '🎉 ¡Análisis dual completado con éxito! 2 cámaras cruzadas y sincronizadas.';
+  $('bar').style.width = '100%';
+  
+  if (credits >= 2) {
+   credits -= 2;
+   updateCreditsUI();
+  }
+ } catch (e) {
+  $('st').textContent = 'Error en análisis dual: ' + e.message;
+ }
+ $('go-dual').disabled = false;
+}
+
 </script>
 
 <div id="exp-modal" class="modal-backdrop" hidden>
@@ -1285,6 +1529,48 @@ function drawBallFlightOverlay(targetCtx, width, height, i, curPH, lw){
   <div style="display:flex;gap:10px;margin-top:16px">
    <button onclick="closeBallCalibModal()" class="main" style="width:100%">Guardar y Aplicar</button>
   </div>
+ </div>
+</div>
+
+
+<!-- Two Phones Recording Guide Modal -->
+<div id="two-phones-modal" class="modal-backdrop" hidden>
+ <div class="modal-card" style="max-width:440px">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+   <h3 style="font-size:16px;font-weight:700;color:var(--tx);display:flex;align-items:center;gap:8px">
+    📱 Grabar y Subir con 2 Móviles a la vez
+   </h3>
+   <button type="button" onclick="closeTwoPhonesHelpModal()" style="padding:4px 8px;font-size:16px;background:none;border:none;color:var(--mu);cursor:pointer">✕</button>
+  </div>
+  
+  <p style="font-size:12px;color:var(--mu);margin-bottom:14px">
+   Sigue estos 3 pasos súper fáciles para obtener un análisis 3D profesional completo:
+  </p>
+
+  <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px">
+   <div style="background:#0b111d;border:1px solid #1e293b;border-left:4px solid var(--ok);border-radius:8px;padding:10px 12px">
+    <b style="color:var(--ok);font-size:12px;display:block">1. Coloca los dos móviles</b>
+    <span style="font-size:11px;color:#cbd5e1;line-height:1.45;display:block;margin-top:2px">
+     Móvil A delante de tu pecho (Frente) y Móvil B detrás en la línea de las manos (DTL). Dale a Grabar en ambos y haz tu swing.
+    </span>
+   </div>
+
+   <div style="background:#0b111d;border:1px solid #1e293b;border-left:4px solid var(--lead);border-radius:8px;padding:10px 12px">
+    <b style="color:var(--lead);font-size:12px;display:block">2. Pasa el vídeo por AirDrop (¡En 2 segundos!)</b>
+    <span style="font-size:11px;color:#cbd5e1;line-height:1.45;display:block;margin-top:2px">
+     En el Móvil B (el de atrás), ve al vídeo en Fotos ➔ pulsa <b>Compartir</b> ➔ <b>AirDrop</b> hacia el Móvil A. Llega al instante conservando los 240 fps originales.
+    </span>
+   </div>
+
+   <div style="background:#0b111d;border:1px solid #1e293b;border-left:4px solid #a855f7;border-radius:8px;padding:10px 12px">
+    <b style="color:#c084fc;font-size:12px;display:block">3. Sube los dos juntos con un solo toque</b>
+    <span style="font-size:11px;color:#cbd5e1;line-height:1.45;display:block;margin-top:2px">
+     En el Móvil A abres esta web, tocas el recuadro verde de arriba, <b>marcas los dos vídeos a la vez de tu galería</b> y pulsas <i>"⚡ Analizar las 2 Cámaras a la vez"</i>.
+    </span>
+   </div>
+  </div>
+
+  <button class="main" style="width:100%" onclick="closeTwoPhonesHelpModal()">¡Perfecto, entendido!</button>
  </div>
 </div>
 

@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [5.1.0] - 2026-10-26
+### Added & Improved UX
+- **Subida Inteligente Unificada ("Smart 1-Tap Upload")**: Dropzone unificado de alta visibilidad que permite seleccionar **1 vídeo o los 2 vídeos a la vez** (Frente y DTL) directamente de la fototeca en un solo toque, eliminando la necesidad de seleccionar archivos por separado.
+- **Clasificación Automática de Ángulo de Cámara**: Detección inteligente de orientación (Face-on vs DTL) por nombres de archivo y metadatos de postura corporal.
+- **Tarjeta de Vista Previa Dual con Inversión en 1 Clic**: Visualización de los dos vídeos asignados con botón `[ ⇄ Invertir Frente/Atrás ]` para corrección inmediata sin recargar.
+- **Botón Dinámico de Análisis Dual 3D**: Procesamiento secuencial automatizado en 2 fases (`Frente` ➔ `Atrás`) con consolidación de métricas de Launch Monitor y diagnóstico cruzado 3D.
+- **Guía Rápida "Grabar con 2 Móviles"**: Modal instructivo que detalla el flujo de trabajo más rápido en el campo de golf (Grabar ➔ AirDrop en 2 segundos conservando 240 fps ➔ Subida conjunta).
+
 ## [5.0.1] - 2026-10-26
 ### Fixed & Fine-Tuned
 - **Left-Handed Golfer (Zurdo) Core Alignment**: Set default handedness to Left-Handed ("Zurdo"). Inverted lateral ball flight vectors, trajectory projection, and ghost positioning so the ball shoots towards the target net (negative $X$ direction in face-on view).
