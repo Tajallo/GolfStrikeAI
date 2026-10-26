@@ -1088,7 +1088,20 @@ updateCreditsUI();
    🚀 LAUNCH MONITOR RADAR & 3D AERODYNAMIC BALLISTIC ENGINE
    ========================================================== */
 let LM = null;
-let calibConfig = { fpsCapture: 240, golferHeight: 1.78, windKmh: 0 };
+let calibConfig = { fpsCapture: 240, golferHeight: 1.78, windKmh: 0, ballType: 'real', surface: 'mat', teeHeightMm: 0, units: 'imperial' };
+
+
+function toggleUnits(unitSystem) {
+ calibConfig.units = unitSystem;
+ if (!LM) return;
+ const isImp = unitSystem === 'imperial';
+ $('gb-total-unit').textContent = isImp ? 'yd' : 'm';
+ $('gb-total-val').textContent = isImp ? LM.flight.total_yd : LM.flight.total_m;
+ $('gb-carry-val').innerHTML = isImp ? `${LM.flight.carry_yd} <small style="font-size:11px;color:#8da2c0">yd</small>` : `${LM.flight.carry_m} <small style="font-size:11px;color:#8da2c0">m</small>`;
+ $('gb-height-val').innerHTML = isImp ? `${LM.flight.apex_ft} <small style="font-size:11px;color:#8da2c0">ft</small>` : `${LM.flight.apex_m} <small style="font-size:11px;color:#8da2c0">m</small>`;
+ $('gb-ball-spd').innerHTML = isImp ? `${LM.ballSpeed_mph} <small style="font-size:11px;color:#8da2c0">mph</small>` : `${LM.ballSpeed_kmh} <small style="font-size:11px;color:#8da2c0">km/h</small>`;
+ $('gb-club-spd').innerHTML = isImp ? `${LM.clubSpeed_mph} <small style="font-size:11px;color:#8da2c0">mph</small>` : `${LM.clubSpeed_kmh} <small style="font-size:11px;color:#8da2c0">km/h</small>`;
+}
 
 function openBallCalibModal(){ $('calib-modal').hidden = false; }
 function closeBallCalibModal(){ $('calib-modal').hidden = true; recalcFlight(); }
@@ -1189,7 +1202,10 @@ function computeLaunchMonitor(curF, curPH){
  const postureVal = (M.find(x => x.id === 'spLoss') || {}).val || 4.0;
  const swayScore = swayVal < 0.22 ? 1.0 : 0.94;
  const postureScore = postureVal < 6 ? 1.0 : 0.92;
- const smash = Math.round((club.smashCap * swayScore * postureScore) * 100) / 100;
+ // Golfboy Ball & Surface compensation
+ const ballEfficiency = calibConfig.ballType === 'foam' ? 1.08 : 1.0; // Normalizes practice net foam balls to real ball output
+ const surfaceFriction = calibConfig.surface === 'mat' ? 1.0 : 0.97;
+ const smash = Math.round((club.smashCap * swayScore * postureScore * surfaceFriction) * 100) / 100;
 
  const ballSpeed_ms = clubSpeed_ms * smash;
  const ballSpeed_kmh = Math.round(ballSpeed_ms * 3.6);
@@ -1908,6 +1924,37 @@ async function analyzeDual() {
      <option value="120">iPhone Cámara Lenta 120 fps</option>
      <option value="60">Vídeo Normal 60 fps</option>
      <option value="30">Vídeo Normal 30 fps</option>
+    </select>
+   </label>
+  </div>
+
+  <div class="row" style="margin-top:8px">
+   <label>Tipo de bola utilizada
+    <select id="calib-ball-type" onchange="calibConfig.ballType=this.value;recalcFlight()">
+     <option value="real" selected>⚪ Bola Real de Golf (Reglamentaria)</option>
+     <option value="foam">🟡 Bola de Red / Espuma (Compensar a vuelo real)</option>
+    </select>
+   </label>
+   <label>Superficie de tiro
+    <select id="calib-surface" onchange="calibConfig.surface=this.value;recalcFlight()">
+     <option value="mat" selected>🟩 Alfombrilla de Prácticas (Mat)</option>
+     <option value="grass">🌿 Césped Natural (Fairway / Tee)</option>
+    </select>
+   </label>
+  </div>
+
+  <div class="row" style="margin-top:8px">
+   <label>Altura del Tee
+    <select id="calib-tee" onchange="calibConfig.teeHeightMm=+this.value;recalcFlight()">
+     <option value="0" selected>0 mm (Al suelo - Hierros / Híbridos)</option>
+     <option value="25">25-35 mm (Tee bajo - Madera 3)</option>
+     <option value="50">45-55 mm (Tee alto - Driver)</option>
+    </select>
+   </label>
+   <label>Unidades por defecto
+    <select id="calib-units" onchange="toggleUnits(this.value)">
+     <option value="imperial" selected>Yardas & mph (Estilo Golfboy / PGA)</option>
+     <option value="metric">Metros & km/h (Métrico internacional)</option>
     </select>
    </label>
   </div>

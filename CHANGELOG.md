@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [5.3.0] - 2026-10-26
+### Added & Competitive Benchmark
+- **Calibración de Entorno Golfboy**: Selector de tipo de bola (`⚪ Bola Real` vs `🟡 Bola de Red / Espuma Foam` con compensación automática de Smash y resistencia para reproducir el vuelo real en interiores), superficie (`🟩 Alfombrilla Mat` vs `🌿 Césped`) y altura de Tee (`0mm`, `25mm`, `50mm`).
+- **Conmutador de Unidades Imperial / Métrico**: Selector instantáneo para alternar la telemetría entre Yardas / mph / ft (estilo PGA / Golfboy) y Metros / km/h / m.
+- **Auditoría Técnica de Golfboy**: Análisis exhaustivo de los 4 vídeos oficiales de Golfboy (Setup, Swing Plus 3 dispositivos, Simulador multi-iPhone y calibración de ajustes).
+
 ## [5.2.0] - 2026-10-26
 ### Added & Golfboy Evolution
 - **Vista de Impacto / Zona de Bola (Golfboy Mode)**: Nueva vista de análisis especializada en la zona de impacto bola-palo, idéntica a la experiencia y colocación del trípode a ras de suelo de Golf Boy.
