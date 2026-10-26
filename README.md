@@ -2,9 +2,9 @@
 
 > **GolfStrike AI** es un sistema inteligente de telemetría y análisis biomecánico de swing de golf para iPhone, iPad, Android y Web. Utiliza visión por computador avanzada e inteligencia artificial (MediaPipe Pose) junto con balística aerodinámica 3D para medir velocidades, distancias, compresión e impacto sin necesidad de hardware externo ni sensores costosos.
 
-[![Deploy to GitHub Pages](https://github.com/Tajallo/GOLFANALYZER/actions/workflows/deploy.yml/badge.svg)](https://tajallo.github.io/GOLFANALYZER/)
+[![Deploy to GitHub Pages](https://github.com/Tajallo/GolfStrikeAI/actions/workflows/deploy.yml/badge.svg)](https://tajallo.github.io/GolfStrikeAI/)
 [![Version](https://img.shields.io/badge/version-5.5.0-brightgreen.svg)](CHANGELOG.md)
-[![Platform](https://img.shields.io/badge/platform-iOS%20%7C%20Android%20%7C%20Web%20PWA-blue.svg)](https://tajallo.github.io/GOLFANALYZER/)
+[![Platform](https://img.shields.io/badge/platform-iOS%20%7C%20Android%20%7C%20Web%20PWA-blue.svg)](https://tajallo.github.io/GolfStrikeAI/)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 ---
