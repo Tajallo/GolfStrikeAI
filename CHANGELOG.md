@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [4.7.0] - 2026-10-26
+### Added
+- **PWA Mobile Standalone Support (`index.html`)**: Added Apple mobile web app metadata tags (`apple-mobile-web-app-capable`, `black-translucent` status bar, high-resolution touch icon, and viewport cover configuration) to allow running as a full-screen native-like app directly from the iPhone home screen.
+- **GitHub Actions Automated Deployment Pipeline**: Configured `.github/workflows/deploy.yml` for automated CI/CD builds and zero-downtime deployment to GitHub Pages on every push to `main`.
+- **Case-Insensitive 404 URL Fallback**: Added `404.html` client redirect to automatically route mistyped or lowercase URLs to the canonical production deployment (`https://tajallo.github.io/GOLFANALYZER/`).
+- **Instant Mobile Access via QR Code**: Generated on-screen QR access code for seamless scanning and opening in iOS Safari.
+
 ## [4.6.0] - 2026-10-23
 ### Added
 - **3D World Landmark Tracking (`poseWorldLandmarks`)**: Full 3D rotational vector extraction (`turn3D`) using MediaPipe metric world coordinates $(x, y, z)$ for shoulder line (11-12) and hip line (23-24). Completely fixes the 2D foreshortening artifact where shoulder turn and X-Factor collapsed to 0° at top position.
