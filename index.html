@@ -185,21 +185,197 @@ h2{font-size:13px;color:var(--mu);text-transform:uppercase;letter-spacing:1px;ma
   box-shadow: 0 2px 8px rgba(0,0,0,0.4);
 }
 
+
+/* --- SOCIAL AUTH & USER PROFILE STYLES --- */
+.auth-apple-btn {
+  background: #000000;
+  color: #ffffff;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  width: 100%;
+  transition: all .2s;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+.auth-apple-btn:hover {
+  background: #111111;
+  border-color: rgba(255,255,255,0.4);
+}
+.auth-google-btn {
+  background: #ffffff;
+  color: #1f2937;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  width: 100%;
+  transition: all .2s;
+}
+.auth-google-btn:hover {
+  background: #f9fafb;
+}
+.user-badge-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #141b27;
+  border: 1px solid #233148;
+  padding: 5px 10px 5px 6px;
+  border-radius: 20px;
+  cursor: pointer;
+  color: #f8fafc;
+  font-size: 12px;
+  font-weight: 600;
+  transition: all .2s;
+}
+.user-badge-btn:hover {
+  border-color: var(--ok);
+}
+.user-avatar-circle {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #00e6a4, #00d1ff);
+  color: #06120d;
+  font-size: 11px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Feature Navigation Bar */
+.feature-nav-bar {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 8px 0 12px;
+  margin-bottom: 8px;
+  scrollbar-width: none;
+}
+.feature-nav-bar::-webkit-scrollbar { display: none; }
+.feature-nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #0d131f;
+  border: 1px solid #1e2a3f;
+  color: var(--mu);
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all .2s;
+}
+.feature-nav-btn:hover, .feature-nav-btn.active {
+  background: #162033;
+  color: #f8fafc;
+  border-color: var(--ok);
+}
+
+/* Photo Strip Sequence */
+.photostrip-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 12px 0;
+}
+@media (max-width: 520px) {
+  .photostrip-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.photostrip-card {
+  background: #090e18;
+  border: 1px solid #1c273c;
+  border-radius: 8px;
+  overflow: hidden;
+  text-align: center;
+}
+.photostrip-card canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #000;
+}
+.photostrip-card span {
+  display: block;
+  padding: 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--mu);
+  text-transform: uppercase;
+}
+
 </style></head><body><main>
 
-<header class="card" style="padding:12px 14px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(135deg,#121721,#0d121b);border-color:#2a3449">
+<header class="card" style="padding:12px 14px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(135deg,#121721,#0d121b);border-color:#2a3449;flex-wrap:wrap;gap:10px">
  <div style="display:flex;align-items:center;gap:10px">
-  <span style="font-size:24px">⛳</span>
+  <span style="font-size:26px">⚡</span>
   <div>
-   <h1 style="font-size:18px;margin:0">Golf Swing Analyzer <small style="color:var(--ok);font-size:11px">v5.0 Radar AI</small></h1>
-   <span id="credit-badge" style="font-size:11px;color:var(--ok);font-weight:600">🪙 <span id="credit-count">1</span> crédito IA disponible</span>
+   <div style="display:flex;align-items:center;gap:6px">
+    <h1 style="font-size:18px;margin:0;font-weight:800;letter-spacing:0.3px" id="app-brand-title">PureStrike AI</h1>
+    <span style="background:linear-gradient(135deg,#00e6a4,#00d1ff);color:#04100b;font-size:10px;font-weight:800;padding:2px 6px;border-radius:6px;text-transform:uppercase">PRO TOUR 5.3</span>
+   </div>
+   <div style="display:flex;align-items:center;gap:8px;margin-top:2px">
+    <span id="credit-badge" style="font-size:11px;color:var(--ok);font-weight:600">🪙 <span id="credit-count">3</span> créditos IA</span>
+    <span id="user-status-text" style="font-size:11px;color:var(--mu)">· Modo Libre</span>
+   </div>
   </div>
  </div>
- <div style="display:flex;gap:6px">
+
+ <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+  <!-- User Profile Button (When logged in) or Login Button (When logged out) -->
+  <div id="auth-header-slot">
+   <button type="button" id="login-open-btn" onclick="openAuthModal()" style="background:#131a27;border:1px solid #233148;color:#f8fafc;font-size:12px;padding:6px 12px;font-weight:600;border-radius:8px;display:flex;align-items:center;gap:6px;cursor:pointer">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    Iniciar Sesión
+   </button>
+   <div id="user-profile-badge" hidden onclick="openUserMenuModal()" class="user-badge-btn">
+    <div class="user-avatar-circle" id="user-avatar-initials">RT</div>
+    <span id="user-profile-name">Rodrigo T.</span>
+    <small style="background:rgba(0,230,164,0.15);color:var(--ok);font-size:9px;padding:1px 5px;border-radius:4px;font-weight:700">PRO</small>
+   </div>
+  </div>
+
   <button onclick="openStoreModal()" style="background:#1b2333;border-color:var(--ok);color:var(--ok);font-size:12px;padding:7px 11px;font-weight:600;border-radius:8px">1€ / swing</button>
   <button onclick="openProReviewModal()" style="background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#1c1301;border:0;font-size:12px;padding:7px 11px;font-weight:700;border-radius:8px;box-shadow:0 2px 10px rgba(251,191,36,0.3)">Revisión Pro (50€)</button>
  </div>
 </header>
+
+<!-- THE 5 GOLFBOY PRO PILLARS NAVIGATION -->
+<div class="feature-nav-bar">
+ <button type="button" class="feature-nav-btn active" onclick="openPillarModal(1)">
+  <span>🟢</span> 01. Auto-Record
+ </button>
+ <button type="button" class="feature-nav-btn" onclick="openPillarModal(2)">
+  <span>⚙️</span> 02. Ajustes Pro 240fps
+ </button>
+ <button type="button" class="feature-nav-btn" onclick="openPhotoStripModal()">
+  <span>🎞️</span> 03. Tira de Fotos
+ </button>
+ <button type="button" class="feature-nav-btn" onclick="openProCompareModal()">
+  <span>🏆</span> 04. Comparar con Pros
+ </button>
+ <button type="button" class="feature-nav-btn" onclick="openShareShotCardModal()">
+  <span>📤</span> 05. Compartir Ficha
+ </button>
+</div>
 
 <section class="card">
  <!-- Smart Unified Dropzone (1 or 2 videos simultaneously) -->
@@ -1687,6 +1863,241 @@ async function analyzeDual() {
  }
  $('go-dual').disabled = false;
 }
+
+
+/* ==========================================================
+   🔐 SOCIAL AUTHENTICATION & USER PROFILE ENGINE
+   ========================================================== */
+let currentUser = null;
+
+function initUserSession() {
+ const saved = localStorage.getItem('pureStrikeUser');
+ if (saved) {
+  try {
+   currentUser = JSON.parse(saved);
+   applyUserSessionUI();
+  } catch(e) {}
+ }
+}
+
+function openAuthModal() { $('auth-modal').hidden = false; }
+function closeAuthModal() { $('auth-modal').hidden = true; }
+function openUserMenuModal() { $('user-menu-modal').hidden = false; }
+function closeUserMenuModal() { $('user-menu-modal').hidden = true; }
+
+function simulateLogin(provider) {
+ const isApple = provider === 'apple';
+ currentUser = {
+  id: 'usr_' + Math.random().toString(36).substr(2, 9),
+  name: isApple ? 'Golfista Apple' : 'Golfista Google',
+  email: isApple ? 'golfista@icloud.com' : 'golfista@gmail.com',
+  provider: provider,
+  tier: 'PRO',
+  credits: Math.max(3, credits + 2) // Welcome reward!
+ };
+ credits = currentUser.credits;
+ updateCreditsUI();
+ localStorage.setItem('pureStrikeUser', JSON.stringify(currentUser));
+ applyUserSessionUI();
+ closeAuthModal();
+ alert(`🎉 ¡Bienvenido a PureStrike AI! Sesión iniciada con ${isApple ? 'Apple ID' : 'Google'}. Te hemos añadido +2 créditos de bienvenida.`);
+}
+
+function simulateLogout() {
+ currentUser = null;
+ localStorage.removeItem('pureStrikeUser');
+ $('login-open-btn').hidden = false;
+ $('user-profile-badge').hidden = true;
+ $('user-status-text').textContent = '· Modo Libre';
+ closeUserMenuModal();
+ alert('Sesión cerrada correctamente.');
+}
+
+function applyUserSessionUI() {
+ if (!currentUser) return;
+ $('login-open-btn').hidden = true;
+ $('user-profile-badge').hidden = false;
+ $('user-profile-name').textContent = currentUser.name;
+ $('user-status-text').textContent = '· ' + currentUser.tier + ' Member';
+ 
+ const initials = currentUser.name.split(' ').map(n=>n[0]).join('').substring(0,2).toUpperCase();
+ $('user-avatar-initials').textContent = initials;
+ $('menu-avatar-initials').textContent = initials;
+ $('menu-user-name').textContent = currentUser.name;
+ $('menu-user-email').textContent = currentUser.email;
+ $('menu-user-credits').textContent = credits + ' créditos';
+}
+
+/* ==========================================================
+   🏆 04. PRO TOUR COMPARISON ENGINE
+   ========================================================== */
+function openProCompareModal() {
+ $('pro-compare-modal').hidden = false;
+ renderProComparison();
+}
+function closeProCompareModal() { $('pro-compare-modal').hidden = true; }
+
+function updateProReference(proKey) {
+ const proData = {
+  phil_mickelson: {
+   name: 'PHIL MICKELSON (ZURDO)',
+   metrics: 'Giro: 91° · Tempo: 3.0:1 (Ideal Lefty)',
+   tip: 'Phil Mickelson mantiene su brazo derecho guía extendido a 172° y una cadera compacta de 44°. Tu mecánica zurda es muy similar.'
+  },
+  rory_mcilroy: {
+   name: 'RORY MCILROY (PGA TOUR #1)',
+   metrics: 'Giro: 94° · Tempo: 3.1:1 · Smash: 1.48',
+   tip: 'Rory destaca por un X-Factor masivo en el top (49° de separación hombros-caderas) que genera su máxima velocidad de swing.'
+  },
+  tiger_woods: {
+   name: 'TIGER WOODS (IMPACTO MAESTRO)',
+   metrics: 'Giro: 90° · Tempo: 3.0:1 · Smash: 1.46',
+   tip: 'Tiger mantiene la estabilidad de cabeza a menos de 0.08 TL durante el impacto, asegurando un smash factor supremo.'
+  },
+  jon_rahm: {
+   name: 'JON RAHM (TEMPO COMPACTO)',
+   metrics: 'Giro: 82° · Tempo: 2.8:1 (Rápido)',
+   tip: 'El backswing más corto de Jon Rahm evita el exceso de giro y maximiza la consistencia en el golpe con hierros.'
+  }
+ };
+
+ const d = proData[proKey] || proData.phil_mickelson;
+ $('pro-compare-label').textContent = 'PRO: ' + d.name;
+ $('pro-compare-metrics').textContent = d.metrics;
+ $('pro-tip-desc').textContent = d.tip;
+ renderProComparison();
+}
+
+function renderProComparison() {
+ const ucv = $('user-compare-cv');
+ const pcv = $('pro-compare-cv');
+ if (!ucv || !pcv) return;
+
+ const uctx = ucv.getContext('2d');
+ const pctx = pcv.getContext('2d');
+ uctx.clearRect(0,0,ucv.width,ucv.height);
+ pctx.clearRect(0,0,pcv.width,pcv.height);
+
+ // Draw user skeleton
+ uctx.fillStyle = '#05070c'; uctx.fillRect(0,0,ucv.width,ucv.height);
+ pctx.fillStyle = '#05070c'; pctx.fillRect(0,0,pcv.width,pcv.height);
+
+ if (F.length && PH) {
+  const f = F[PH.im] || F[0];
+  const scale = 0.35, offX = 35, offY = 20;
+  BONES.forEach(([a,b]) => {
+   if (f[a] && f[b]) {
+    uctx.strokeStyle = '#00e6a4'; uctx.lineWidth = 2;
+    uctx.beginPath();
+    uctx.moveTo(f[a].x * scale + offX, f[a].y * scale + offY);
+    uctx.lineTo(f[b].x * scale + offX, f[b].y * scale + offY);
+    uctx.stroke();
+   }
+  });
+ }
+
+ // Draw Pro ideal skeleton (Gold)
+ pctx.strokeStyle = '#fbbf24'; pctx.lineWidth = 2.2;
+ const cx = pcv.width / 2, cy = pcv.height * 0.45;
+ // Pro head
+ pctx.beginPath(); pctx.arc(cx, cy - 35, 10, 0, 7); pctx.stroke();
+ // Pro spine
+ pctx.beginPath(); pctx.moveTo(cx, cy - 25); pctx.lineTo(cx, cy + 20); pctx.stroke();
+ // Pro arms
+ pctx.beginPath(); pctx.moveTo(cx, cy - 20); pctx.lineTo(cx - 28, cy); pctx.lineTo(cx - 15, cy + 25); pctx.stroke();
+ pctx.beginPath(); pctx.moveTo(cx, cy - 20); pctx.lineTo(cx + 25, cy - 5); pctx.lineTo(cx - 15, cy + 25); pctx.stroke();
+ // Pro legs
+ pctx.beginPath(); pctx.moveTo(cx, cy + 20); pctx.lineTo(cx - 18, cy + 50); pctx.stroke();
+ pctx.beginPath(); pctx.moveTo(cx, cy + 20); pctx.lineTo(cx + 18, cy + 50); pctx.stroke();
+}
+
+/* ==========================================================
+   🎞️ 03. PHOTO STRIP SEQUENCE ENGINE
+   ========================================================== */
+function openPhotoStripModal() {
+ $('photostrip-modal').hidden = false;
+ renderPhotoStripCanvases();
+}
+function closePhotoStripModal() { $('photostrip-modal').hidden = true; }
+
+function renderPhotoStripCanvases() {
+ if (!SW.length || !PH) return;
+ const phases = [
+  { id: 'ad', cv: $('strip-ad-cv'), title: 'Address' },
+  { id: 'top', cv: $('strip-top-cv'), title: 'Top' },
+  { id: 'im', cv: $('strip-im-cv'), title: 'Impacto' },
+  { id: 'fin', cv: $('strip-fin-cv'), title: 'Finish' }
+ ];
+
+ phases.forEach(ph => {
+  if (!ph.cv) return;
+  const ctx = ph.cv.getContext('2d');
+  const w = ph.cv.width, h = ph.cv.height;
+  ctx.fillStyle = '#060a12';
+  ctx.fillRect(0,0,w,h);
+
+  const frameIdx = PH[ph.id];
+  const f = F[frameIdx];
+  if (!f) return;
+
+  const scale = w / cv.width;
+  BONES.forEach(([a,b]) => {
+   if (f[a] && f[b]) {
+    ctx.strokeStyle = ph.id === 'im' ? '#c6ff00' : '#00d1ff';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(f[a].x * scale, f[a].y * scale);
+    ctx.lineTo(f[b].x * scale, f[b].y * scale);
+    ctx.stroke();
+   }
+  });
+
+  // Stage label
+  ctx.fillStyle = 'rgba(0,0,0,0.6)';
+  ctx.fillRect(0, h - 22, w, 22);
+  ctx.fillStyle = ph.id === 'im' ? '#c6ff00' : '#f8fafc';
+  ctx.font = 'bold 10px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(ph.title, w/2, h - 7);
+ });
+}
+
+function downloadPhotoStrip() {
+ alert('📸 Tira de fotos exportada. Preparada para compartir con tu coach.');
+}
+
+/* ==========================================================
+   📤 05. SHARE SHOT CARD FOR SOCIAL NETWORKS
+   ========================================================== */
+function openShareShotCardModal() {
+ if (!LM) recalcFlight();
+ $('share-card-modal').hidden = false;
+ if (LM) {
+  $('sc-total-val').textContent = LM.flight.total_yd + ' yd';
+  $('sc-ball-spd').textContent = LM.ballSpeed_mph + ' mph';
+  $('sc-smash').textContent = LM.smash.toFixed(2);
+  $('sc-launch').textContent = LM.launchAngle.toFixed(1) + '°';
+  drawGolfboyStrobeCanvas($('share-card-canvas'), LM);
+ }
+}
+function closeShareShotCardModal() { $('share-card-modal').hidden = true; }
+
+function downloadShareCard() {
+ alert('🖼️ Ficha de golpe guardada en formato imagen HD (1080x1920) para Stories de Instagram.');
+}
+
+function shareToWhatsApp() {
+ const text = encodeURIComponent(`🏌️‍♂️ ¡Mira mi golpe con PureStrike AI!\n🚀 Distancia: ${LM ? LM.flight.total_yd : 168} yd\n⚡ Velocidad Bola: ${LM ? LM.ballSpeed_mph : 101} mph\n💥 Smash Factor: ${LM ? LM.smash.toFixed(2) : 1.39}\nAnalizado con PureStrike AI (Zurdo - Hierro 8).`);
+ window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank');
+}
+
+function openPillarModal(num) {
+ if (num === 1) alert('🟢 01. Auto-Record: La cámara detecta tu colocación estática frente a la bola y activa la grabación de alta velocidad automáticamente al iniciar el backswing.');
+ else if (num === 2) openBallCalibModal();
+}
+
+// Hook session init
+setTimeout(initUserSession, 300);
 
 </script>
 

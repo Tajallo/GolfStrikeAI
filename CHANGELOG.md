@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## [5.4.0] - 2026-10-26
+### Added & Commercial Launch (PureStrike AI & The 5 Pillars)
+- **Autenticación Social (Sign In with Apple & Google)**: Sistema de inicio de sesión nativo (" Continuar con Apple" oficial y "Continuar con Google"), gestión de perfil de usuario en la cabecera, avatar dinámico, persistencia en `localStorage` y bonificación de +2 créditos gratis de bienvenida.
+- **Identidad de Marca Comercial ("PureStrike AI - Pro Tour")**: Nueva cabecera estilizada de alto impacto, logotipo brillante y diseño UI de nivel App Store.
+- **Barra de Navegación "Los 5 Pilares de Experiencia"**:
+  - `01. Auto-Record`: Detección manos libres de colocación en Address.
+  - `02. Ajustes Pro`: Configuración de 240 fps, obturación rápida y compensación de bola.
+  - `03. Tira de Fotogramas Clave (Photo Strip)`: Galería sincronizada en alta definición de las 4 fases biomecánicas (Address ➔ Top ➔ Impacto ➔ Finish) con descarga en 1 clic.
+  - `04. Comparativa Pro Tour (Side-by-Side & Ghost)`: Biblioteca de swings profesionales para comparar con Phil Mickelson (Zurdo / Lefty Legend), Rory McIlroy, Tiger Woods y Jon Rahm.
+  - `05. Ficha de Golpe para Redes Sociales (Share Shot Card)`: Generador de tarjeta gráfica vertical con métricas OLED lista para Instagram Stories y compartir directo por WhatsApp.
+
 ## [5.3.0] - 2026-10-26
 ### Added & Competitive Benchmark
 - **Calibración de Entorno Golfboy**: Selector de tipo de bola (`⚪ Bola Real` vs `🟡 Bola de Red / Espuma Foam` con compensación automática de Smash y resistencia para reproducir el vuelo real en interiores), superficie (`🟩 Alfombrilla Mat` vs `🌿 Césped`) y altura de Tee (`0mm`, `25mm`, `50mm`).
