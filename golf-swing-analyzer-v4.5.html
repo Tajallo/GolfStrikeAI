@@ -76,13 +76,7 @@ h2{font-size:13px;color:var(--mu);text-transform:uppercase;letter-spacing:1px;ma
    📷 Ver guía de encuadre correcto (DTL vs Frente)
   </button>
  </div>
- <details><summary style="font-size:13px;color:var(--mu);cursor:pointer">Datos Golfboy (opcional, cruza bola + cuerpo)</summary>
-  <div class="row">
-   <label>Carry m<input id="gCarry" type="number"></label><label>Total m<input id="gTotal" type="number"></label>
-   <label>Vel. bola km/h<input id="gSpd" type="number"></label><label>Áng. salida °<input id="gAng" type="number" step=".1"></label>
-   <label>Dirección<select id="gSide"><option value="L">L (izq.)</option><option value="R">R (der.)</option></select></label>
-   <label>Dir. grados<input id="gDir" type="number" step=".1"></label>
-  </div></details>
+
  <label style="flex-direction:row;align-items:center;gap:6px;margin:8px 0 10px"><input type="checkbox" id="sim" onchange="renderDual()"> Las dos cámaras grabaron los mismos swings a la vez</label>
  <button id="go" class="main" disabled onclick="analyze()">Analizar swing</button>
  <div class="pb"><i id="bar"></i></div><p id="st"></p>
@@ -257,12 +251,7 @@ function metrics(){
 }
 
 function diag(){
- const o=[],g=n=>+$(n).value,m=id=>M.find(x=>x.id===id),L=lefty(),push=L?'L':'R';
- const gd=g('gDir'),side=$('gSide').value;
- if(gd){
-  if(gd>=15&&side===push){const ev=['ee','ho'].filter(i=>m(i)&&m(i).st!=='ok').length;
-   o.push(['bad',`Golfboy: salida ${side}${gd}°. Para un ${L?'zurdo':'diestro'} la bola sale hacia el lado ${L?'izquierdo':'derecho'} (empuje/“push”). Con tanto ángulo el patrón es compatible con contacto en el hosel (shank) o una cara muy abierta. ${view()==='dtl'?(ev?'El vídeo lo respalda: hay señales de caderas hacia la bola y/o manos hacia fuera.':'En el vídeo no veo caderas ni manos desplazándose; comprueba con spray/cinta de impacto en el hosel.'):'Graba también desde atrás (DTL) para confirmar early extension y trayectoria de manos.'}`])}
-  else if(gd>=4)o.push([side===push?'warn':'warn',`Golfboy: salida ${side}${gd}°. ${side===push?'Empuje leve: cara abierta respecto al objetivo en el impacto.':'Tirón: cara cerrada respecto al objetivo.'}`])}
+ const o=[];
  const bad=M.filter(x=>x.st==='bad'),wa=M.filter(x=>x.st==='warn');
  bad.slice(0,3).forEach(x=>o.push(['bad',`${x.l}: ${x.val.toFixed(x.d)}${x.u}. ${x.tip}`]));
  if(!bad.length)wa.slice(0,2).forEach(x=>o.push(['warn',`${x.l}: ${x.val.toFixed(x.d)}${x.u}. ${x.tip}`]));
@@ -405,12 +394,9 @@ function renderDual(){
   if(y&&SAME.includes(x.id)){const w=x.ok?x.ok[1]-x.ok[0]:1,agree=Math.abs(x.val-y.val)<=.25*w+(x.id==='tempo'?.2:0),m=(x.val+y.val)/2;mk({...x,val:m,st:stat(m,x.ok)},'frente + atrás',agree?'alta':'baja: las cámaras discrepan')}
   else if(y)mk({...x,l:x.l+' · frente'},'frente','alta');
   else mk(x,'frente',SAME.includes(x.id)?'media':'alta')});
- (B||[]).forEach(y=>{const x=A&&A.find(z=>z.id===y.id);if(x&&SAME.includes(y.id))return;mk(x?{...y,l:y.l+' · atrás'}:y,'atrás',SAME.includes(y.id)?'media':'alta')});
- const gd=+$('gDir').value,hosel=gd>=15&&$('gSide').value===(lefty()?'L':'R');
- const pr=x=>({bad:2,warn:1}[x.st]||0)+(hosel&&['ee','ho','hs'].includes(x.id)?1:0)-(x.conf.startsWith('baja')?.5:0);
+ (B||[]).forEach(y=>{const x=A&&A.find(z=>z.id===y.id);if(x&&SAME.includes(y.id))return;mk(x?{...y,l:y.l+' · atrás'}:y,'atrás',SAME.includes(y.id)?'media':'alta')});  const pr=x=>({bad:2,warn:1}[x.st]||0)-(x.conf.startsWith("baja")?.5:0);
  const top=R.filter(x=>x.st==='warn'||x.st==='bad').sort((a,b)=>pr(b)-pr(a)).slice(0,3),f=x=>x.val.toFixed(x.d)+x.u;
  let h=`<div class="h">Vistas cargadas: ${A?'frente ✓':'frente —'} · ${B?'atrás ✓':'atrás —'}${A&&B?'':' · carga la otra vista (cambia “Cámara” y analiza) para un diagnóstico más fiable'}. Valores = mediana de ${[A&&DATA.face.length,B&&DATA.dtl.length].filter(Boolean).join(' y ')} swing(s).</div>`;
- if(hosel)h+=`<div class="dg bad">Golfboy marca salida ${$('gSide').value}${gd}°: prioridad al contacto de hosel. Miro primero caderas hacia la bola, manos hacia fuera y balanceo de cabeza.</div>`;
  h+=top.length?top.map((x,i)=>`<div class="dg ${x.st}"><b>${i+1}. ${x.l}: ${f(x)}</b> (rango ${x.ok[0]} a ${x.ok[1]}) · fuente: ${x.src} · confianza ${x.conf}<br>${x.tip}</div>`).join(''):'<div class="dg ok">Sin alertas en las métricas medidas.</div>';
  h+='<div style="margin-top:8px">'+R.map(x=>`<div class="h" style="border-left:3px solid var(--${x.st==='ok'?'ok':x.st==='warn'?'wa':x.st==='bad'?'ba':'mu'});padding-left:6px">${x.l}: <b>${f(x)}</b> · ${x.src} · conf. ${x.conf}</div>`).join('')+'</div>';
  if($('sim').checked&&A&&B){const a=DATA.face,b=DATA.dtl,n=Math.min(a.length,b.length),c=m=>`${m.filter(x=>x.st==='ok').length} OK / ${m.filter(x=>x.st==='bad').length} alertas`;
@@ -420,11 +406,11 @@ function renderDual(){
 draw();
 
 function save(){try{const h=JSON.parse(localStorage.getItem('swingHist')||'[]');
- h.unshift({d:new Date().toLocaleString(),club:clubName(),view:view(),gb:{c:$('gCarry').value,t:$('gTotal').value,s:$('gSpd').value,a:$('gAng').value,sd:$('gSide').value,dr:$('gDir').value},m:M.map(x=>[x.id,+x.val.toFixed(2),x.st])});
+ h.unshift({d:new Date().toLocaleString(),club:clubName(),view:view(),m:M.map(x=>[x.id,+x.val.toFixed(2),x.st])});
  localStorage.setItem('swingHist',JSON.stringify(h.slice(0,30)))}catch(e){}renderHist()}
 function renderHist(){let h=[];try{h=JSON.parse(localStorage.getItem('swingHist')||'[]')}catch(e){}
  $('hist').innerHTML=h.length?h.map(s=>{const g=id=>(s.m.find(x=>x[0]===id)||[])[1];const ok=s.m.filter(x=>x[2]==='ok').length,tot=s.m.filter(x=>x[2]!=='info').length;
-  return`<div class="h">${s.d} · ${s.club} · ${s.view.toUpperCase()} · tempo ${g('tempo')??'-'}:1 · ${ok}/${tot} OK${s.gb.dr?` · Golfboy ${s.gb.sd}${s.gb.dr}°`:''}</div>`}).join(''):'<div class="h">Sin sesiones guardadas.</div>'}
+  return`<div class="h">${s.d} · ${s.club} · ${s.view.toUpperCase()} · tempo ${g('tempo')??'-'}:1 · ${ok}/${tot} OK</div>`}).join(''):'<div class="h">Sin sesiones guardadas.</div>'}
 renderHist();
 
 /* --- VIDEO EXPORT ENGINE (MP4 / WebCodecs + Muxer + MediaRecorder fallback) --- */

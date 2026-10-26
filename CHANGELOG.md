@@ -9,6 +9,9 @@ All notable changes to this project will be documented in this file.
 - **Case-Insensitive 404 URL Fallback**: Added `404.html` client redirect to automatically route mistyped or lowercase URLs to the canonical production deployment (`https://tajallo.github.io/GOLFANALYZER/`).
 - **Instant Mobile Access via QR Code**: Generated on-screen QR access code for seamless scanning and opening in iOS Safari.
 
+### Removed
+- **Golfboy Integration**: Removed the optional Golfboy launch monitor input fields and telemetry cross-referencing logic to streamline the interface purely around pure video swing biomechanics.
+
 ## [4.6.0] - 2026-10-23
 ### Added
 - **3D World Landmark Tracking (`poseWorldLandmarks`)**: Full 3D rotational vector extraction (`turn3D`) using MediaPipe metric world coordinates $(x, y, z)$ for shoulder line (11-12) and hip line (23-24). Completely fixes the 2D foreshortening artifact where shoulder turn and X-Factor collapsed to 0° at top position.
