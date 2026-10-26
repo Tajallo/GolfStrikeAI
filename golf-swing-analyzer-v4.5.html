@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-title" content="Golf Pro">
 <meta name="theme-color" content="#0a0d14">
 <link rel="apple-touch-icon" href="https://img.icons8.com/color/180/golf.png">
-<title>Golf Swing Analyzer v5.0 Pro · Launch Monitor</title>
+<title>GolfStrike AI v5.0 Pro · Launch Monitor</title>
 <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5.1675469404/pose.js" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/mp4-muxer@latest/build/mp4-muxer.js"></script>
 <style>
@@ -329,7 +329,7 @@ h2{font-size:13px;color:var(--mu);text-transform:uppercase;letter-spacing:1px;ma
   <span style="font-size:26px">⚡</span>
   <div>
    <div style="display:flex;align-items:center;gap:6px">
-    <h1 style="font-size:18px;margin:0;font-weight:800;letter-spacing:0.3px" id="app-brand-title">PureStrike AI</h1>
+    <h1 style="font-size:18px;margin:0;font-weight:800;letter-spacing:0.3px" id="app-brand-title">GolfStrike AI</h1>
     <span style="background:linear-gradient(135deg,#00e6a4,#00d1ff);color:#04100b;font-size:10px;font-weight:800;padding:2px 6px;border-radius:6px;text-transform:uppercase">PRO TOUR 5.3</span>
    </div>
    <div style="display:flex;align-items:center;gap:8px;margin-top:2px">
@@ -901,7 +901,7 @@ function drawHud(ctx,width,height,i,curPH,hudData,lw){
  ctx.beginPath();roundRect(ctx,pad,pad,bw,bh,bh/2);ctx.fill();ctx.stroke();
  ctx.fillStyle='#ffffff';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(bText,pad+fs*.8,pad+bh/2);
  const club=clubName(),tv=(hudData.M&&(hudData.M.find(x=>x.id==='tempo')||{}).val)||0;
- const rText=`Golf Swing Analyzer · ${club}${tv?` · Tempo ${tv.toFixed(1)}:1`:''}`;
+ const rText=`GolfStrike AI · ${club}${tv?` · Tempo ${tv.toFixed(1)}:1`:''}`;
  const rtw=ctx.measureText(rText).width,rbw=rtw+fs*1.6;const rx=width-pad-rbw;
  ctx.fillStyle='rgba(10,13,20,0.85)';ctx.strokeStyle='rgba(255,255,255,0.2)';ctx.lineWidth=1;
  ctx.beginPath();roundRect(ctx,rx,pad,rbw,bh,bh/2);ctx.fill();ctx.stroke();
@@ -1871,7 +1871,7 @@ async function analyzeDual() {
 let currentUser = null;
 
 function initUserSession() {
- const saved = localStorage.getItem('pureStrikeUser');
+ const saved = localStorage.getItem('golfStrikeUser');
  if (saved) {
   try {
    currentUser = JSON.parse(saved);
@@ -1897,15 +1897,15 @@ function simulateLogin(provider) {
  };
  credits = currentUser.credits;
  updateCreditsUI();
- localStorage.setItem('pureStrikeUser', JSON.stringify(currentUser));
+ localStorage.setItem('golfStrikeUser', JSON.stringify(currentUser));
  applyUserSessionUI();
  closeAuthModal();
- alert(`🎉 ¡Bienvenido a PureStrike AI! Sesión iniciada con ${isApple ? 'Apple ID' : 'Google'}. Te hemos añadido +2 créditos de bienvenida.`);
+ alert(`🎉 ¡Bienvenido a GolfStrike AI! Sesión iniciada con ${isApple ? 'Apple ID' : 'Google'}. Te hemos añadido +2 créditos de bienvenida.`);
 }
 
 function simulateLogout() {
  currentUser = null;
- localStorage.removeItem('pureStrikeUser');
+ localStorage.removeItem('golfStrikeUser');
  $('login-open-btn').hidden = false;
  $('user-profile-badge').hidden = true;
  $('user-status-text').textContent = '· Modo Libre';
@@ -2087,7 +2087,7 @@ function downloadShareCard() {
 }
 
 function shareToWhatsApp() {
- const text = encodeURIComponent(`🏌️‍♂️ ¡Mira mi golpe con PureStrike AI!\n🚀 Distancia: ${LM ? LM.flight.total_yd : 168} yd\n⚡ Velocidad Bola: ${LM ? LM.ballSpeed_mph : 101} mph\n💥 Smash Factor: ${LM ? LM.smash.toFixed(2) : 1.39}\nAnalizado con PureStrike AI (Zurdo - Hierro 8).`);
+ const text = encodeURIComponent(`🏌️‍♂️ ¡Mira mi golpe con GolfStrike AI!\n🚀 Distancia: ${LM ? LM.flight.total_yd : 168} yd\n⚡ Velocidad Bola: ${LM ? LM.ballSpeed_mph : 101} mph\n💥 Smash Factor: ${LM ? LM.smash.toFixed(2) : 1.39}\nAnalizado con GolfStrike AI (Zurdo - Hierro 8).`);
  window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank');
 }
 

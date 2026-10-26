@@ -1,11 +1,17 @@
-# Changelog - Golf Swing Analyzer
+# Changelog - GolfStrike AI
 
 All notable changes to this project will be documented in this file.
 
+## [5.5.0] - 2026-10-26
+### Rebranded to GolfStrike AI
+- **Rebautizo Oficial de Marca ("GolfStrike AI")**: Actualización unificada del nombre e identidad visual en toda la aplicación, títulos HTML, metadatos PWA, cabecera de la app, tarjetas sociales, mensajes de bienvenida y almacenamiento de perfil.
+- **Nuevo README.md Oficial**: Documentación exhaustiva del proyecto con insignias de estado, guía de arquitectura multi-cámara (1, 2 o 3 móviles), comparativa de competencia y especificaciones técnicas.
+- **Preparación de Repositorio**: Configuración lista para el cambio de nombre del repositorio en GitHub a `GolfStrike-AI`.
+
 ## [5.4.0] - 2026-10-26
-### Added & Commercial Launch (PureStrike AI & The 5 Pillars)
+### Added & Commercial Launch (GolfStrike AI & The 5 Pillars)
 - **Autenticación Social (Sign In with Apple & Google)**: Sistema de inicio de sesión nativo (" Continuar con Apple" oficial y "Continuar con Google"), gestión de perfil de usuario en la cabecera, avatar dinámico, persistencia en `localStorage` y bonificación de +2 créditos gratis de bienvenida.
-- **Identidad de Marca Comercial ("PureStrike AI - Pro Tour")**: Nueva cabecera estilizada de alto impacto, logotipo brillante y diseño UI de nivel App Store.
+- **Identidad de Marca Comercial ("GolfStrike AI - Pro Tour")**: Nueva cabecera estilizada de alto impacto, logotipo brillante y diseño UI de nivel App Store.
 - **Barra de Navegación "Los 5 Pilares de Experiencia"**:
   - `01. Auto-Record`: Detección manos libres de colocación en Address.
   - `02. Ajustes Pro`: Configuración de 240 fps, obturación rápida y compensación de bola.
@@ -135,7 +141,7 @@ All notable changes to this project will be documented in this file.
 
 ## [1.0.0] - 2026-04-19
 ### Added
-- Initial functional version of the Golf Swing Analyzer.
+- Initial functional version of the GolfStrike AI.
 - Basic tab navigation (Upload, Analysis, Compare, History).
 - Simple MediaPipe Pose integration.
 - Responsive layout for mobile and desktop.
