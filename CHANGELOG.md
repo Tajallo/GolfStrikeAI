@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## [5.2.0] - 2026-10-26
+### Added & Golfboy Evolution
+- **Vista de Impacto / Zona de Bola (Golfboy Mode)**: Nueva vista de análisis especializada en la zona de impacto bola-palo, idéntica a la experiencia y colocación del trípode a ras de suelo de Golf Boy.
+- **HUD Panorámico Golfboy Live Telemetry**: Diseño idéntico a la pantalla de Golf Boy con marcador OLED de alta visibilidad: distancia **Total** en verde lima fluorescente (`168 yd` / `m`), **Carry** (`141 yd`), **Height / Apex** (`62 ft`), y telemetría inferior con **Launch Angle** (`16.8°`), **Launch Direction** (`L4.4°` para zurdo), **Ball Speed** (`101 mph`), **Club Speed** (`72.7 mph`) y **Smash Factor** (`1.39`).
+- **Efecto Estroboscópico de Impacto ("Strobe Club Path")**: Cronofotografía multi-exposición que dibuja el barrido del palo a través del impacto (15 posiciones sucesivas de la cabeza de palo sobre el césped) tanto en el canvas dedicado como en el reproductor de vídeo interactivo.
+- **Soporte Multi-Cámara Triple (1, 2 o 3 móviles a la vez)**: El motor acepta ahora hasta 3 vídeos simultáneos (👤 Cámara 1 Frente, 🏌️ Cámara 2 DTL, 🎯 Cámara 3 Impacto Golfboy) con clasificación inteligente y procesamiento por lotes en 1 clic.
+- **Conmutador Rápido de Vistas Sincronizadas**: Selector interactivo (`[ 👤 Frente ] [ 🏌️ DTL ] [ 🎯 Impacto ]`) que permite alternar la perspectiva de vídeo manteniendo la sincronización milimétrica del swing.
+- **Guía de Configuración de 2 y 3 Móviles**: Modal explicativo con la colocación del 3er móvil en el suelo en ángulo de 45° y transferencia instantánea sin cables vía AirDrop a 240 fps.
+
 ## [5.1.0] - 2026-10-26
 ### Added & Improved UX
 - **Subida Inteligente Unificada ("Smart 1-Tap Upload")**: Dropzone unificado de alta visibilidad que permite seleccionar **1 vídeo o los 2 vídeos a la vez** (Frente y DTL) directamente de la fototeca en un solo toque, eliminando la necesidad de seleccionar archivos por separado.

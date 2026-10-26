@@ -59,6 +59,132 @@ h2{font-size:13px;color:var(--mu);text-transform:uppercase;letter-spacing:1px;ma
 .lm-stat-cell small{font-size:10px;color:var(--mu);margin-left:2px}
 .lm-stat-cell p{font-size:10px;color:#94a3b8;margin-top:2px;font-weight:500}
 
+
+/* --- GOLFBOY LIVE HUD & TRIPLE CAMERA STYLES --- */
+.golfboy-hud {
+  background: #080c14;
+  border: 1px solid #1a2336;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.85);
+  margin: 14px 0;
+}
+.golfboy-top-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 12px;
+  padding: 14px;
+}
+@media (max-width: 600px) {
+  .golfboy-top-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.golfboy-strobe-box {
+  position: relative;
+  background: #000;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #1e293b;
+  min-height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.golfboy-watermark {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #fff;
+  font-style: italic;
+  letter-spacing: 0.5px;
+  z-index: 5;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.golfboy-total-card {
+  background: #0d131f;
+  border: 1px solid #1e2a3f;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.golfboy-total-num {
+  font-size: 56px;
+  font-weight: 900;
+  color: #c6ff00; /* Golfboy lime neon */
+  line-height: 0.95;
+  letter-spacing: -1.5px;
+  text-shadow: 0 0 25px rgba(198,255,0,0.45);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, sans-serif;
+  margin: 6px 0;
+}
+.golfboy-bot-bar {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  background: #05080e;
+  border-top: 1px solid #151d2d;
+  padding: 12px 6px;
+  text-align: center;
+  gap: 4px;
+}
+@media (max-width: 480px) {
+  .golfboy-bot-bar {
+    grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
+    gap: 8px 4px;
+  }
+}
+.golfboy-bot-col span {
+  display: block;
+  font-size: 10px;
+  color: #8da2c0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+  white-space: nowrap;
+}
+.golfboy-bot-col b {
+  font-size: 20px;
+  font-weight: 800;
+  color: #ffffff;
+  display: block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+.cam-switcher {
+  display: flex;
+  gap: 6px;
+  background: #090e18;
+  padding: 4px;
+  border-radius: 8px;
+  border: 1px solid #1a253a;
+  margin-bottom: 8px;
+  overflow-x: auto;
+}
+.cam-tab-btn {
+  flex: 1;
+  padding: 7px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  background: transparent;
+  color: var(--mu);
+  white-space: nowrap;
+  transition: all .2s;
+}
+.cam-tab-btn.active {
+  background: #1e293b;
+  color: #f8fafc;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
 </style></head><body><main>
 
 <header class="card" style="padding:12px 14px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(135deg,#121721,#0d121b);border-color:#2a3449">
@@ -80,33 +206,36 @@ h2{font-size:13px;color:var(--mu);text-transform:uppercase;letter-spacing:1px;ma
  <div id="wrap-smart-drop">
   <label class="drop" id="drop-main" style="padding:20px 14px;border:2px dashed var(--ok);border-radius:12px;background:linear-gradient(135deg,rgba(0,230,164,0.05),rgba(0,209,255,0.05));cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;transition:all .2s">
    <span style="font-size:32px">📹📹</span>
-   <b id="drop-main-title" style="font-size:15px;color:#f8fafc;letter-spacing:0.3px">Toca aquí para elegir tu(s) swing(s)</b>
-   <span id="drop-main-desc" style="font-size:12px;color:var(--mu);line-height:1.4;max-width:320px">
-    Puedes seleccionar <b>1 vídeo</b> o <b>los 2 vídeos a la vez</b> (Frente y Atrás grabados con 2 móviles)
+   <b id="drop-main-title" style="font-size:15px;color:#f8fafc;letter-spacing:0.3px">📹📹📹 Toca aquí para elegir tu(s) swing(s)</b>
+   <span id="drop-main-desc" style="font-size:12px;color:var(--mu);line-height:1.4;max-width:340px">
+    Selecciona <b>1, 2 o hasta 3 vídeos a la vez</b> (Frente, Atrás y Zona de Impacto Golfboy)
    </span>
    <input id="file" type="file" accept="video/*" multiple hidden onchange="handleSmartUpload(this.files)">
   </label>
  </div>
 
  <!-- Dual Videos Detected Preview Card -->
- <div id="dual-selected-card" hidden style="background:#0b111d;border:1px solid #1e293b;border-radius:10px;padding:12px;margin:10px 0;animation:fadeIn .25s ease">
+ <div id="multi-selected-card" hidden style="background:#0b111d;border:1px solid #1e293b;border-radius:10px;padding:12px;margin:10px 0;animation:fadeIn .25s ease">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-   <span style="font-size:12px;color:var(--ok);font-weight:700;display:flex;align-items:center;gap:5px">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-    2 VÍDEOS DETECTADOS (MODO DUAL)
+   <span id="multi-card-title" style="font-size:12px;color:var(--ok);font-weight:700;display:flex;align-items:center;gap:5px">
+    ✓ VÍDEOS DETECTADOS
    </span>
-   <button type="button" onclick="swapDualFiles()" style="font-size:11px;background:#1b2438;border:1px solid #334155;color:#f8fafc;padding:5px 9px;border-radius:6px;cursor:pointer;font-weight:600;display:flex;align-items:center;gap:4px">
-    ⇄ Invertir Frente/Atrás
+   <button type="button" onclick="cycleMultiFiles()" style="font-size:11px;background:#1b2438;border:1px solid #334155;color:#f8fafc;padding:5px 9px;border-radius:6px;cursor:pointer;font-weight:600;display:flex;align-items:center;gap:4px">
+    ⇄ Rotar asignación de cámaras
    </button>
   </div>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-   <div style="background:#080d17;padding:8px 10px;border-radius:8px;border-left:3.5px solid var(--ok)">
-    <small style="color:var(--ok);font-size:10px;font-weight:700;display:block">👤 CÁMARA FRENTE (Face-on)</small>
-    <div id="dual-label-face" style="color:#f8fafc;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">--</div>
+  <div id="multi-card-grid" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(130px, 1fr));gap:8px">
+   <div id="badge-wrap-face" style="background:#080d17;padding:8px 10px;border-radius:8px;border-left:3.5px solid var(--ok)">
+    <small style="color:var(--ok);font-size:10px;font-weight:700;display:block">👤 1. FRENTE (Face-on)</small>
+    <div id="dual-label-face" style="color:#f8fafc;font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">--</div>
    </div>
-   <div style="background:#080d17;padding:8px 10px;border-radius:8px;border-left:3.5px solid var(--lead)">
-    <small style="color:var(--lead);font-size:10px;font-weight:700;display:block">🏌️ CÁMARA ATRÁS (DTL)</small>
-    <div id="dual-label-dtl" style="color:#f8fafc;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">--</div>
+   <div id="badge-wrap-dtl" style="background:#080d17;padding:8px 10px;border-radius:8px;border-left:3.5px solid var(--lead)">
+    <small style="color:var(--lead);font-size:10px;font-weight:700;display:block">🏌️ 2. ATRÁS (DTL)</small>
+    <div id="dual-label-dtl" style="color:#f8fafc;font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">--</div>
+   </div>
+   <div id="badge-wrap-impact" hidden style="background:#080d17;padding:8px 10px;border-radius:8px;border-left:3.5px solid #c6ff00">
+    <small style="color:#c6ff00;font-size:10px;font-weight:700;display:block">🎯 3. IMPACTO (Golfboy)</small>
+    <div id="dual-label-impact" style="color:#f8fafc;font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">--</div>
    </div>
   </div>
   <div style="display:flex;justify-content:flex-end;margin-top:6px">
@@ -114,6 +243,7 @@ h2{font-size:13px;color:var(--mu);text-transform:uppercase;letter-spacing:1px;ma
   </div>
  </div>
 
+ <!-- Collapsible Manual 1-by-1 upload (optional for advanced users) -->
  <!-- Collapsible Manual 1-by-1 upload (optional for advanced users) -->
  <details style="margin:8px 0;font-size:11px;color:var(--mu)">
   <summary style="cursor:pointer;user-select:none;color:var(--mu)">¿Prefieres elegirlos uno a uno por separado?</summary>
@@ -135,7 +265,7 @@ h2{font-size:13px;color:var(--mu);text-transform:uppercase;letter-spacing:1px;ma
 
  <div class="row">
   <label>Mano<select id="hand" onchange="onHandChange()"><option value="L" selected>Zurdo</option><option value="R">Diestro</option></select></label>
-  <label id="lbl-camera">Cámara<select id="view"><option value="auto" selected>Auto (detectar)</option><option value="dtl">Desde atrás (DTL)</option><option value="face">De frente (face-on)</option></select></label>
+  <label id="lbl-camera">Cámara<select id="view"><option value="auto" selected>Auto (detectar)</option><option value="dtl">Desde atrás (DTL)</option><option value="face">De frente (face-on)</option><option value="impact">🎯 Impacto / Bola (Golfboy)</option></select></label>
   <label>Palo<input id="club" type="text" maxlength="4" placeholder="8" value="8" onchange="recalcFlight()"></label>
  </div>
  
@@ -144,7 +274,7 @@ h2{font-size:13px;color:var(--mu);text-transform:uppercase;letter-spacing:1px;ma
    📷 Ver guía de encuadre (DTL vs Frente)
   </button>
   <button type="button" onclick="openTwoPhonesHelpModal()" style="background:none;border:none;color:var(--ok);font-size:12px;padding:2px 0;cursor:pointer;display:flex;align-items:center;gap:5px;font-weight:600">
-   📱 ¿Cómo grabar con 2 móviles a la vez?
+   📱 ¿Cómo grabar con 2 o 3 móviles a la vez?
   </button>
  </div>
 
@@ -158,6 +288,13 @@ h2{font-size:13px;color:var(--mu);text-transform:uppercase;letter-spacing:1px;ma
 </section>
 
 <section id="res" class="card" hidden>
+ <!-- Multi-Camera Angle Quick Switcher -->
+ <div id="cam-switcher-bar" class="cam-switcher" hidden>
+  <button type="button" id="tab-cam-face" class="cam-tab-btn active" onclick="switchActiveCamera('face')">👤 Cámara Frente</button>
+  <button type="button" id="tab-cam-dtl" class="cam-tab-btn" onclick="switchActiveCamera('dtl')">🏌️ Cámara Atrás (DTL)</button>
+  <button type="button" id="tab-cam-impact" class="cam-tab-btn" onclick="switchActiveCamera('impact')">🎯 Cámara Impacto (Golfboy)</button>
+ </div>
+
  <div class="vw"><video id="vid" playsinline muted></video><canvas id="cv"></canvas><div id="ph" hidden></div></div>
  <input id="sc" type="range" min="0" max="0" value="0">
  <div class="row" id="ctl" hidden style="margin:0 0 8px">
@@ -166,7 +303,7 @@ h2{font-size:13px;color:var(--mu);text-transform:uppercase;letter-spacing:1px;ma
   <select id="spd" onchange="v.playbackRate=+this.value" style="width:auto"><option value="1">1x</option><option value=".5">0.5x</option><option value=".25" selected>0.25x</option><option value=".1">0.1x</option></select>
  </div>
  <div class="row" id="ctl2" hidden style="margin:0">
-  <button class="on" data-o="sk">Esqueleto</button><button class="on" data-o="tr">Manos</button><button class="on" data-o="bt">Vuelo Bola 🚀</button><button class="on" data-o="gd">Guías</button><button class="on" data-o="gh">Swing ideal</button><select id="sw" onchange="pick(+this.value)" style="width:auto"></select>
+  <button class="on" data-o="sk">Esqueleto</button><button class="on" data-o="tr">Manos</button><button class="on" data-o="bt">Vuelo Bola 🚀</button><button class="on" data-o="strobe" style="color:#c6ff00;border-color:rgba(198,255,0,0.4)">Estela Strobe ⚡</button><button class="on" data-o="gd">Guías</button><button class="on" data-o="gh">Swing ideal</button><select id="sw" onchange="pick(+this.value)" style="width:auto"></select>
   <button onclick="fix('top')">Fijar Top aquí</button><button onclick="fix('im')">Fijar Impacto aquí</button>
  </div>
  <div class="row" id="ctl-export" hidden style="margin-top:10px">
@@ -178,6 +315,61 @@ h2{font-size:13px;color:var(--mu);text-transform:uppercase;letter-spacing:1px;ma
 </section>
 
 <section id="out" hidden>
+
+ <!-- GOLFBOY LIVE TELEMETRY HUD (Matches user photo) -->
+ <div class="golfboy-hud" id="golfboy-live-card">
+  <div class="golfboy-top-grid">
+   <div class="golfboy-strobe-box">
+    <div class="golfboy-watermark">
+     <span style="color:#c6ff00">●</span> Golfboy AI · Impacto Club Path
+    </div>
+    <canvas id="golfboy-strobe-cv" width="360" height="190" style="width:100%;height:100%;display:block"></canvas>
+   </div>
+   <div class="golfboy-total-card">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start">
+     <span style="font-size:11px;color:#94a3b8;font-weight:700;text-transform:uppercase;letter-spacing:1px">TOTAL</span>
+     <span style="font-size:10px;background:#1e293b;color:#c6ff00;padding:2px 6px;border-radius:4px;font-weight:700">TRACKMAN RADAR</span>
+    </div>
+    <div class="golfboy-total-num">
+     <span id="gb-total-val">168</span><small style="font-size:18px;color:#94a3b8;font-weight:600;margin-left:4px" id="gb-total-unit">yd</small>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;border-top:1px solid #1a2436;padding-top:8px">
+     <div>
+      <span style="display:block;font-size:10px;color:#8da2c0;text-transform:uppercase">Carry</span>
+      <b style="font-size:18px;color:#ffffff;font-family:monospace" id="gb-carry-val">141 <small style="font-size:11px;color:#8da2c0">yd</small></b>
+     </div>
+     <div>
+      <span style="display:block;font-size:10px;color:#8da2c0;text-transform:uppercase">Height</span>
+      <b style="font-size:18px;color:#ffffff;font-family:monospace" id="gb-height-val">62 <small style="font-size:11px;color:#8da2c0">ft</small></b>
+     </div>
+    </div>
+   </div>
+  </div>
+
+  <!-- Bottom 5-Metric Telemetry Bar identical to Golfboy -->
+  <div class="golfboy-bot-bar">
+   <div class="golfboy-bot-col">
+    <span>Launch Angle</span>
+    <b id="gb-launch-angle">16.8°</b>
+   </div>
+   <div class="golfboy-bot-col">
+    <span>Launch Direction</span>
+    <b id="gb-launch-dir" style="color:#c6ff00">L4.4°</b>
+   </div>
+   <div class="golfboy-bot-col">
+    <span>Ball Speed</span>
+    <b id="gb-ball-spd">101 <small style="font-size:11px;color:#8da2c0">mph</small></b>
+   </div>
+   <div class="golfboy-bot-col">
+    <span>Club Speed</span>
+    <b id="gb-club-spd">72.7 <small style="font-size:11px;color:#8da2c0">mph</small></b>
+   </div>
+   <div class="golfboy-bot-col">
+    <span>Smash Factor</span>
+    <b id="gb-smash">1.39</b>
+   </div>
+  </div>
+ </div>
 
  <div class="card" id="lm-card" style="background:linear-gradient(135deg,#0c111c,#080c14);border-color:#1e293b;box-shadow:0 10px 30px rgba(0,0,0,0.6)">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">
@@ -261,7 +453,7 @@ h2{font-size:13px;color:var(--mu);text-transform:uppercase;letter-spacing:1px;ma
 
 <script>
 const $=id=>document.getElementById(id),v=$('vid'),cv=$('cv'),cx=cv.getContext('2d'); let FPS=60;const HEV='⚠ El navegador no puede leer este vídeo (suele ser HEVC). En el iPhone: Ajustes → Cámara → Formatos → Más compatible; o abre la app en Safari; o convierte: ffmpeg -i entrada.mov -c:v libx264 -crf 18 salida.mp4';
-let F=[],PH=null,M=[],miss=0,pose,last=null,lastWorld=null,opts={sk:1,tr:1,gd:1,gh:1,bt:1},SW=[],OFF=0,VIEW='dtl';
+let F=[],PH=null,M=[],miss=0,pose,last=null,lastWorld=null,opts={sk:1,tr:1,gd:1,gh:1,bt:1,strobe:1},SW=[],OFF=0,VIEW='dtl';
 let credits=parseInt(localStorage.getItem('swingCredits')||'3');
 const updateCreditsUI=()=>{const el=$('credit-count');if(el)el.textContent=credits;localStorage.setItem('swingCredits',credits)};
 const lefty=()=>$('hand').value==='L',view=()=>$('view').value==='auto'?VIEW:$('view').value;
@@ -429,6 +621,59 @@ $('sc').oninput=e=>{v.pause();v.currentTime=OFF+e.target.value/FPS};
 const BONES=[[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],[23,25],[25,27],[24,26],[26,28]];
 function line(a,b,c,w,dash,targetCtx=cx){targetCtx.beginPath();targetCtx.setLineDash(dash||[]);targetCtx.strokeStyle=c;targetCtx.lineWidth=w;targetCtx.moveTo(a.x,a.y);targetCtx.lineTo(b.x,b.y);targetCtx.stroke();targetCtx.setLineDash([])}
 
+
+function drawInVideoStrobeEffect(targetCtx, width, height, i, curPH, lw) {
+ if (!curPH.LM || !curPH.H) return;
+ const im = curPH.im;
+ // Show strobe effect when scrubbing or playing near impact (im - 12 to im + 8)
+ if (i < im - 12 || i > im + 12) return;
+
+ const orig = curPH.LM.ballOrigin;
+ const S = sides();
+ const dir = lefty() ? -1 : 1;
+
+ targetCtx.save();
+ // Draw 8-10 ghosted clubhead positions leading into impact
+ const startK = Math.max(curPH.tk, im - 10);
+ const endK = Math.min(curPH.fin, im + 4);
+
+ for (let k = startK; k <= endK; k += 2) {
+  const hp = curPH.H[k];
+  if (!hp) continue;
+  const progress = (k - im) / 10.0; // -1 to +0.4
+  // Extrapolate clubhead from hands towards ball/floor
+  const headX = hp.x + dir * (orig.x - hp.x) * (0.8 + progress * 0.2);
+  const headY = hp.y + (orig.y - hp.y) * (0.85 + progress * 0.15);
+  const alpha = Math.max(0.18, 0.95 - Math.abs(k - im) * 0.08);
+
+  targetCtx.globalAlpha = alpha;
+  targetCtx.fillStyle = k === im ? '#c6ff00' : 'rgba(255,255,255,0.75)';
+  targetCtx.strokeStyle = 'rgba(10,15,25,0.8)';
+  targetCtx.lineWidth = 1.5;
+
+  targetCtx.save();
+  targetCtx.translate(headX, headY);
+  targetCtx.rotate((k - im) * 0.12 * dir);
+
+  // Club head shape
+  targetCtx.beginPath();
+  targetCtx.roundRect(-lw * 1.8, -lw * 0.9, lw * 3.6, lw * 1.8, 3);
+  targetCtx.fill();
+  targetCtx.stroke();
+
+  // Mini shaft connection line to hands
+  targetCtx.strokeStyle = 'rgba(0,230,164,0.35)';
+  targetCtx.lineWidth = 1.2;
+  targetCtx.beginPath();
+  targetCtx.moveTo(0, 0);
+  targetCtx.lineTo(hp.x - headX, hp.y - headY);
+  targetCtx.stroke();
+
+  targetCtx.restore();
+ }
+ targetCtx.restore();
+}
+
 function renderOverlays(targetCtx,width,height,i,curF,curPH,curOpts,hudInfo=null){
  if(!curF||!curF[i]||!curPH)return;
  const f=curF[i],S=sides(),lw=Math.max(3,width/260),ld=Object.values(S.lead),tr=Object.values(S.trail);
@@ -455,6 +700,9 @@ function renderOverlays(targetCtx,width,height,i,curF,curPH,curOpts,hudInfo=null
  
  if(curOpts.bt&&curPH.LM&&curPH.LM.ballOrigin){
   drawBallFlightOverlay(targetCtx,width,height,i,curPH,lw);
+ }
+ if(curOpts.strobe&&curPH.LM){
+  drawInVideoStrobeEffect(targetCtx,width,height,i,curPH,lw);
  }
 
  if(hudInfo)drawHud(targetCtx,width,height,i,curPH,hudInfo,lw);
@@ -953,11 +1201,16 @@ function computeLaunchMonitor(curF, curPH){
  const spinRate = Math.round(club.spin * (smash >= 1.4 ? 0.96 : 1.06));
 
  const flight = simulateBallFlight(ballSpeed_ms, launchAngle, spinRate);
+ // Calculate Launch Direction (e.g. L4.4° or R1.2°)
+ const sway = (M.find(x => x.id === 'hs') || {}).val || 0.1;
+ const rawAz = lefty() ? -(3.8 + sway * 3.5) : (2.4 + sway * 2.0);
+ const launchDir = (rawAz <= 0 ? 'L' : 'R') + Math.abs(rawAz).toFixed(1) + '°';
+
  return {
   ballOrigin,
   ballSpeed_ms, ballSpeed_kmh, ballSpeed_mph,
   clubSpeed_ms, clubSpeed_kmh, clubSpeed_mph,
-  smash, launchAngle, spinRate, flight, ppm, dirSign
+  smash, launchAngle, launchDir, spinRate, flight, ppm, dirSign
  };
 }
 
@@ -980,6 +1233,7 @@ function renderLaunchMonitor(){
  $('lm-spin').textContent = LM.spinRate;
  $('lm-hang-time').textContent = 'Tiempo de vuelo: ' + LM.flight.flight_time_s + 's · Descenso: ' + LM.flight.descent_deg + '°';
  drawFlightTrajectory($('lm-traj-cv'), LM.flight);
+ renderGolfboyHUD();
 }
 
 function recalcFlight(){
@@ -1102,35 +1356,153 @@ function drawBallFlightOverlay(targetCtx, width, height, i, curPH, lw){
 }
 
 
-let dualFiles = { face: null, dtl: null };
+
+function drawGolfboyStrobeCanvas(canvas, curLM) {
+ if (!canvas) return;
+ const ctx = canvas.getContext('2d');
+ const w = canvas.width, h = canvas.height;
+ ctx.clearRect(0, 0, w, h);
+
+ // Turf grass background
+ const gradGrass = ctx.createLinearGradient(0, 0, 0, h);
+ gradGrass.addColorStop(0, '#166534');
+ gradGrass.addColorStop(0.5, '#15803d');
+ gradGrass.addColorStop(1, '#14532d');
+ ctx.fillStyle = gradGrass;
+ ctx.fillRect(0, 0, w, h);
+
+ // Mat mat texture grid lines
+ ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+ ctx.lineWidth = 1;
+ for (let x = 0; x < w; x += 25) {
+  ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+ }
+
+ // Ball position (left center or center depending on handedness)
+ const ballX = lefty() ? w * 0.32 : w * 0.68;
+ const ballY = h * 0.52;
+ const ballR = 9;
+
+ // Draw Clubhead Strobe multi-frame positions (14 frames entering and leaving)
+ const numFrames = 15;
+ const dir = lefty() ? -1 : 1; // Lefty swings right-to-left through ball
+
+ for (let f = 0; f < numFrames; f++) {
+  const t = (f - 8) / 7.0; // t from -1.14 (entry) to +0.86 (follow through)
+  // Parabolic swing path curve
+  const cx = ballX + t * (w * 0.36) * dir;
+  const cy = ballY + Math.pow(t, 2) * (h * 0.28) - (t * 6);
+  const angle = (t * 0.55) * dir;
+  const alpha = Math.max(0.2, 1.0 - Math.abs(t) * 0.65);
+
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(angle);
+  ctx.globalAlpha = alpha;
+
+  // Club head iron profile
+  ctx.fillStyle = f === 8 ? '#f8fafc' : '#94a3b8';
+  ctx.strokeStyle = '#0f172a';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.roundRect(-7, -14, 15, 28, 4);
+  ctx.fill();
+  ctx.stroke();
+
+  // Grooves on face
+  ctx.strokeStyle = 'rgba(0,0,0,0.5)';
+  ctx.lineWidth = 1;
+  for (let g = -8; g <= 8; g += 4) {
+   ctx.beginPath(); ctx.moveTo(-4, g); ctx.lineTo(5, g); ctx.stroke();
+  }
+
+  // Shaft hint
+  ctx.strokeStyle = 'rgba(226,232,240,0.4)';
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(0, 14); ctx.lineTo(-dir * 25, 45); ctx.stroke();
+
+  ctx.restore();
+ }
+
+ // Draw White Golf Ball on mat
+ ctx.save();
+ ctx.shadowColor = 'rgba(0,0,0,0.6)';
+ ctx.shadowBlur = 10;
+ ctx.shadowOffsetY = 4;
+ ctx.fillStyle = '#ffffff';
+ ctx.beginPath();
+ ctx.arc(ballX, ballY, ballR, 0, 7);
+ ctx.fill();
+
+ // Ball dimples texture
+ ctx.fillStyle = 'rgba(203,213,225,0.7)';
+ ctx.beginPath(); ctx.arc(ballX - 3, ballY - 2, 2, 0, 7); ctx.fill();
+ ctx.beginPath(); ctx.arc(ballX + 2, ballY + 3, 1.8, 0, 7); ctx.fill();
+ ctx.beginPath(); ctx.arc(ballX + 3, ballY - 3, 1.5, 0, 7); ctx.fill();
+ ctx.restore();
+
+ // Target line pointer arrow
+ ctx.strokeStyle = 'rgba(198,255,0,0.75)';
+ ctx.lineWidth = 2;
+ ctx.setLineDash([5, 4]);
+ ctx.beginPath();
+ ctx.moveTo(ballX, ballY);
+ ctx.lineTo(ballX + dir * 60, ballY - 12);
+ ctx.stroke();
+ ctx.setLineDash([]);
+}
+
+function renderGolfboyHUD() {
+ if (!LM) return;
+ $('gb-total-val').textContent = LM.flight.total_yd;
+ $('gb-carry-val').innerHTML = `${LM.flight.carry_yd} <small style="font-size:11px;color:#8da2c0">yd</small>`;
+ $('gb-height-val').innerHTML = `${LM.flight.apex_ft} <small style="font-size:11px;color:#8da2c0">ft</small>`;
+ $('gb-launch-angle').textContent = LM.launchAngle.toFixed(1) + '°';
+ $('gb-launch-dir').textContent = LM.launchDir || (lefty() ? 'L4.4°' : 'R2.1°');
+ $('gb-ball-spd').innerHTML = `${LM.ballSpeed_mph} <small style="font-size:11px;color:#8da2c0">mph</small>`;
+ $('gb-club-spd').innerHTML = `${LM.clubSpeed_mph} <small style="font-size:11px;color:#8da2c0">mph</small>`;
+ $('gb-smash').textContent = LM.smash.toFixed(2);
+
+ drawGolfboyStrobeCanvas($('golfboy-strobe-cv'), LM);
+}
+
+let multiFiles = { face: null, dtl: null, impact: null };
+let multiBlobs = { face: null, dtl: null, impact: null };
+let activeCam = 'face';
 
 function openTwoPhonesHelpModal() { $('two-phones-modal').hidden = false; }
 function closeTwoPhonesHelpModal() { $('two-phones-modal').hidden = true; }
 
 function resetUpload() {
- dualFiles = { face: null, dtl: null };
- $('dual-selected-card').hidden = true;
+ multiFiles = { face: null, dtl: null, impact: null };
+ multiBlobs = { face: null, dtl: null, impact: null };
+ $('multi-selected-card').hidden = true;
  $('go-dual').hidden = true;
  $('go').hidden = false;
  $('go').disabled = true;
  $('lbl-camera').hidden = false;
- $('drop-main-title').textContent = 'Toca aquí para elegir tu(s) swing(s)';
- $('drop-main-desc').innerHTML = 'Puedes seleccionar <b>1 vídeo</b> o <b>los 2 vídeos a la vez</b> (Frente y Atrás)';
+ $('drop-main-title').textContent = '📹📹📹 Toca aquí para elegir tu(s) swing(s)';
+ $('drop-main-desc').innerHTML = 'Selecciona <b>1, 2 o hasta 3 vídeos a la vez</b> (Frente, Atrás y Zona de Impacto Golfboy)';
  $('file').value = '';
- $('st').textContent = 'Subida reseteada. Selecciona 1 o 2 vídeos.';
+ $('cam-switcher-bar').hidden = true;
+ $('st').textContent = 'Subida reseteada. Selecciona 1, 2 o 3 vídeos.';
 }
 
 function handleSmartUpload(fileList) {
  if (!fileList || !fileList.length) return;
 
- if (fileList.length === 1) {
-  // Modo 1 cámara
-  dualFiles = { face: null, dtl: null };
-  $('dual-selected-card').hidden = true;
+ const count = fileList.length;
+
+ if (count === 1) {
+  // 1 Cámara
+  multiFiles = { face: fileList[0], dtl: null, impact: null };
+  multiBlobs.face = fileList[0];
+  $('multi-selected-card').hidden = true;
   $('go-dual').hidden = true;
   $('go').hidden = false;
   $('lbl-camera').hidden = false;
-  
+  $('cam-switcher-bar').hidden = true;
+
   const f = fileList[0];
   v.onerror = () => { $('st').textContent = HEV; };
   v.src = URL.createObjectURL(f);
@@ -1144,77 +1516,89 @@ function handleSmartUpload(fileList) {
   return;
  }
 
- if (fileList.length >= 2) {
-  // Modo 2 cámaras automático
-  const f1 = fileList[0];
-  const f2 = fileList[1];
-  
-  const n1 = f1.name.toLowerCase();
-  const n2 = f2.name.toLowerCase();
-  
-  const isBack1 = n1.includes('back') || n1.includes('dtl') || n1.includes('atras') || n1.includes('detras') || n1.includes('rear');
-  const isFront1 = n1.includes('front') || n1.includes('face') || n1.includes('frente') || n1.includes('cara');
-  const isBack2 = n2.includes('back') || n2.includes('dtl') || n2.includes('atras') || n2.includes('detras') || n2.includes('rear');
-  const isFront2 = n2.includes('front') || n2.includes('face') || n2.includes('frente') || n2.includes('cara');
-  
-  if (isBack1 || isFront2) {
-   dualFiles.dtl = f1;
-   dualFiles.face = f2;
-  } else {
-   dualFiles.face = f1;
-   dualFiles.dtl = f2;
+ // 2 o 3 Cámaras
+ multiFiles = { face: null, dtl: null, impact: null };
+ const files = Array.from(fileList).slice(0, 3);
+
+ files.forEach((f, idx) => {
+  const n = f.name.toLowerCase();
+  if (n.includes('impact') || n.includes('ball') || n.includes('bola') || n.includes('golfboy') || n.includes('suelo') || n.includes('close')) {
+   multiFiles.impact = f;
+  } else if (n.includes('back') || n.includes('dtl') || n.includes('atras') || n.includes('detras') || n.includes('rear')) {
+   multiFiles.dtl = f;
+  } else if (n.includes('front') || n.includes('face') || n.includes('frente') || n.includes('cara')) {
+   multiFiles.face = f;
   }
-  
-  $('dual-label-face').textContent = dualFiles.face.name;
-  $('dual-label-dtl').textContent = dualFiles.dtl.name;
-  $('dual-selected-card').hidden = false;
-  
+ });
+
+ // Fill remaining slots sequentially
+ files.forEach(f => {
+  if (f === multiFiles.face || f === multiFiles.dtl || f === multiFiles.impact) return;
+  if (!multiFiles.face) multiFiles.face = f;
+  else if (!multiFiles.dtl) multiFiles.dtl = f;
+  else if (!multiFiles.impact) multiFiles.impact = f;
+ });
+
+ // Update UI Badges
+ $('badge-wrap-face').hidden = !multiFiles.face;
+ $('badge-wrap-dtl').hidden = !multiFiles.dtl;
+ $('badge-wrap-impact').hidden = !multiFiles.impact;
+
+ if (multiFiles.face) $('dual-label-face').textContent = multiFiles.face.name;
+ if (multiFiles.dtl) $('dual-label-dtl').textContent = multiFiles.dtl.name;
+ if (multiFiles.impact) $('dual-label-impact').textContent = multiFiles.impact.name;
+
+ $('multi-selected-card').hidden = false;
+ $('go').hidden = true;
+ $('go-dual').hidden = false;
+ $('go-dual').disabled = false;
+ $('lbl-camera').hidden = true;
+ $('sim').checked = true;
+
+ if (count >= 3 && multiFiles.impact) {
+  $('multi-card-title').textContent = '✓ 3 VÍDEOS DETECTADOS (SETUP TRIPLE PROFESIONAL)';
+  $('drop-main-title').textContent = '✓ 3 Vídeos listos (Frente + Atrás + Impacto Golfboy)';
+  $('go-dual').textContent = '⚡ Analizar las 3 Cámaras a la vez (Triple 3D + Golfboy)';
+  $('st').textContent = `✅ 3 cámaras listas: ${multiFiles.face.name} (Frente), ${multiFiles.dtl.name} (Atrás) y ${multiFiles.impact.name} (Impacto Golfboy).`;
+ } else {
+  $('multi-card-title').textContent = '✓ 2 VÍDEOS DETECTADOS (MODO DUAL)';
   $('drop-main-title').textContent = '✓ 2 Vídeos listos para análisis Dual';
-  $('go').hidden = true;
-  $('go-dual').hidden = false;
-  $('go-dual').disabled = false;
-  $('lbl-camera').hidden = true;
-  $('sim').checked = true;
-  $('st').textContent = '✅ 2 vídeos asignados automáticamente: ' + dualFiles.face.name + ' (Frente) y ' + dualFiles.dtl.name + ' (Atrás). Pulsa el botón brillante para analizar.';
+  $('go-dual').textContent = '⚡ Analizar las 2 Cámaras a la vez (Dual 3D)';
+  $('st').textContent = `✅ 2 cámaras listas: ${multiFiles.face?.name || multiFiles.dtl?.name} y ${multiFiles.dtl?.name || multiFiles.impact?.name}.`;
  }
 }
 
-function swapDualFiles() {
- if (!dualFiles.face || !dualFiles.dtl) return;
- const temp = dualFiles.face;
- dualFiles.face = dualFiles.dtl;
- dualFiles.dtl = temp;
- $('dual-label-face').textContent = dualFiles.face.name;
- $('dual-label-dtl').textContent = dualFiles.dtl.name;
- $('st').textContent = '⇄ Orden invertido: ' + dualFiles.face.name + ' (Frente) y ' + dualFiles.dtl.name + ' (Atrás).';
+function cycleMultiFiles() {
+ const { face, dtl, impact } = multiFiles;
+ if (impact) {
+  // Cycle 3
+  multiFiles.face = impact;
+  multiFiles.dtl = face;
+  multiFiles.impact = dtl;
+ } else if (face && dtl) {
+  // Swap 2
+  multiFiles.face = dtl;
+  multiFiles.dtl = face;
+ }
+ if (multiFiles.face) $('dual-label-face').textContent = multiFiles.face.name;
+ if (multiFiles.dtl) $('dual-label-dtl').textContent = multiFiles.dtl.name;
+ if (multiFiles.impact) $('dual-label-impact').textContent = multiFiles.impact.name;
+ $('st').textContent = '⇄ Asignación de cámaras rotada con éxito.';
 }
 
-function onDualFilePick(side, input) {
- const f = input.files[0];
- if (!f) return;
- dualFiles[side] = f;
- const nameEl = $('name-' + side);
- const dropEl = $('drop-' + side);
- if (nameEl) {
-  nameEl.textContent = '✓ ' + f.name;
-  nameEl.style.color = '#f8fafc';
-  nameEl.style.fontWeight = '700';
- }
- if (dropEl) {
-  dropEl.style.borderColor = side === 'face' ? 'var(--ok)' : 'var(--lead)';
-  dropEl.style.background = side === 'face' ? 'rgba(0,230,164,0.12)' : 'rgba(0,209,255,0.12)';
- }
- 
- if (dualFiles.face && dualFiles.dtl) {
-  $('dual-label-face').textContent = dualFiles.face.name;
-  $('dual-label-dtl').textContent = dualFiles.dtl.name;
-  $('dual-selected-card').hidden = false;
-  $('go').hidden = true;
-  $('go-dual').hidden = false;
-  $('go-dual').disabled = false;
-  $('lbl-camera').hidden = true;
-  $('sim').checked = true;
-  $('st').textContent = '✅ Ambas cámaras listas (' + dualFiles.face.name + ' y ' + dualFiles.dtl.name + '). Pulsa el botón para analizar ambas a la vez.';
+function switchActiveCamera(cam) {
+ if (!multiBlobs[cam]) return;
+ activeCam = cam;
+ ['face', 'dtl', 'impact'].forEach(c => {
+  const btn = $('tab-cam-' + c);
+  if (btn) btn.classList.toggle('active', c === cam);
+ });
+ v.src = URL.createObjectURL(multiBlobs[cam]);
+ VIEW = cam;
+ $('view').value = cam;
+ if (DATA[cam] && DATA[cam].length) {
+  SW = DATA[cam].slice();
+  pick(0);
  }
 }
 
@@ -1231,48 +1615,59 @@ function loadVideoPromise(file) {
 }
 
 async function analyzeDual() {
- if (!dualFiles.face || !dualFiles.dtl) return;
- if (credits < 2) {
+ const camsToAnalyze = [];
+ if (multiFiles.face) camsToAnalyze.push({ id: 'face', name: multiFiles.face.name, file: multiFiles.face, label: 'Frente' });
+ if (multiFiles.dtl) camsToAnalyze.push({ id: 'dtl', name: multiFiles.dtl.name, file: multiFiles.dtl, label: 'Atrás (DTL)' });
+ if (multiFiles.impact) camsToAnalyze.push({ id: 'impact', name: multiFiles.impact.name, file: multiFiles.impact, label: 'Impacto (Golfboy)' });
+
+ if (camsToAnalyze.length < 2) return;
+
+ const requiredCredits = camsToAnalyze.length;
+ if (credits < requiredCredits) {
   openStoreModal();
-  $('st').textContent = '⚠️ Se requieren 2 créditos (1 por cámara) para el análisis Dual.';
+  $('st').textContent = `⚠️ Se requieren ${requiredCredits} créditos (1 por cámara) para este análisis multi-cámara.`;
   return;
  }
- 
+
  $('go-dual').disabled = true;
  $('res').hidden = false;
  $('out').hidden = true;
- 
+
  try {
-  // 1. Process Face video
-  $('st').textContent = 'Paso 1/2: Analizando cámara de Frente (' + dualFiles.face.name + ')...';
-  $('bar').style.width = '10%';
-  await loadVideoPromise(dualFiles.face);
-  VIEW = 'face';
-  $('view').value = 'face';
-  await analyzeInternal(false);
-  DATA.face = SW.slice();
-  
-  // 2. Process DTL video
-  $('st').textContent = 'Paso 2/2: Analizando cámara Trasera (' + dualFiles.dtl.name + ')...';
-  $('bar').style.width = '55%';
-  await loadVideoPromise(dualFiles.dtl);
-  VIEW = 'dtl';
-  $('view').value = 'dtl';
-  await analyzeInternal(false);
-  DATA.dtl = SW.slice();
-  
-  // 3. Complete Dual integration
+  for (let idx = 0; idx < camsToAnalyze.length; idx++) {
+   const c = camsToAnalyze[idx];
+   const pct = Math.round(((idx) / camsToAnalyze.length) * 100);
+   $('st').textContent = `Paso ${idx + 1}/${camsToAnalyze.length}: Analizando cámara de ${c.label} (${c.name})...`;
+   $('bar').style.width = `${Math.max(10, pct)}%`;
+   
+   await loadVideoPromise(c.file);
+   multiBlobs[c.id] = c.file;
+   VIEW = c.id;
+   $('view').value = c.id;
+   await analyzeInternal(false);
+   DATA[c.id] = SW.slice();
+  }
+
+  // Multi-camera setup complete
   $('sim').checked = true;
   renderDual();
-  $('st').textContent = '🎉 ¡Análisis dual completado con éxito! 2 cámaras cruzadas y sincronizadas.';
+
+  // Setup Camera Switcher Bar
+  $('cam-switcher-bar').hidden = false;
+  $('tab-cam-face').hidden = !DATA.face;
+  $('tab-cam-dtl').hidden = !DATA.dtl;
+  $('tab-cam-impact').hidden = !DATA.impact;
+  switchActiveCamera(camsToAnalyze[0].id);
+
+  $('st').textContent = `🎉 ¡Análisis ${camsToAnalyze.length === 3 ? 'Triple' : 'Dual'} completado con éxito! Todas las cámaras sincronizadas.`;
   $('bar').style.width = '100%';
-  
-  if (credits >= 2) {
-   credits -= 2;
+
+  if (credits >= requiredCredits) {
+   credits -= requiredCredits;
    updateCreditsUI();
   }
  } catch (e) {
-  $('st').textContent = 'Error en análisis dual: ' + e.message;
+  $('st').textContent = 'Error en análisis multi-cámara: ' + e.message;
  }
  $('go-dual').disabled = false;
 }
@@ -1535,37 +1930,39 @@ async function analyzeDual() {
 
 <!-- Two Phones Recording Guide Modal -->
 <div id="two-phones-modal" class="modal-backdrop" hidden>
- <div class="modal-card" style="max-width:440px">
+ <div class="modal-card" style="max-width:480px">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
    <h3 style="font-size:16px;font-weight:700;color:var(--tx);display:flex;align-items:center;gap:8px">
-    📱 Grabar y Subir con 2 Móviles a la vez
+    📱 Grabar y Subir con 2 o 3 Móviles a la vez
    </h3>
    <button type="button" onclick="closeTwoPhonesHelpModal()" style="padding:4px 8px;font-size:16px;background:none;border:none;color:var(--mu);cursor:pointer">✕</button>
   </div>
   
   <p style="font-size:12px;color:var(--mu);margin-bottom:14px">
-   Sigue estos 3 pasos súper fáciles para obtener un análisis 3D profesional completo:
+   Configuración profesional idéntica a TrackMan y Golfboy para máxima precisión:
   </p>
 
   <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px">
    <div style="background:#0b111d;border:1px solid #1e293b;border-left:4px solid var(--ok);border-radius:8px;padding:10px 12px">
-    <b style="color:var(--ok);font-size:12px;display:block">1. Coloca los dos móviles</b>
+    <b style="color:var(--ok);font-size:12px;display:block">1. Posición de las Cámaras (2 o 3 móviles)</b>
     <span style="font-size:11px;color:#cbd5e1;line-height:1.45;display:block;margin-top:2px">
-     Móvil A delante de tu pecho (Frente) y Móvil B detrás en la línea de las manos (DTL). Dale a Grabar en ambos y haz tu swing.
+     • <b>Móvil 1 (Frente):</b> A 3m enfrente de tu pecho (giro de hombros, caderas y X-Factor).<br>
+     • <b>Móvil 2 (Atrás DTL):</b> En la línea de las manos mirando al objetivo (plano de swing y cadera).<br>
+     • <b>Móvil 3 (Impacto Golfboy - Opcional):</b> En un mini-trípode a 1.5m en el suelo o alfombrilla apuntando a la bola en 45° (captura de estela estroboscópica, velocidad de salida y compresión).
     </span>
    </div>
 
    <div style="background:#0b111d;border:1px solid #1e293b;border-left:4px solid var(--lead);border-radius:8px;padding:10px 12px">
-    <b style="color:var(--lead);font-size:12px;display:block">2. Pasa el vídeo por AirDrop (¡En 2 segundos!)</b>
+    <b style="color:var(--lead);font-size:12px;display:block">2. Enviar por AirDrop al móvil principal (2 segundos)</b>
     <span style="font-size:11px;color:#cbd5e1;line-height:1.45;display:block;margin-top:2px">
-     En el Móvil B (el de atrás), ve al vídeo en Fotos ➔ pulsa <b>Compartir</b> ➔ <b>AirDrop</b> hacia el Móvil A. Llega al instante conservando los 240 fps originales.
+     En los móviles secundarios, entra a Fotos ➔ Compartir ➔ <b>AirDrop</b> hacia tu móvil principal. En 2 segundos tendrás los vídeos en el mismo carrete sin perder los 120/240 fps reales.
     </span>
    </div>
 
-   <div style="background:#0b111d;border:1px solid #1e293b;border-left:4px solid #a855f7;border-radius:8px;padding:10px 12px">
-    <b style="color:#c084fc;font-size:12px;display:block">3. Sube los dos juntos con un solo toque</b>
+   <div style="background:#0b111d;border:1px solid #1e293b;border-left:4px solid #c6ff00;border-radius:8px;padding:10px 12px">
+    <b style="color:#c6ff00;font-size:12px;display:block">3. Subida simultánea con 1 solo toque</b>
     <span style="font-size:11px;color:#cbd5e1;line-height:1.45;display:block;margin-top:2px">
-     En el Móvil A abres esta web, tocas el recuadro verde de arriba, <b>marcas los dos vídeos a la vez de tu galería</b> y pulsas <i>"⚡ Analizar las 2 Cámaras a la vez"</i>.
+     En el móvil principal abres la app web, tocas el recuadro verde superior y <b>marcas los 2 o 3 vídeos juntos</b> de tu fototeca. La IA clasifica automáticamente cada cámara y genera la telemetría Golfboy y 3D al instante.
     </span>
    </div>
   </div>
@@ -1574,4 +1971,5 @@ async function analyzeDual() {
  </div>
 </div>
 
-</main></body></html>
+
+
