@@ -8,6 +8,7 @@ All notable changes to this project will be documented in this file.
 - **Lead/Trail Biomechanical Limb Inversion**: Corrected lead side assignment for left-handed golfers (Right arm and Right leg as lead side), ensuring the straight lead arm checkpoint at top position accurately measures the right arm (165°–175°) rather than penalizing the bent trailing left elbow.
 - **8-Iron Ballistic Aerodynamics Default**: Configured default club to Hierro 8 (`8I`, loft 38°, spin ~7,400 rpm), calibrating dynamic launch angle (~24°–27°) and realistic carry/total distance calculations for mid-iron strikes.
 - **Single Script Bundle Clean Architecture**: Unified all Launch Monitor JavaScript functions directly into the primary application script block, eliminating duplicate script tags and optimizing client-side execution.
+- **DTL (Down-The-Line) Real-World Swing Validation**: Successfully verified dual-camera analysis with `IMG_0823back.mov` for left-handed golfer, demonstrating automatic view auto-detection (`dtl`), early extension pelvic tracking (-0.01 TL stability), hand plane transition monitoring, and automated cross-referencing between face-on and DTL swings.
 
 ## [5.0.0] - 2026-10-26
 ### Added
