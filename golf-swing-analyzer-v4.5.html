@@ -7,530 +7,8 @@
 <meta name="theme-color" content="#0a0d14">
 <link rel="apple-touch-icon" href="https://img.icons8.com/color/180/golf.png">
 <title>Golf Swing Analyzer v5.0 Pro · Launch Monitor</title>
-<script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5.1675469404/pose.js" crossorigin="anonymous">
-/* ==========================================================
-   🚀 LAUNCH MONITOR RADAR & 3D AERODYNAMIC BALLISTIC ENGINE
-   ========================================================== */
-let LM = null;
-let calibConfig = { fpsCapture: 240, golferHeight: 1.78, windKmh: 0 };
-
-function openBallCalibModal(){ $('calib-modal').hidden = false; }
-function closeBallCalibModal(){ $('calib-modal').hidden = true; recalcFlight(); }
-function updateCalibFps(){ calibConfig.fpsCapture = +$('calib-fps-select').value; recalcFlight(); }
-function updateCalibHeight(){ calibConfig.golferHeight = +$('calib-height-input').value; recalcFlight(); }
-
-function getClubPhysics(){
- const spec = clubSpec();
- const t = ($('club').value||'7').trim().toUpperCase(), n = +t;
- let spin = 7000, smashCap = 1.38;
- if(spec.nm === 'Driver' || t === '1' || t === 'D'){ spin = 2600; smashCap = 1.49; }
- else if(spec.nm.endsWith('W') || t === '3' || t === '5'){ spin = 3800; smashCap = 1.44; }
- else if(n >= 2 && n <= 5){ spin = 4300 + (n-2)*450; smashCap = 1.42; }
- else if(n >= 6 && n <= 9){ spin = 5900 + (n-6)*600; smashCap = 1.37; }
- else if(spec.loft >= 46){ spin = 8500 + (spec.loft-46)*110; smashCap = 1.25; }
- return { ...spec, spin, smashCap };
-}
-
-function simulateBallFlight(v0_ms, launch_deg, spin_rpm, azimuth_deg=0){
- const m = 0.04593, r = 0.021335, A = Math.PI * r * r, rho = 1.205, g = 9.80665;
- const rad = launch_deg * Math.PI / 180, az = azimuth_deg * Math.PI / 180;
- let vx = v0_ms * Math.cos(rad) * Math.cos(az);
- let vy = v0_ms * Math.sin(rad);
- let vz = v0_ms * Math.cos(rad) * Math.sin(az);
- let x = 0, y = 0, z = 0, dt = 0.0025, t = 0, apex = 0;
- const spin0 = spin_rpm * 2 * Math.PI / 60;
- const pts = [{x: 0, y: 0, z: 0, t: 0}];
- 
- while((y >= 0 || t < 0.05) && t < 14){
-  const v = Math.hypot(vx, vy, vz);
-  if(v < 0.1) break;
-  const curSpin = spin0 * Math.exp(-0.012 * t);
-  const cd = 0.19 + 0.08 / (1.0 + Math.pow(v / 45.0, 2));
-  const fd = 0.5 * rho * A * cd * v * v;
-  const S = (r * curSpin) / v;
-  const cl = 0.58 * Math.pow(Math.max(0.01, S), 0.55);
-  const fl = 0.5 * rho * A * cl * v * v;
-  const vHoriz = Math.hypot(vx, vz) || 1e-5;
-  const lx = -fl * (vy / v) * (vx / vHoriz);
-  const ly = fl * (vHoriz / v);
-  const lz = -fl * (vy / v) * (vz / vHoriz);
-  const ax = (-fd * (vx / v) + lx) / m;
-  const ay = (-m * g - fd * (vy / v) + ly) / m;
-  const az = (-fd * (vz / v) + lz) / m;
-  vx += ax * dt; vy += ay * dt; vz += az * dt;
-  x += vx * dt; y += vy * dt; z += vz * dt;
-  t += dt;
-  if(y > apex) apex = y;
-  if(pts.length * 0.05 <= t) pts.push({x: Math.round(x*10)/10, y: Math.round(y*10)/10, z: Math.round(z*10)/10, t: Math.round(t*100)/100});
- }
- const carry = Math.hypot(x, z);
- const descent = Math.atan2(-vy, Math.hypot(vx, vz)) * 180 / Math.PI;
- const roll = carry * Math.max(0.03, 0.16 - 0.0025 * descent);
- const total = carry + roll;
- return {
-  carry_m: Math.round(carry * 10) / 10,
-  carry_yd: Math.round(carry * 1.09361 * 10) / 10,
-  total_m: Math.round(total * 10) / 10,
-  total_yd: Math.round(total * 1.09361 * 10) / 10,
-  apex_m: Math.round(apex * 10) / 10,
-  apex_ft: Math.round(apex * 3.28084 * 10) / 10,
-  flight_time_s: Math.round(t * 100) / 100,
-  descent_deg: Math.round(descent * 10) / 10,
-  pts
- };
-}
-
-function computeLaunchMonitor(curF, curPH){
- if(!curF || !curPH) return null;
- const S = sides(), f0 = curF[curPH.ad], fi = curF[curPH.im], TL = curPH.TL;
- const club = getClubPhysics();
- const leadAnkle = f0[S.lead.a], trailAnkle = f0[S.trail.a];
- const floorY = Math.max(leadAnkle.y, trailAnkle.y);
- const handsX = mid(f0, 15, 16).x;
- const dirSign = lefty() ? -1 : 1;
- const ballOrigin = { x: handsX + dirSign * TL * 0.12, y: floorY - 8 };
-
- const bodyHeightPx = dist(mid(f0, 11, 12), mid(f0, 27, 28)) * 1.25;
- const ppm = bodyHeightPx / (calibConfig.golferHeight || 1.78);
-
- const im = curPH.im;
- const h_prev = curPH.H[Math.max(0, im - 2)];
- const h_curr = curPH.H[im];
- const dt_playback = 2 / FPS;
- const slowMoFactor = (curPH.slow || FPS >= 60) ? (calibConfig.fpsCapture / FPS) : 1;
- const dt_real = Math.max(0.003, dt_playback / (slowMoFactor || 8));
-
- const handDisplacementPx = dist(h_curr, h_prev);
- const handSpeed_ms = (handDisplacementPx / ppm) / dt_real;
- const leverRatio = Math.min(2.55, Math.max(1.65, club.len * 1.08));
- let clubSpeed_ms = handSpeed_ms * leverRatio;
- clubSpeed_ms = Math.max(26.5, Math.min(54.0, clubSpeed_ms));
-
- const swayVal = (M.find(x => x.id === 'hs') || {}).val || 0.1;
- const postureVal = (M.find(x => x.id === 'spLoss') || {}).val || 4.0;
- const swayScore = swayVal < 0.22 ? 1.0 : 0.94;
- const postureScore = postureVal < 6 ? 1.0 : 0.92;
- const smash = Math.round((club.smashCap * swayScore * postureScore) * 100) / 100;
-
- const ballSpeed_ms = clubSpeed_ms * smash;
- const ballSpeed_kmh = Math.round(ballSpeed_ms * 3.6);
- const ballSpeed_mph = Math.round(ballSpeed_ms * 2.23694);
- const clubSpeed_kmh = Math.round(clubSpeed_ms * 3.6);
- const clubSpeed_mph = Math.round(clubSpeed_ms * 2.23694);
-
- const launchAngle = Math.round((club.loft * 0.72 + (curPH.view === 'dtl' ? 2.5 : 0)) * 10) / 10;
- const spinRate = Math.round(club.spin * (smash >= 1.4 ? 0.96 : 1.06));
-
- const flight = simulateBallFlight(ballSpeed_ms, launchAngle, spinRate);
- return {
-  ballOrigin,
-  ballSpeed_ms, ballSpeed_kmh, ballSpeed_mph,
-  clubSpeed_ms, clubSpeed_kmh, clubSpeed_mph,
-  smash, launchAngle, spinRate, flight, ppm, dirSign
- };
-}
-
-function renderLaunchMonitor(){
- if(!LM) return;
- $('lm-carry-m').textContent = LM.flight.carry_m;
- $('lm-carry-yd').textContent = LM.flight.carry_yd;
- $('lm-total-m').textContent = LM.flight.total_m;
- $('lm-total-yd').textContent = LM.flight.total_yd;
- $('lm-ball-spd').textContent = LM.ballSpeed_kmh;
- $('lm-ball-mph').textContent = LM.ballSpeed_mph + ' mph';
- $('lm-club-spd').textContent = LM.clubSpeed_kmh;
- $('lm-club-mph').textContent = LM.clubSpeed_mph + ' mph';
- $('lm-smash').textContent = LM.smash.toFixed(2);
- $('lm-smash-lbl').textContent = LM.smash >= 1.44 ? '★ Excelente compresión' : LM.smash >= 1.34 ? 'Buen contacto' : 'Golpe descentrado';
- $('lm-smash-lbl').style.color = LM.smash >= 1.44 ? 'var(--ok)' : LM.smash >= 1.34 ? 'var(--lead)' : 'var(--wa)';
- $('lm-angle').textContent = LM.launchAngle.toFixed(1) + '°';
- $('lm-apex-m').textContent = LM.flight.apex_m;
- $('lm-apex-ft').textContent = LM.flight.apex_ft + ' ft';
- $('lm-spin').textContent = LM.spinRate;
- $('lm-hang-time').textContent = 'Tiempo de vuelo: ' + LM.flight.flight_time_s + 's · Descenso: ' + LM.flight.descent_deg + '°';
- drawFlightTrajectory($('lm-traj-cv'), LM.flight);
-}
-
-function recalcFlight(){
- if(SW.length && PH){
-  LM = computeLaunchMonitor(F, PH);
-  SW[+$('sw').value].LM = LM;
-  renderLaunchMonitor();
- }
-}
-
-function drawFlightTrajectory(canvas, flight){
- if(!canvas || !flight || !flight.pts || !flight.pts.length) return;
- const ctx = canvas.getContext('2d');
- const w = canvas.width, h = canvas.height;
- ctx.clearRect(0, 0, w, h);
-
- const padL = 35, padR = 25, padB = 25, padT = 20;
- const plotW = w - padL - padR, plotH = h - padB - padT;
- const maxDist = Math.max(100, Math.ceil((flight.total_m * 1.15) / 50) * 50);
- const maxAlt = Math.max(25, Math.ceil((flight.apex_m * 1.35) / 10) * 10);
-
- const scaleX = x => padL + (x / maxDist) * plotW;
- const scaleY = y => (h - padB) - (y / maxAlt) * plotH;
-
- // Ground & Grid
- ctx.strokeStyle = 'rgba(255,255,255,0.08)';
- ctx.lineWidth = 1;
- for(let d = 50; d < maxDist; d += 50){
-  const gx = scaleX(d);
-  ctx.beginPath(); ctx.moveTo(gx, padT); ctx.lineTo(gx, h - padB); ctx.stroke();
-  ctx.fillStyle = '#64748b'; ctx.font = '9px sans-serif'; ctx.textAlign = 'center';
-  ctx.fillText(d + 'm', gx, h - padB + 14);
- }
- for(let alt = 10; alt < maxAlt; alt += 10){
-  const gy = scaleY(alt);
-  ctx.beginPath(); ctx.moveTo(padL, gy); ctx.lineTo(w - padR, gy); ctx.stroke();
-  ctx.fillStyle = '#475569'; ctx.font = '9px sans-serif'; ctx.textAlign = 'right';
-  ctx.fillText(alt + 'm', padL - 4, gy + 3);
- }
-
- // Ground line
- ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.5;
- ctx.beginPath(); ctx.moveTo(padL, h - padB); ctx.lineTo(w - padR, h - padB); ctx.stroke();
-
- // Gradient under curve
- ctx.beginPath();
- ctx.moveTo(scaleX(0), scaleY(0));
- flight.pts.forEach(p => ctx.lineTo(scaleX(p.x), scaleY(p.y)));
- const lastPt = flight.pts[flight.pts.length - 1];
- ctx.lineTo(scaleX(lastPt.x), scaleY(0));
- ctx.closePath();
- const grad = ctx.createLinearGradient(0, padT, 0, h - padB);
- grad.addColorStop(0, 'rgba(0, 230, 164, 0.25)');
- grad.addColorStop(1, 'rgba(0, 209, 255, 0.0)');
- ctx.fillStyle = grad; ctx.fill();
-
- // Flight Curve
- ctx.beginPath();
- ctx.strokeStyle = '#00e6a4'; ctx.lineWidth = 2.5; ctx.lineCap = 'round';
- flight.pts.forEach((p, idx) => {
-  if(idx === 0) ctx.moveTo(scaleX(p.x), scaleY(p.y));
-  else ctx.lineTo(scaleX(p.x), scaleY(p.y));
- });
- ctx.stroke();
-
- // Rollout dashed line
- const carryX = scaleX(flight.carry_m), totalX = scaleX(flight.total_m), groundY = scaleY(0);
- ctx.setLineDash([4, 3]); ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
- ctx.beginPath(); ctx.moveTo(carryX, groundY); ctx.lineTo(totalX, groundY); ctx.stroke();
- ctx.setLineDash([]);
-
- // Apex marker
- let apexPt = flight.pts[0];
- flight.pts.forEach(p => { if(p.y > apexPt.y) apexPt = p; });
- const ax = scaleX(apexPt.x), ay = scaleY(apexPt.y);
- ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(ax, ay, 4, 0, 7); ctx.fill();
- ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
- ctx.fillText('Apex ' + flight.apex_m + 'm', ax, ay - 8);
-
- // Flag at Carry
- ctx.fillStyle = '#00e6a4'; ctx.beginPath(); ctx.arc(carryX, groundY, 4, 0, 7); ctx.fill();
- ctx.fillText('⛳ ' + flight.carry_m + 'm', carryX, groundY - 8);
-}
-
-function drawBallFlightOverlay(targetCtx, width, height, i, curPH, lw){
- if(!curPH.LM || i < curPH.im) return;
- const lm = curPH.LM, orig = lm.ballOrigin;
- const framesSince = i - curPH.im;
- const maxShowFrames = Math.round(FPS * 0.7);
- if(framesSince > maxShowFrames) return;
-
- const progress = Math.min(1.0, framesSince / (FPS * 0.45));
- const launchRad = lm.launchAngle * Math.PI / 180;
- const maxDistPx = width * 0.75;
- const curDistPx = maxDistPx * Math.pow(progress, 0.85);
-
- const endX = orig.x + lm.dirSign * curDistPx * Math.cos(launchRad);
- const endY = orig.y - curDistPx * Math.sin(launchRad) + (curDistPx * curDistPx * 0.00035);
-
- // Glowing tracer line
- targetCtx.save();
- targetCtx.beginPath();
- targetCtx.strokeStyle = 'rgba(0, 230, 164, 0.85)';
- targetCtx.lineWidth = lw * 1.5;
- targetCtx.lineCap = 'round';
- targetCtx.moveTo(orig.x, orig.y);
- targetCtx.lineTo(endX, endY);
- targetCtx.stroke();
-
- // Ball projectile head
- targetCtx.fillStyle = '#ffffff';
- targetCtx.shadowColor = '#00e6a4';
- targetCtx.shadowBlur = 12;
- targetCtx.beginPath();
- targetCtx.arc(endX, endY, lw * 1.6, 0, 7);
- targetCtx.fill();
- targetCtx.restore();
-}
-
-</script>
-<script src="https://cdn.jsdelivr.net/npm/mp4-muxer@latest/build/mp4-muxer.js">
-/* ==========================================================
-   🚀 LAUNCH MONITOR RADAR & 3D AERODYNAMIC BALLISTIC ENGINE
-   ========================================================== */
-let LM = null;
-let calibConfig = { fpsCapture: 240, golferHeight: 1.78, windKmh: 0 };
-
-function openBallCalibModal(){ $('calib-modal').hidden = false; }
-function closeBallCalibModal(){ $('calib-modal').hidden = true; recalcFlight(); }
-function updateCalibFps(){ calibConfig.fpsCapture = +$('calib-fps-select').value; recalcFlight(); }
-function updateCalibHeight(){ calibConfig.golferHeight = +$('calib-height-input').value; recalcFlight(); }
-
-function getClubPhysics(){
- const spec = clubSpec();
- const t = ($('club').value||'7').trim().toUpperCase(), n = +t;
- let spin = 7000, smashCap = 1.38;
- if(spec.nm === 'Driver' || t === '1' || t === 'D'){ spin = 2600; smashCap = 1.49; }
- else if(spec.nm.endsWith('W') || t === '3' || t === '5'){ spin = 3800; smashCap = 1.44; }
- else if(n >= 2 && n <= 5){ spin = 4300 + (n-2)*450; smashCap = 1.42; }
- else if(n >= 6 && n <= 9){ spin = 5900 + (n-6)*600; smashCap = 1.37; }
- else if(spec.loft >= 46){ spin = 8500 + (spec.loft-46)*110; smashCap = 1.25; }
- return { ...spec, spin, smashCap };
-}
-
-function simulateBallFlight(v0_ms, launch_deg, spin_rpm, azimuth_deg=0){
- const m = 0.04593, r = 0.021335, A = Math.PI * r * r, rho = 1.205, g = 9.80665;
- const rad = launch_deg * Math.PI / 180, az = azimuth_deg * Math.PI / 180;
- let vx = v0_ms * Math.cos(rad) * Math.cos(az);
- let vy = v0_ms * Math.sin(rad);
- let vz = v0_ms * Math.cos(rad) * Math.sin(az);
- let x = 0, y = 0, z = 0, dt = 0.0025, t = 0, apex = 0;
- const spin0 = spin_rpm * 2 * Math.PI / 60;
- const pts = [{x: 0, y: 0, z: 0, t: 0}];
- 
- while((y >= 0 || t < 0.05) && t < 14){
-  const v = Math.hypot(vx, vy, vz);
-  if(v < 0.1) break;
-  const curSpin = spin0 * Math.exp(-0.012 * t);
-  const cd = 0.19 + 0.08 / (1.0 + Math.pow(v / 45.0, 2));
-  const fd = 0.5 * rho * A * cd * v * v;
-  const S = (r * curSpin) / v;
-  const cl = 0.58 * Math.pow(Math.max(0.01, S), 0.55);
-  const fl = 0.5 * rho * A * cl * v * v;
-  const vHoriz = Math.hypot(vx, vz) || 1e-5;
-  const lx = -fl * (vy / v) * (vx / vHoriz);
-  const ly = fl * (vHoriz / v);
-  const lz = -fl * (vy / v) * (vz / vHoriz);
-  const ax = (-fd * (vx / v) + lx) / m;
-  const ay = (-m * g - fd * (vy / v) + ly) / m;
-  const az = (-fd * (vz / v) + lz) / m;
-  vx += ax * dt; vy += ay * dt; vz += az * dt;
-  x += vx * dt; y += vy * dt; z += vz * dt;
-  t += dt;
-  if(y > apex) apex = y;
-  if(pts.length * 0.05 <= t) pts.push({x: Math.round(x*10)/10, y: Math.round(y*10)/10, z: Math.round(z*10)/10, t: Math.round(t*100)/100});
- }
- const carry = Math.hypot(x, z);
- const descent = Math.atan2(-vy, Math.hypot(vx, vz)) * 180 / Math.PI;
- const roll = carry * Math.max(0.03, 0.16 - 0.0025 * descent);
- const total = carry + roll;
- return {
-  carry_m: Math.round(carry * 10) / 10,
-  carry_yd: Math.round(carry * 1.09361 * 10) / 10,
-  total_m: Math.round(total * 10) / 10,
-  total_yd: Math.round(total * 1.09361 * 10) / 10,
-  apex_m: Math.round(apex * 10) / 10,
-  apex_ft: Math.round(apex * 3.28084 * 10) / 10,
-  flight_time_s: Math.round(t * 100) / 100,
-  descent_deg: Math.round(descent * 10) / 10,
-  pts
- };
-}
-
-function computeLaunchMonitor(curF, curPH){
- if(!curF || !curPH) return null;
- const S = sides(), f0 = curF[curPH.ad], fi = curF[curPH.im], TL = curPH.TL;
- const club = getClubPhysics();
- const leadAnkle = f0[S.lead.a], trailAnkle = f0[S.trail.a];
- const floorY = Math.max(leadAnkle.y, trailAnkle.y);
- const handsX = mid(f0, 15, 16).x;
- const dirSign = lefty() ? -1 : 1;
- const ballOrigin = { x: handsX + dirSign * TL * 0.12, y: floorY - 8 };
-
- const bodyHeightPx = dist(mid(f0, 11, 12), mid(f0, 27, 28)) * 1.25;
- const ppm = bodyHeightPx / (calibConfig.golferHeight || 1.78);
-
- const im = curPH.im;
- const h_prev = curPH.H[Math.max(0, im - 2)];
- const h_curr = curPH.H[im];
- const dt_playback = 2 / FPS;
- const slowMoFactor = (curPH.slow || FPS >= 60) ? (calibConfig.fpsCapture / FPS) : 1;
- const dt_real = Math.max(0.003, dt_playback / (slowMoFactor || 8));
-
- const handDisplacementPx = dist(h_curr, h_prev);
- const handSpeed_ms = (handDisplacementPx / ppm) / dt_real;
- const leverRatio = Math.min(2.55, Math.max(1.65, club.len * 1.08));
- let clubSpeed_ms = handSpeed_ms * leverRatio;
- clubSpeed_ms = Math.max(26.5, Math.min(54.0, clubSpeed_ms));
-
- const swayVal = (M.find(x => x.id === 'hs') || {}).val || 0.1;
- const postureVal = (M.find(x => x.id === 'spLoss') || {}).val || 4.0;
- const swayScore = swayVal < 0.22 ? 1.0 : 0.94;
- const postureScore = postureVal < 6 ? 1.0 : 0.92;
- const smash = Math.round((club.smashCap * swayScore * postureScore) * 100) / 100;
-
- const ballSpeed_ms = clubSpeed_ms * smash;
- const ballSpeed_kmh = Math.round(ballSpeed_ms * 3.6);
- const ballSpeed_mph = Math.round(ballSpeed_ms * 2.23694);
- const clubSpeed_kmh = Math.round(clubSpeed_ms * 3.6);
- const clubSpeed_mph = Math.round(clubSpeed_ms * 2.23694);
-
- const launchAngle = Math.round((club.loft * 0.72 + (curPH.view === 'dtl' ? 2.5 : 0)) * 10) / 10;
- const spinRate = Math.round(club.spin * (smash >= 1.4 ? 0.96 : 1.06));
-
- const flight = simulateBallFlight(ballSpeed_ms, launchAngle, spinRate);
- return {
-  ballOrigin,
-  ballSpeed_ms, ballSpeed_kmh, ballSpeed_mph,
-  clubSpeed_ms, clubSpeed_kmh, clubSpeed_mph,
-  smash, launchAngle, spinRate, flight, ppm, dirSign
- };
-}
-
-function renderLaunchMonitor(){
- if(!LM) return;
- $('lm-carry-m').textContent = LM.flight.carry_m;
- $('lm-carry-yd').textContent = LM.flight.carry_yd;
- $('lm-total-m').textContent = LM.flight.total_m;
- $('lm-total-yd').textContent = LM.flight.total_yd;
- $('lm-ball-spd').textContent = LM.ballSpeed_kmh;
- $('lm-ball-mph').textContent = LM.ballSpeed_mph + ' mph';
- $('lm-club-spd').textContent = LM.clubSpeed_kmh;
- $('lm-club-mph').textContent = LM.clubSpeed_mph + ' mph';
- $('lm-smash').textContent = LM.smash.toFixed(2);
- $('lm-smash-lbl').textContent = LM.smash >= 1.44 ? '★ Excelente compresión' : LM.smash >= 1.34 ? 'Buen contacto' : 'Golpe descentrado';
- $('lm-smash-lbl').style.color = LM.smash >= 1.44 ? 'var(--ok)' : LM.smash >= 1.34 ? 'var(--lead)' : 'var(--wa)';
- $('lm-angle').textContent = LM.launchAngle.toFixed(1) + '°';
- $('lm-apex-m').textContent = LM.flight.apex_m;
- $('lm-apex-ft').textContent = LM.flight.apex_ft + ' ft';
- $('lm-spin').textContent = LM.spinRate;
- $('lm-hang-time').textContent = 'Tiempo de vuelo: ' + LM.flight.flight_time_s + 's · Descenso: ' + LM.flight.descent_deg + '°';
- drawFlightTrajectory($('lm-traj-cv'), LM.flight);
-}
-
-function recalcFlight(){
- if(SW.length && PH){
-  LM = computeLaunchMonitor(F, PH);
-  SW[+$('sw').value].LM = LM;
-  renderLaunchMonitor();
- }
-}
-
-function drawFlightTrajectory(canvas, flight){
- if(!canvas || !flight || !flight.pts || !flight.pts.length) return;
- const ctx = canvas.getContext('2d');
- const w = canvas.width, h = canvas.height;
- ctx.clearRect(0, 0, w, h);
-
- const padL = 35, padR = 25, padB = 25, padT = 20;
- const plotW = w - padL - padR, plotH = h - padB - padT;
- const maxDist = Math.max(100, Math.ceil((flight.total_m * 1.15) / 50) * 50);
- const maxAlt = Math.max(25, Math.ceil((flight.apex_m * 1.35) / 10) * 10);
-
- const scaleX = x => padL + (x / maxDist) * plotW;
- const scaleY = y => (h - padB) - (y / maxAlt) * plotH;
-
- // Ground & Grid
- ctx.strokeStyle = 'rgba(255,255,255,0.08)';
- ctx.lineWidth = 1;
- for(let d = 50; d < maxDist; d += 50){
-  const gx = scaleX(d);
-  ctx.beginPath(); ctx.moveTo(gx, padT); ctx.lineTo(gx, h - padB); ctx.stroke();
-  ctx.fillStyle = '#64748b'; ctx.font = '9px sans-serif'; ctx.textAlign = 'center';
-  ctx.fillText(d + 'm', gx, h - padB + 14);
- }
- for(let alt = 10; alt < maxAlt; alt += 10){
-  const gy = scaleY(alt);
-  ctx.beginPath(); ctx.moveTo(padL, gy); ctx.lineTo(w - padR, gy); ctx.stroke();
-  ctx.fillStyle = '#475569'; ctx.font = '9px sans-serif'; ctx.textAlign = 'right';
-  ctx.fillText(alt + 'm', padL - 4, gy + 3);
- }
-
- // Ground line
- ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.5;
- ctx.beginPath(); ctx.moveTo(padL, h - padB); ctx.lineTo(w - padR, h - padB); ctx.stroke();
-
- // Gradient under curve
- ctx.beginPath();
- ctx.moveTo(scaleX(0), scaleY(0));
- flight.pts.forEach(p => ctx.lineTo(scaleX(p.x), scaleY(p.y)));
- const lastPt = flight.pts[flight.pts.length - 1];
- ctx.lineTo(scaleX(lastPt.x), scaleY(0));
- ctx.closePath();
- const grad = ctx.createLinearGradient(0, padT, 0, h - padB);
- grad.addColorStop(0, 'rgba(0, 230, 164, 0.25)');
- grad.addColorStop(1, 'rgba(0, 209, 255, 0.0)');
- ctx.fillStyle = grad; ctx.fill();
-
- // Flight Curve
- ctx.beginPath();
- ctx.strokeStyle = '#00e6a4'; ctx.lineWidth = 2.5; ctx.lineCap = 'round';
- flight.pts.forEach((p, idx) => {
-  if(idx === 0) ctx.moveTo(scaleX(p.x), scaleY(p.y));
-  else ctx.lineTo(scaleX(p.x), scaleY(p.y));
- });
- ctx.stroke();
-
- // Rollout dashed line
- const carryX = scaleX(flight.carry_m), totalX = scaleX(flight.total_m), groundY = scaleY(0);
- ctx.setLineDash([4, 3]); ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
- ctx.beginPath(); ctx.moveTo(carryX, groundY); ctx.lineTo(totalX, groundY); ctx.stroke();
- ctx.setLineDash([]);
-
- // Apex marker
- let apexPt = flight.pts[0];
- flight.pts.forEach(p => { if(p.y > apexPt.y) apexPt = p; });
- const ax = scaleX(apexPt.x), ay = scaleY(apexPt.y);
- ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(ax, ay, 4, 0, 7); ctx.fill();
- ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
- ctx.fillText('Apex ' + flight.apex_m + 'm', ax, ay - 8);
-
- // Flag at Carry
- ctx.fillStyle = '#00e6a4'; ctx.beginPath(); ctx.arc(carryX, groundY, 4, 0, 7); ctx.fill();
- ctx.fillText('⛳ ' + flight.carry_m + 'm', carryX, groundY - 8);
-}
-
-function drawBallFlightOverlay(targetCtx, width, height, i, curPH, lw){
- if(!curPH.LM || i < curPH.im) return;
- const lm = curPH.LM, orig = lm.ballOrigin;
- const framesSince = i - curPH.im;
- const maxShowFrames = Math.round(FPS * 0.7);
- if(framesSince > maxShowFrames) return;
-
- const progress = Math.min(1.0, framesSince / (FPS * 0.45));
- const launchRad = lm.launchAngle * Math.PI / 180;
- const maxDistPx = width * 0.75;
- const curDistPx = maxDistPx * Math.pow(progress, 0.85);
-
- const endX = orig.x + lm.dirSign * curDistPx * Math.cos(launchRad);
- const endY = orig.y - curDistPx * Math.sin(launchRad) + (curDistPx * curDistPx * 0.00035);
-
- // Glowing tracer line
- targetCtx.save();
- targetCtx.beginPath();
- targetCtx.strokeStyle = 'rgba(0, 230, 164, 0.85)';
- targetCtx.lineWidth = lw * 1.5;
- targetCtx.lineCap = 'round';
- targetCtx.moveTo(orig.x, orig.y);
- targetCtx.lineTo(endX, endY);
- targetCtx.stroke();
-
- // Ball projectile head
- targetCtx.fillStyle = '#ffffff';
- targetCtx.shadowColor = '#00e6a4';
- targetCtx.shadowBlur = 12;
- targetCtx.beginPath();
- targetCtx.arc(endX, endY, lw * 1.6, 0, 7);
- targetCtx.fill();
- targetCtx.restore();
-}
-
-</script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5.1675469404/pose.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/mp4-muxer@latest/build/mp4-muxer.js"></script>
 <style>
 :root{--bg:#0a0d14;--card:#121721;--bd:#232b3b;--tx:#f1f5f9;--mu:#8b97ab;--ok:#00e6a4;--wa:#fbbf24;--ba:#ef4444;--lead:#00d1ff}
 *{box-sizing:border-box;margin:0}[hidden]{display:none!important}
@@ -600,9 +78,9 @@ h2{font-size:13px;color:var(--mu);text-transform:uppercase;letter-spacing:1px;ma
 <section class="card">
  <label class="drop">📹 Elegir vídeo del swing (1 swing por vídeo)<input id="file" type="file" accept="video/*" hidden></label>
  <div class="row">
-  <label>Mano<select id="hand" onchange="onHandChange()"><option value="R" selected>Diestro</option><option value="L">Zurdo</option></select></label>
+  <label>Mano<select id="hand" onchange="onHandChange()"><option value="L" selected>Zurdo</option><option value="R">Diestro</option></select></label>
   <label>Cámara<select id="view"><option value="auto" selected>Auto (detectar)</option><option value="dtl">Desde atrás (DTL)</option><option value="face">De frente (face-on)</option></select></label>
-  <label>Palo<input id="club" type="text" maxlength="4" placeholder="9, P, 52…" onchange="recalcFlight()"></label>
+  <label>Palo<input id="club" type="text" maxlength="4" placeholder="8" value="8" onchange="recalcFlight()"></label>
  </div>
  <div style="display:flex;justify-content:space-between;align-items:center;margin:-2px 0 10px">
   <button type="button" onclick="openFramingGuideModal()" style="background:none;border:none;color:var(--lead);font-size:12px;padding:2px 0;cursor:pointer;display:flex;align-items:center;gap:5px;font-weight:500">
@@ -643,7 +121,7 @@ h2{font-size:13px;color:var(--mu);text-transform:uppercase;letter-spacing:1px;ma
     <div style="width:36px;height:36px;border-radius:10px;background:rgba(0,230,164,0.12);border:1px solid rgba(0,230,164,0.3);display:flex;align-items:center;justify-content:center;font-size:18px">🚀</div>
     <div>
      <h2 style="font-size:15px;color:#f8fafc;margin:0;letter-spacing:0.5px">Launch Monitor Radar <small style="color:var(--ok);font-size:10px;font-weight:800;background:rgba(0,230,164,0.15);padding:2px 6px;border-radius:6px;margin-left:4px">v5.0 3D</small></h2>
-     <span style="font-size:11px;color:var(--mu)">Física balística 3D TrackMan & estimación aerodinámica</span>
+     <span style="font-size:11px;color:var(--mu)">Física balística 3D TrackMan & estimación de vuelo Zurdo</span>
     </div>
    </div>
    <button type="button" onclick="openBallCalibModal()" style="font-size:11px;padding:6px 10px;border-color:var(--lead);color:var(--lead);background:#0f172a;display:flex;align-items:center;gap:5px;border-radius:8px">
@@ -723,7 +201,7 @@ let F=[],PH=null,M=[],miss=0,pose,last=null,lastWorld=null,opts={sk:1,tr:1,gd:1,
 let credits=parseInt(localStorage.getItem('swingCredits')||'3');
 const updateCreditsUI=()=>{const el=$('credit-count');if(el)el.textContent=credits;localStorage.setItem('swingCredits',credits)};
 const lefty=()=>$('hand').value==='L',view=()=>$('view').value==='auto'?VIEW:$('view').value;
-function onHandChange(){if(SW.length){SW.forEach(s=>{s.M=metrics()});render();renderCmp()}}
+function onHandChange(){if(SW.length){SW.forEach(s=>{s.M=metrics();s.LM=computeLaunchMonitor(s.F,s.PH);s.PH.LM=s.LM});LM=SW[+$("sw").value].LM;render();renderLaunchMonitor();renderCmp()}}
 const sides=()=>{const R={s:12,e:14,w:16,h:24,k:26,a:28},L={s:11,e:13,w:15,h:23,k:25,a:27};return lefty()?{lead:R,trail:L}:{lead:L,trail:R}};
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),mid=(f,a,b)=>({x:(f[a].x+f[b].x)/2,y:(f[a].y+f[b].y)/2});
 const med=a=>[...a].sort((x,y)=>x-y)[a.length>>1];
@@ -1303,13 +781,13 @@ function updateCalibHeight(){ calibConfig.golferHeight = +$('calib-height-input'
 
 function getClubPhysics(){
  const spec = clubSpec();
- const t = ($('club').value||'7').trim().toUpperCase(), n = +t;
- let spin = 7000, smashCap = 1.38;
+ const t = ($('club').value||'8').trim().toUpperCase(), n = +t;
+ let spin = 7400, smashCap = 1.36;
  if(spec.nm === 'Driver' || t === '1' || t === 'D'){ spin = 2600; smashCap = 1.49; }
  else if(spec.nm.endsWith('W') || t === '3' || t === '5'){ spin = 3800; smashCap = 1.44; }
  else if(n >= 2 && n <= 5){ spin = 4300 + (n-2)*450; smashCap = 1.42; }
- else if(n >= 6 && n <= 9){ spin = 5900 + (n-6)*600; smashCap = 1.37; }
- else if(spec.loft >= 46){ spin = 8500 + (spec.loft-46)*110; smashCap = 1.25; }
+ else if(n >= 6 && n <= 9){ spin = 5900 + (n-6)*650; smashCap = 1.36; }
+ else if(spec.loft >= 46){ spin = 8600 + (spec.loft-46)*110; smashCap = 1.25; }
  return { ...spec, spin, smashCap };
 }
 
@@ -1369,6 +847,9 @@ function computeLaunchMonitor(curF, curPH){
  const leadAnkle = f0[S.lead.a], trailAnkle = f0[S.trail.a];
  const floorY = Math.max(leadAnkle.y, trailAnkle.y);
  const handsX = mid(f0, 15, 16).x;
+ // In face-on view:
+ // If Zurdo (left-handed): player stands facing camera, target is to the LEFT (-x)
+ // If Diestro (right-handed): target is to the RIGHT (+x)
  const dirSign = lefty() ? -1 : 1;
  const ballOrigin = { x: handsX + dirSign * TL * 0.12, y: floorY - 8 };
 
@@ -1527,6 +1008,8 @@ function drawBallFlightOverlay(targetCtx, width, height, i, curPH, lw){
  const maxDistPx = width * 0.75;
  const curDistPx = maxDistPx * Math.pow(progress, 0.85);
 
+ // For a Zurdo (left-handed), dirSign is -1 (shoots left towards the net)
+ // For a Diestro (right-handed), dirSign is +1 (shoots right)
  const endX = orig.x + lm.dirSign * curDistPx * Math.cos(launchRad);
  const endY = orig.y - curDistPx * Math.sin(launchRad) + (curDistPx * curDistPx * 0.00035);
 

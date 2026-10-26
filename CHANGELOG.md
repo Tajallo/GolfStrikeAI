@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [5.0.1] - 2026-10-26
+### Fixed & Fine-Tuned
+- **Left-Handed Golfer (Zurdo) Core Alignment**: Set default handedness to Left-Handed ("Zurdo"). Inverted lateral ball flight vectors, trajectory projection, and ghost positioning so the ball shoots towards the target net (negative $X$ direction in face-on view).
+- **Lead/Trail Biomechanical Limb Inversion**: Corrected lead side assignment for left-handed golfers (Right arm and Right leg as lead side), ensuring the straight lead arm checkpoint at top position accurately measures the right arm (165°–175°) rather than penalizing the bent trailing left elbow.
+- **8-Iron Ballistic Aerodynamics Default**: Configured default club to Hierro 8 (`8I`, loft 38°, spin ~7,400 rpm), calibrating dynamic launch angle (~24°–27°) and realistic carry/total distance calculations for mid-iron strikes.
+- **Single Script Bundle Clean Architecture**: Unified all Launch Monitor JavaScript functions directly into the primary application script block, eliminating duplicate script tags and optimizing client-side execution.
+
 ## [5.0.0] - 2026-10-26
 ### Added
 - **3D Aerodynamic Ballistic Launch Monitor (`v5.0`)**: Integrated full optical radar engine that estimates ball flight metrics directly from high-speed video frames without external radar hardware.
