@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [5.0.0] - 2026-10-26
+### Added
+- **3D Aerodynamic Ballistic Launch Monitor (`v5.0`)**: Integrated full optical radar engine that estimates ball flight metrics directly from high-speed video frames without external radar hardware.
+- **Flight Physics Integration Engine**: Real-time numerical flight simulation using standard golf ball aerodynamics: quadratic drag ($C_D$ Reynolds decay) and supercritical dimple Magnus effect lift ($C_L$), computing **Carry Distance**, **Total Distance (Rollout)**, **Apex (Peak Height)**, **Flight Time**, and **Descent Angle**.
+- **TrackMan Style OLED Hero Dashboard**: High-contrast digital telemetry grid featuring Ball Speed (km/h & mph), Club Speed, Smash Factor impact efficiency rating, Launch Angle (°), and Spin Rate (rpm).
+- **Parabolic Trajectory Flight Canvas**: Dynamic 2D/3D flight curve graph with yardage/meter grids, apex markers, landing flag, and gradient air envelope.
+- **In-Video Ball Tracer Overlay**: Real-time glowing ball flight trajectory animation originating from the impact strike plane during video playback and MP4 export.
+- **Spatial Scale Calibration Engine**: Calibration modal supporting official regulation golf ball diameter (42.67 mm / 1.68 in) and player/tripod height scaling, with 240 fps, 120 fps, and 60 fps slow-motion mode selections.
+- **Reactive Club Physics Adapter**: Real-time ballistic recalculation when switching between clubs (Driver, Fairway Woods, Long Irons, Mid Irons, and Wedges).
+
 ## [4.7.0] - 2026-10-26
 ### Added
 - **PWA Mobile Standalone Support (`index.html`)**: Added Apple mobile web app metadata tags (`apple-mobile-web-app-capable`, `black-translucent` status bar, high-resolution touch icon, and viewport cover configuration) to allow running as a full-screen native-like app directly from the iPhone home screen.
