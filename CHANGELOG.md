@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file.
 
+## [5.7.0] - 2026-10-26
+### Changed & UI/UX Revolution
+- **Rediseño Completo de UI/UX en App Shell Moderno (`index.html`)**:
+  - Transformación del flujo de 10 tarjetas verticales acumuladas en una interfaz cinematográfica compacta con **4 pestañas segmentadas**: `📊 Radar OLED`, `🦴 Biomecánica & IA`, `🎞️ Tira de Fotos` y `🏆 Comparar Pro`.
+  - Controles táctiles tipo Apple iOS: conmutador segmentado para Zurdos (Zurdo por defecto) y Diestros, selector rápido de palos (Driver, 7I, 8I, PW) y modo de cámara.
+  - Botón instantáneo `⚡ Probar con Swing Demo` que permite a cualquier usuario probar el análisis biomecánico y de radar en 1 clic sin necesidad de subir archivos.
+  - Reproductor con bisel oscuro Cinema Bezel, insignia flotante dinámica de fases (`● ADDRESS` ➔ `● TOP` ➔ `● IMPACTO` ➔ `● FINISH`), timeline táctil con marcadores de fase y base de herramientas flotante (`Esqueleto`, `Manos`, `Bola`, `Guías`, `Swing Ideal`).
+- **Resolución de Modales Faltantes en el DOM**:
+  - Implementación completa de los 5 modales que causaban errores de referencia: `auth-modal` (login con Apple ID y Google), `user-menu-modal` (perfil de usuario y créditos), `photostrip-modal` (secuencia HD de 4 fotos), `pro-compare-modal` (comparativa con Phil Mickelson Zurdo / Rory McIlroy) y `share-card-modal` (ficha 9:16 para Instagram Stories y WhatsApp).
+- **Overhaul Total de la Landing Page (`landing.html`)**:
+  - Eliminación de errores de duplicidad y enlaces de ancla rotos (`#multicam`).
+  - Nuevo simulador interactivo de telemetría en el Hero con 3 modos en vivo: `🚀 Radar 3D` (parábola aerodinámica animada y efecto Magnus), `⚡ Impacto 240 fps` (estela estroboscópica de 15 fotogramas estilo Golfboy) y `🦴 Biomecánica 3D` (esqueleto animado con ángulos de giro y tempo 3.1:1).
+  - Nueva sección dedicada `Multi-Cámara 3D (#multicam)` con la arquitectura detallada de los 3 móviles (Frente + DTL + Impacto) y flujo de trabajo por AirDrop en 3 segundos.
+  - Menú responsive para móviles con cajón deslizante y corrección de compensación de desplazamiento (`scroll-margin-top: 100px`) en todos los encabezados.
+
 ## [5.6.0] - 2026-10-26
 ### Added & Workspace Reorganization
 - **Landing Page Oficial de GolfStrike AI (`landing.html`)**: Web de presentación y marketing de alta conversión con diseño dark mode premium, tipografías Google Fonts (Outfit & Inter), maqueta interactiva de iPhone con telemetría en tiempo real, desglose de los 5 pilares, tabla comparativa contra TrackMan y Golfboy, planes de precios y FAQ.

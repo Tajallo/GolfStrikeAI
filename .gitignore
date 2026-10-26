@@ -1,5 +1,6 @@
 .gemini/
 *.mp4
+!demo_swing.mp4
 *.MOV
 *.jpg
 *.jpeg

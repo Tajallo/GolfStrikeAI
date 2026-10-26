@@ -1,175 +1,520 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Golf Pro">
-<meta name="theme-color" content="#0a0d14">
-<link rel="apple-touch-icon" href="https://img.icons8.com/color/180/golf.png">
-<title>GolfStrike AI v5.0 Pro · Launch Monitor</title>
+<meta name="apple-mobile-web-app-title" content="GolfStrike AI">
+<meta name="theme-color" content="#050811">
+<title>GolfStrike AI Pro · Launch Monitor 3D & Biomecánica</title>
 <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5.1675469404/pose.js" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/mp4-muxer@latest/build/mp4-muxer.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0a0d14;--card:#121721;--bd:#232b3b;--tx:#f1f5f9;--mu:#8b97ab;--ok:#00e6a4;--wa:#fbbf24;--ba:#ef4444;--lead:#00d1ff}
-*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
-body{background:var(--bg);color:var(--tx);font:15px system-ui,sans-serif;display:flex;justify-content:center}
-main{width:100%;max-width:560px;padding:16px;display:flex;flex-direction:column;gap:14px}
-h1{font-size:22px}h1 small{color:var(--ok);font-size:12px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mu);flex:1;min-width:90px}
-select,input[type=text],input[type=number]{background:#0d121b;color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:8px;font-size:14px;width:100%}
-.drop{border:2px dashed var(--bd);border-radius:12px;padding:22px;text-align:center;cursor:pointer;color:var(--tx);font-size:15px}
-button{background:#1b2333;color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:9px 12px;font-size:13px;cursor:pointer}
-button.main{width:100%;background:var(--ok);color:#06120d;font-weight:700;font-size:16px;padding:13px;border:0}
-button:disabled{opacity:.4}button.on{border-color:var(--ok);color:var(--ok)}
-.pb{height:5px;background:#0d121b;border-radius:9px;margin-top:10px;overflow:hidden}.pb i{display:block;height:100%;width:0;background:var(--ok)}
-#st{font-size:12px;color:var(--mu);margin-top:6px}
-.vw{position:relative;background:#000;border-radius:12px;overflow:hidden;width:fit-content;max-width:100%;margin:0 auto}
-.vw video{display:block;width:auto;height:auto;max-width:100%;max-height:70vh}.vw canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#ph{position:absolute;top:8px;left:8px;background:#000a;padding:3px 8px;border-radius:6px;font-size:12px}
-input[type=range]{width:100%;margin:8px 0}
-.g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.m{background:#0d121b;border:1px solid var(--bd);border-radius:10px;padding:10px;border-left:4px solid var(--mu)}
-.m.ok{border-left-color:var(--ok)}.m.warn{border-left-color:var(--wa)}.m.bad{border-left-color:var(--ba)}
-.m b{font-size:20px}.m span{display:block;font-size:11px;color:var(--mu)}.m p{font-size:11px;color:#cbd5e1;margin-top:6px;line-height:1.35}
-.dg{padding:10px;border-radius:10px;background:#0d121b;border:1px solid var(--bd);font-size:13px;line-height:1.45;margin-bottom:8px}
-.dg.bad{border-color:var(--ba)}.dg.warn{border-color:var(--wa)}.dg.ok{border-color:var(--ok)}
-h2{font-size:13px;color:var(--mu);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
-.h{font-size:12px;color:var(--mu);padding:6px 0;border-bottom:1px solid var(--bd)}
-.modal-backdrop{position:fixed;inset:0;background:rgba(5,8,13,0.85);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px}
-.modal-card{background:#121721;border:1px solid #232b3b;border-radius:16px;padding:22px;width:100%;max-width:520px;box-shadow:0 24px 50px rgba(0,0,0,0.8);max-height:92vh;overflow-y:auto}
-.dl-btn{background:linear-gradient(135deg,#00d1ff,#00e6a4);color:#06120d;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:10px;box-shadow:0 4px 15px rgba(0,230,164,0.25);border:0;cursor:pointer;width:100%;transition:transform .15s,filter .15s}
-.dl-btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
-.chk-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px;margin:8px 0}
-.chk-grid label{flex-direction:row;align-items:center;gap:7px;cursor:pointer;color:#e2e8f0}
-.price-card{background:#0d121b;border:1px solid var(--bd);border-radius:12px;padding:14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;cursor:pointer;transition:all .2s}
-.price-card:hover{border-color:var(--ok);background:#121a24;transform:translateY(-1px)}
-.price-card.pop{border-color:var(--ok);box-shadow:0 0 15px rgba(0,230,164,0.2)}
-.guide-box{background:#0d121b;border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px;line-height:1.45}
-.badge-chip{font-size:10px;background:rgba(0,230,164,0.15);color:var(--ok);padding:3px 8px;border-radius:12px;font-weight:700}
 
-.lm-hero{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
-.lm-hero-card{background:linear-gradient(145deg,#0a0f1d,#0e1626);border:1px solid #1e293b;border-radius:12px;padding:12px 14px;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,0.4)}
-.lm-hero-val{font-size:32px;font-weight:900;line-height:1.1;margin:4px 0}
-.lm-grid-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px;margin-bottom:14px}
-.lm-stat-cell{background:#0b101b;border:1px solid #1e283d;border-radius:10px;padding:9px 10px;border-left:3.5px solid var(--mu)}
-.lm-stat-cell span{display:block;font-size:10.5px;color:var(--mu);text-transform:uppercase;letter-spacing:.5px}
-.lm-stat-cell b{font-size:17px;font-weight:800;color:#f8fafc;display:inline-block;margin-top:2px}
-.lm-stat-cell small{font-size:10px;color:var(--mu);margin-left:2px}
-.lm-stat-cell p{font-size:10px;color:#94a3b8;margin-top:2px;font-weight:500}
-
-
-/* --- GOLFBOY LIVE HUD & TRIPLE CAMERA STYLES --- */
-.golfboy-hud {
-  background: #080c14;
-  border: 1px solid #1a2336;
-  border-radius: 14px;
-  overflow: hidden;
-  box-shadow: 0 12px 40px rgba(0,0,0,0.85);
-  margin: 14px 0;
+:root {
+  --bg: #050811;
+  --card: #090e1a;
+  --card-hover: #0f1626;
+  --bd: #182338;
+  --bd-focus: #00e6a4;
+  --tx: #f8fafc;
+  --mu: #8da2c0;
+  --ok: #00e6a4;
+  --wa: #fbbf24;
+  --ba: #ef4444;
+  --lead: #00d1ff;
+  --lime: #c6ff00;
+  --purple: #a855f7;
+  --gold: #fbbf24;
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
 }
-.golfboy-top-grid {
-  display: grid;
-  grid-template-columns: 1.5fr 1fr;
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+body {
+  background-color: var(--bg);
+  color: var(--tx);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+main {
+  width: 100%;
+  max-width: 680px;
+  padding: 12px 16px 80px;
+  display: flex;
+  flex-direction: column;
   gap: 12px;
-  padding: 14px;
 }
-@media (max-width: 600px) {
-  .golfboy-top-grid {
-    grid-template-columns: 1fr;
-  }
-}
-.golfboy-strobe-box {
+h1, h2, h3, h4, .font-heading { font-family: 'Outfit', sans-serif; }
+
+/* Frosted Glass Cards */
+.card {
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-radius: var(--radius-lg);
+  padding: 16px;
   position: relative;
-  background: #000;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+}
+
+/* Header & Brand */
+.app-header {
+  background: rgba(9, 14, 26, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--bd);
+  border-radius: var(--radius-lg);
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand-logo-icon {
+  width: 36px;
+  height: 36px;
   border-radius: 10px;
-  overflow: hidden;
-  border: 1px solid #1e293b;
-  min-height: 180px;
+  background: linear-gradient(135deg, var(--ok), var(--lead));
+  color: #04100b;
   display: flex;
   align-items: center;
   justify-content: center;
+  font-size: 19px;
+  font-weight: 900;
+  box-shadow: 0 0 16px rgba(0,230,164,0.3);
 }
-.golfboy-watermark {
-  position: absolute;
-  top: 10px;
-  left: 12px;
-  font-size: 13px;
+.brand-title {
+  font-size: 18px;
   font-weight: 800;
+  letter-spacing: -0.3px;
   color: #fff;
-  font-style: italic;
-  letter-spacing: 0.5px;
-  z-index: 5;
-  text-shadow: 0 2px 4px rgba(0,0,0,0.8);
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
 }
-.golfboy-total-card {
-  background: #0d131f;
-  border: 1px solid #1e2a3f;
-  border-radius: 12px;
-  padding: 16px;
+.badge-version {
+  background: rgba(198,255,0,0.15);
+  color: var(--lime);
+  border: 1px solid rgba(198,255,0,0.3);
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 6px;
+  letter-spacing: 0.5px;
+}
+.header-actions {
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
 }
-.golfboy-total-num {
-  font-size: 56px;
-  font-weight: 900;
-  color: #c6ff00; /* Golfboy lime neon */
-  line-height: 0.95;
-  letter-spacing: -1.5px;
-  text-shadow: 0 0 25px rgba(198,255,0,0.45);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, sans-serif;
-  margin: 6px 0;
+.pill-btn {
+  background: #0f1728;
+  border: 1px solid #1f2c44;
+  color: #e2e8f0;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  text-decoration: none;
+  transition: all .2s;
 }
-.golfboy-bot-bar {
+.pill-btn:hover {
+  background: #19243a;
+  border-color: #384b6c;
+  color: #fff;
+}
+.pill-btn.credits {
+  background: rgba(0,230,164,0.1);
+  border-color: rgba(0,230,164,0.3);
+  color: var(--ok);
+}
+.pill-btn.pro {
+  background: linear-gradient(135deg, var(--gold), #f59e0b);
+  border: none;
+  color: #1a1200;
+  font-weight: 800;
+}
+
+/* Feature Shortcuts Bar */
+.feature-nav-bar {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 2px 0 6px;
+  scrollbar-width: none;
+}
+.feature-nav-bar::-webkit-scrollbar { display: none; }
+.feature-nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: #090e1a;
+  border: 1px solid var(--bd);
+  color: var(--mu);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all .2s;
+}
+.feature-nav-btn:hover {
+  background: #131c2e;
+  border-color: rgba(0,230,164,0.4);
+  color: #fff;
+}
+
+/* Studio Ingestion & Setup */
+.studio-setup-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  background: #05080e;
-  border-top: 1px solid #151d2d;
-  padding: 12px 6px;
-  text-align: center;
-  gap: 4px;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
 }
 @media (max-width: 480px) {
-  .golfboy-bot-bar {
-    grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
-    gap: 8px 4px;
-  }
+  .studio-setup-grid { grid-template-columns: 1fr; }
 }
-.golfboy-bot-col span {
-  display: block;
-  font-size: 10px;
-  color: #8da2c0;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  margin-bottom: 4px;
+.seg-control {
+  display: flex;
+  background: #070a13;
+  border: 1px solid var(--bd);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 3px;
+}
+.seg-btn {
+  flex: 1;
+  text-align: center;
+  padding: 7px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--mu);
+  border: none;
+  background: transparent;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all .18s;
   white-space: nowrap;
 }
-.golfboy-bot-col b {
-  font-size: 20px;
-  font-weight: 800;
-  color: #ffffff;
-  display: block;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+.seg-btn.active {
+  background: #162136;
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+  border: 1px solid rgba(0,230,164,0.25);
 }
+
+/* Dropzone */
+.dropzone-box {
+  border: 2px dashed rgba(0,230,164,0.35);
+  background: linear-gradient(180deg, rgba(0,230,164,0.03) 0%, rgba(0,209,255,0.02) 100%);
+  border-radius: var(--radius-lg);
+  padding: 24px 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: all .2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.dropzone-box:hover {
+  border-color: var(--ok);
+  background: rgba(0,230,164,0.06);
+  transform: translateY(-1px);
+}
+.dropzone-icon {
+  font-size: 34px;
+}
+.dropzone-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: #fff;
+}
+.dropzone-desc {
+  font-size: 12px;
+  color: var(--mu);
+  max-width: 380px;
+  line-height: 1.45;
+}
+
+/* Quick Action Ingestion Buttons */
+.ingest-actions-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.2fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+@media (max-width: 520px) {
+  .ingest-actions-row { grid-template-columns: 1fr; }
+}
+.btn-action-tile {
+  background: #0d1424;
+  border: 1px solid #1c2940;
+  color: #f1f5f9;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all .2s;
+}
+.btn-action-tile:hover {
+  background: #172238;
+  border-color: var(--ok);
+}
+.btn-action-tile.demo {
+  background: linear-gradient(135deg, rgba(0,230,164,0.15), rgba(0,209,255,0.15));
+  border-color: rgba(0,230,164,0.4);
+  color: var(--ok);
+}
+
+/* Progress bar & Main action */
+.pb {
+  height: 6px;
+  background: #090e1a;
+  border-radius: 10px;
+  margin-top: 10px;
+  overflow: hidden;
+}
+.pb i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--ok), var(--lead));
+  transition: width .2s;
+}
+#st {
+  font-size: 12px;
+  color: var(--mu);
+  margin-top: 6px;
+  text-align: center;
+}
+button.main {
+  width: 100%;
+  background: linear-gradient(135deg, var(--ok), var(--lead));
+  color: #04100b;
+  font-weight: 900;
+  font-size: 16px;
+  padding: 14px;
+  border: 0;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  margin-top: 10px;
+  box-shadow: 0 4px 18px rgba(0,230,164,0.3);
+  transition: all .2s;
+}
+button.main:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(0,230,164,0.45);
+}
+button.main:disabled { opacity: 0.35; cursor: not-allowed; }
+
+/* Cinema Player Bezel */
+.player-cinema-box {
+  background: #000;
+  border: 1px solid #1a253a;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.8);
+  position: relative;
+}
+.vw {
+  position: relative;
+  background: #000;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.vw video {
+  display: block;
+  width: 100%;
+  max-height: 62vh;
+  object-fit: contain;
+}
+.vw canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#ph {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  background: rgba(5, 8, 17, 0.85);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0,230,164,0.4);
+  color: var(--ok);
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  z-index: 10;
+  text-shadow: 0 0 10px rgba(0,230,164,0.5);
+}
+
+/* On-Player Floating Action Dock */
+.player-overlay-dock {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 4px;
+  background: rgba(8, 12, 22, 0.88);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.12);
+  padding: 4px;
+  border-radius: 30px;
+  z-index: 15;
+}
+.player-dock-btn {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 9px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all .2s;
+  white-space: nowrap;
+}
+.player-dock-btn.on {
+  background: rgba(0,230,164,0.2);
+  color: var(--ok);
+  border: 1px solid rgba(0,230,164,0.4);
+}
+
+/* Modern Range Scrubber */
+input[type=range] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 8px;
+  background: #111827;
+  border-radius: 6px;
+  outline: none;
+  margin: 10px 0;
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--ok), var(--lead));
+  cursor: pointer;
+  box-shadow: 0 0 12px rgba(0,230,164,0.6);
+  border: 2px solid #060a12;
+}
+
+/* Phase Jump Keys Row */
+.phase-jump-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.phase-btn {
+  background: #0d1320;
+  border: 1px solid #1a2538;
+  color: #cbd5e1;
+  padding: 8px 6px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all .18s;
+  text-align: center;
+}
+.phase-btn:hover {
+  background: #18243c;
+  border-color: var(--ok);
+  color: #fff;
+}
+
+/* Transport Controls Row */
+.transport-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  background: #070a13;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid #141d2e;
+}
+.transport-controls-center {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn-transport {
+  background: #141c2c;
+  border: 1px solid #223048;
+  color: #fff;
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-transport.play {
+  background: var(--ok);
+  color: #04100b;
+  border: none;
+  width: 38px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+
+/* Multi-Camera Angle Switcher */
 .cam-switcher {
   display: flex;
   gap: 6px;
-  background: #090e18;
+  background: #070a13;
   padding: 4px;
-  border-radius: 8px;
-  border: 1px solid #1a253a;
-  margin-bottom: 8px;
+  border-radius: 10px;
+  border: 1px solid #182338;
+  margin-bottom: 10px;
   overflow-x: auto;
 }
 .cam-tab-btn {
   flex: 1;
-  padding: 7px 10px;
-  border-radius: 6px;
+  padding: 8px 10px;
+  border-radius: 8px;
   font-size: 12px;
   font-weight: 700;
   border: none;
@@ -180,76 +525,209 @@ h2{font-size:13px;color:var(--mu);text-transform:uppercase;letter-spacing:1px;ma
   transition: all .2s;
 }
 .cam-tab-btn.active {
-  background: #1e293b;
-  color: #f8fafc;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  background: #172238;
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+  border: 1px solid rgba(0,230,164,0.3);
 }
 
-
-/* --- SOCIAL AUTH & USER PROFILE STYLES --- */
-.auth-apple-btn {
-  background: #000000;
-  color: #ffffff;
-  border: 1px solid rgba(255,255,255,0.2);
+/* 4 Analysis Segmented Tabs */
+.analysis-tabs-nav {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin: 14px 0 8px;
+}
+@media (max-width: 520px) {
+  .analysis-tabs-nav { grid-template-columns: repeat(2, 1fr); }
+}
+.analysis-tab-btn {
+  background: #090e1a;
+  border: 1px solid var(--bd);
+  color: var(--mu);
+  padding: 10px 8px;
   border-radius: 10px;
-  padding: 12px 16px;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  text-align: center;
+  transition: all .2s;
+}
+.analysis-tab-btn.active {
+  background: #141e32;
+  border-color: var(--ok);
+  color: var(--ok);
+  box-shadow: 0 2px 10px rgba(0,230,164,0.15);
+}
+
+/* Golfboy OLED Live HUD Card */
+.golfboy-hud {
+  background: #070a13;
+  border: 1px solid #182338;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 12px 35px rgba(0,0,0,0.8);
+  margin-bottom: 12px;
+}
+.golfboy-top-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 12px;
+  padding: 16px;
+}
+@media (max-width: 580px) {
+  .golfboy-top-grid { grid-template-columns: 1fr; }
+}
+.golfboy-strobe-box {
+  position: relative;
+  background: #000;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #1a253a;
+  min-height: 190px;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  cursor: pointer;
-  width: 100%;
-  transition: all .2s;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
-.auth-apple-btn:hover {
-  background: #111111;
-  border-color: rgba(255,255,255,0.4);
+.golfboy-watermark {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #fff;
+  font-style: italic;
+  z-index: 5;
+  text-shadow: 0 2px 4px #000;
 }
-.auth-google-btn {
-  background: #ffffff;
-  color: #1f2937;
-  border: 1px solid #d1d5db;
+.golfboy-total-card {
+  background: #0a0f1d;
+  border: 1px solid #18243a;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.golfboy-total-num {
+  font-size: 60px;
+  font-weight: 900;
+  color: var(--lime);
+  line-height: 0.95;
+  letter-spacing: -2px;
+  text-shadow: 0 0 25px rgba(198,255,0,0.4);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  margin: 6px 0;
+}
+.golfboy-bot-bar {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  background: #05070f;
+  border-top: 1px solid #141c2e;
+  padding: 12px 6px;
+  text-align: center;
+  gap: 4px;
+}
+@media (max-width: 480px) {
+  .golfboy-bot-bar { grid-template-columns: repeat(3, 1fr); gap: 8px 4px; }
+}
+.golfboy-bot-col span {
+  display: block;
+  font-size: 9.5px;
+  color: #8da2c0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 2px;
+}
+.golfboy-bot-col b {
+  font-size: 18px;
+  font-weight: 800;
+  color: #fff;
+  font-family: monospace;
+}
+
+/* Biomechanics Metrics Grid */
+.g {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+@media (max-width: 480px) {
+  .g { grid-template-columns: 1fr; }
+}
+.m {
+  background: #090e1a;
+  border: 1px solid var(--bd);
   border-radius: 10px;
-  padding: 12px 16px;
-  font-size: 14px;
-  font-weight: 600;
+  padding: 10px 12px;
+  border-left: 4px solid var(--mu);
+}
+.m.ok { border-left-color: var(--ok); }
+.m.warn { border-left-color: var(--wa); }
+.m.bad { border-left-color: var(--ba); }
+.m b { font-size: 20px; font-weight: 800; }
+.m span { display: block; font-size: 11px; color: var(--mu); }
+.m p { font-size: 11.5px; color: #cbd5e1; margin-top: 4px; line-height: 1.35; }
+
+/* Diagnostic Alert Cards */
+.dg {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #090e1a;
+  border: 1px solid var(--bd);
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+.dg.bad { border-color: var(--ba); background: rgba(239,68,68,0.06); }
+.dg.warn { border-color: var(--wa); background: rgba(251,191,36,0.06); }
+.dg.ok { border-color: var(--ok); background: rgba(0,230,164,0.06); }
+
+/* Modals System */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(5,8,17,0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  cursor: pointer;
+  z-index: 9999;
+  padding: 16px;
+}
+.modal-card {
+  background: #090e1a;
+  border: 1px solid #1a253a;
+  border-radius: var(--radius-lg);
+  padding: 24px;
   width: 100%;
-  transition: all .2s;
+  max-width: 520px;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.9);
+  max-height: 92vh;
+  overflow-y: auto;
 }
-.auth-google-btn:hover {
-  background: #f9fafb;
-}
+
+/* User Badges & Auth */
 .user-badge-btn {
   display: flex;
   align-items: center;
   gap: 8px;
-  background: #141b27;
-  border: 1px solid #233148;
+  background: #0f1728;
+  border: 1px solid #1f2c44;
   padding: 5px 10px 5px 6px;
   border-radius: 20px;
   cursor: pointer;
   color: #f8fafc;
   font-size: 12px;
   font-weight: 600;
-  transition: all .2s;
-}
-.user-badge-btn:hover {
-  border-color: var(--ok);
 }
 .user-avatar-circle {
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #00e6a4, #00d1ff);
-  color: #06120d;
+  background: linear-gradient(135deg, var(--ok), var(--lead));
+  color: #04100b;
   font-size: 11px;
   font-weight: 800;
   display: flex;
@@ -257,378 +735,465 @@ h2{font-size:13px;color:var(--mu);text-transform:uppercase;letter-spacing:1px;ma
   justify-content: center;
 }
 
-/* Feature Navigation Bar */
-.feature-nav-bar {
-  display: flex;
-  gap: 6px;
-  overflow-x: auto;
-  padding: 8px 0 12px;
-  margin-bottom: 8px;
-  scrollbar-width: none;
-}
-.feature-nav-bar::-webkit-scrollbar { display: none; }
-.feature-nav-btn {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  background: #0d131f;
-  border: 1px solid #1e2a3f;
-  color: var(--mu);
-  padding: 8px 12px;
-  border-radius: 8px;
-  font-size: 11.5px;
-  font-weight: 600;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: all .2s;
-}
-.feature-nav-btn:hover, .feature-nav-btn.active {
-  background: #162033;
-  color: #f8fafc;
-  border-color: var(--ok);
-}
+</style>
+</head>
+<body>
+<main>
 
-/* Photo Strip Sequence */
-.photostrip-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-  margin: 12px 0;
-}
-@media (max-width: 520px) {
-  .photostrip-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-.photostrip-card {
-  background: #090e18;
-  border: 1px solid #1c273c;
-  border-radius: 8px;
-  overflow: hidden;
-  text-align: center;
-}
-.photostrip-card canvas {
-  width: 100%;
-  height: auto;
-  display: block;
-  background: #000;
-}
-.photostrip-card span {
-  display: block;
-  padding: 4px;
-  font-size: 10.5px;
-  font-weight: 700;
-  color: var(--mu);
-  text-transform: uppercase;
-}
-
-</style></head><body><main>
-
-<header class="card" style="padding:12px 14px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(135deg,#121721,#0d121b);border-color:#2a3449;flex-wrap:wrap;gap:10px">
- <div style="display:flex;align-items:center;gap:10px">
-  <span style="font-size:26px">⚡</span>
-  <div>
-   <div style="display:flex;align-items:center;gap:6px">
-    <h1 style="font-size:18px;margin:0;font-weight:800;letter-spacing:0.3px" id="app-brand-title">GolfStrike AI</h1>
-    <span style="background:linear-gradient(135deg,#00e6a4,#00d1ff);color:#04100b;font-size:10px;font-weight:800;padding:2px 6px;border-radius:6px;text-transform:uppercase">PRO TOUR 5.3</span>
-   </div>
-   <div style="display:flex;align-items:center;gap:8px;margin-top:2px">
-    <span id="credit-badge" style="font-size:11px;color:var(--ok);font-weight:600">🪙 <span id="credit-count">3</span> créditos IA</span>
-    <span id="user-status-text" style="font-size:11px;color:var(--mu)">· Modo Libre</span>
-   </div>
-  </div>
- </div>
-
- <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-  <!-- User Profile Button (When logged in) or Login Button (When logged out) -->
-  <div id="auth-header-slot">
-   <button type="button" id="login-open-btn" onclick="openAuthModal()" style="background:#131a27;border:1px solid #233148;color:#f8fafc;font-size:12px;padding:6px 12px;font-weight:600;border-radius:8px;display:flex;align-items:center;gap:6px;cursor:pointer">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-    Iniciar Sesión
-   </button>
-   <div id="user-profile-badge" hidden onclick="openUserMenuModal()" class="user-badge-btn">
-    <div class="user-avatar-circle" id="user-avatar-initials">RT</div>
-    <span id="user-profile-name">Rodrigo T.</span>
-    <small style="background:rgba(0,230,164,0.15);color:var(--ok);font-size:9px;padding:1px 5px;border-radius:4px;font-weight:700">PRO</small>
-   </div>
-  </div>
-
-  <a href="landing.html" style="background:#131a27;border:1px solid rgba(0,209,255,0.3);color:var(--cyan);font-size:12px;padding:6px 11px;font-weight:600;border-radius:8px;display:flex;align-items:center;gap:6px;text-decoration:none">
-   🌐 Web Oficial
-  </a>
-  <button onclick="openStoreModal()" style="background:#1b2333;border-color:var(--ok);color:var(--ok);font-size:12px;padding:7px 11px;font-weight:600;border-radius:8px">1€ / swing</button>
-  <button onclick="openProReviewModal()" style="background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#1c1301;border:0;font-size:12px;padding:7px 11px;font-weight:700;border-radius:8px;box-shadow:0 2px 10px rgba(251,191,36,0.3)">Revisión Pro (50€)</button>
- </div>
-</header>
-
-<!-- THE 5 GOLFBOY PRO PILLARS NAVIGATION -->
-<div class="feature-nav-bar">
- <button type="button" class="feature-nav-btn active" onclick="openPillarModal(1)">
-  <span>🟢</span> 01. Auto-Record
- </button>
- <button type="button" class="feature-nav-btn" onclick="openPillarModal(2)">
-  <span>⚙️</span> 02. Ajustes Pro 240fps
- </button>
- <button type="button" class="feature-nav-btn" onclick="openPhotoStripModal()">
-  <span>🎞️</span> 03. Tira de Fotos
- </button>
- <button type="button" class="feature-nav-btn" onclick="openProCompareModal()">
-  <span>🏆</span> 04. Comparar con Pros
- </button>
- <button type="button" class="feature-nav-btn" onclick="openShareShotCardModal()">
-  <span>📤</span> 05. Compartir Ficha
- </button>
-</div>
-
-<section class="card">
- <!-- Smart Unified Dropzone (1 or 2 videos simultaneously) -->
- <div id="wrap-smart-drop">
-  <label class="drop" id="drop-main" style="padding:20px 14px;border:2px dashed var(--ok);border-radius:12px;background:linear-gradient(135deg,rgba(0,230,164,0.05),rgba(0,209,255,0.05));cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;transition:all .2s">
-   <span style="font-size:32px">📹📹</span>
-   <b id="drop-main-title" style="font-size:15px;color:#f8fafc;letter-spacing:0.3px">📹📹📹 Toca aquí para elegir tu(s) swing(s)</b>
-   <span id="drop-main-desc" style="font-size:12px;color:var(--mu);line-height:1.4;max-width:340px">
-    Selecciona <b>1, 2 o hasta 3 vídeos a la vez</b> (Frente, Atrás y Zona de Impacto Golfboy)
-   </span>
-   <input id="file" type="file" accept="video/*" multiple hidden onchange="handleSmartUpload(this.files)">
-  </label>
- </div>
-
- <!-- Dual Videos Detected Preview Card -->
- <div id="multi-selected-card" hidden style="background:#0b111d;border:1px solid #1e293b;border-radius:10px;padding:12px;margin:10px 0;animation:fadeIn .25s ease">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-   <span id="multi-card-title" style="font-size:12px;color:var(--ok);font-weight:700;display:flex;align-items:center;gap:5px">
-    ✓ VÍDEOS DETECTADOS
-   </span>
-   <button type="button" onclick="cycleMultiFiles()" style="font-size:11px;background:#1b2438;border:1px solid #334155;color:#f8fafc;padding:5px 9px;border-radius:6px;cursor:pointer;font-weight:600;display:flex;align-items:center;gap:4px">
-    ⇄ Rotar asignación de cámaras
-   </button>
-  </div>
-  <div id="multi-card-grid" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(130px, 1fr));gap:8px">
-   <div id="badge-wrap-face" style="background:#080d17;padding:8px 10px;border-radius:8px;border-left:3.5px solid var(--ok)">
-    <small style="color:var(--ok);font-size:10px;font-weight:700;display:block">👤 1. FRENTE (Face-on)</small>
-    <div id="dual-label-face" style="color:#f8fafc;font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">--</div>
-   </div>
-   <div id="badge-wrap-dtl" style="background:#080d17;padding:8px 10px;border-radius:8px;border-left:3.5px solid var(--lead)">
-    <small style="color:var(--lead);font-size:10px;font-weight:700;display:block">🏌️ 2. ATRÁS (DTL)</small>
-    <div id="dual-label-dtl" style="color:#f8fafc;font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">--</div>
-   </div>
-   <div id="badge-wrap-impact" hidden style="background:#080d17;padding:8px 10px;border-radius:8px;border-left:3.5px solid #c6ff00">
-    <small style="color:#c6ff00;font-size:10px;font-weight:700;display:block">🎯 3. IMPACTO (Golfboy)</small>
-    <div id="dual-label-impact" style="color:#f8fafc;font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">--</div>
-   </div>
-  </div>
-  <div style="display:flex;justify-content:flex-end;margin-top:6px">
-   <button type="button" onclick="resetUpload()" style="background:none;border:none;color:var(--mu);font-size:11px;cursor:pointer;text-decoration:underline">✕ Elegir otros vídeos</button>
-  </div>
- </div>
-
- <!-- Collapsible Manual 1-by-1 upload (optional for advanced users) -->
- <!-- Collapsible Manual 1-by-1 upload (optional for advanced users) -->
- <details style="margin:8px 0;font-size:11px;color:var(--mu)">
-  <summary style="cursor:pointer;user-select:none;color:var(--mu)">¿Prefieres elegirlos uno a uno por separado?</summary>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
-   <label class="drop" id="drop-face" style="padding:10px 8px;border-color:rgba(0,230,164,0.4);background:rgba(0,230,164,0.03);cursor:pointer;text-align:center">
-    <span style="font-size:18px">👤</span>
-    <b style="display:block;color:var(--ok);font-size:11px;margin:2px 0">1. Cámara Frente</b>
-    <span id="name-face" style="display:block;color:var(--mu);font-size:10px;word-break:break-all">Toca para elegir</span>
-    <input id="file-face" type="file" accept="video/*" hidden onchange="onDualFilePick('face', this)">
-   </label>
-   <label class="drop" id="drop-dtl" style="padding:10px 8px;border-color:rgba(0,209,255,0.4);background:rgba(0,209,255,0.03);cursor:pointer;text-align:center">
-    <span style="font-size:18px">🏌️</span>
-    <b style="display:block;color:var(--lead);font-size:11px;margin:2px 0">2. Cámara Atrás</b>
-    <span id="name-dtl" style="display:block;color:var(--mu);font-size:10px;word-break:break-all">Toca para elegir</span>
-    <input id="file-dtl" type="file" accept="video/*" hidden onchange="onDualFilePick('dtl', this)">
-   </label>
-  </div>
- </details>
-
- <div class="row">
-  <label>Mano<select id="hand" onchange="onHandChange()"><option value="L" selected>Zurdo</option><option value="R">Diestro</option></select></label>
-  <label id="lbl-camera">Cámara<select id="view"><option value="auto" selected>Auto (detectar)</option><option value="dtl">Desde atrás (DTL)</option><option value="face">De frente (face-on)</option><option value="impact">🎯 Impacto / Bola (Golfboy)</option></select></label>
-  <label>Palo<input id="club" type="text" maxlength="4" placeholder="8" value="8" onchange="recalcFlight()"></label>
- </div>
- 
- <div style="display:flex;justify-content:space-between;align-items:center;margin:-2px 0 10px;flex-wrap:wrap;gap:8px">
-  <button type="button" onclick="openFramingGuideModal()" style="background:none;border:none;color:var(--lead);font-size:12px;padding:2px 0;cursor:pointer;display:flex;align-items:center;gap:5px;font-weight:500">
-   📷 Ver guía de encuadre (DTL vs Frente)
-  </button>
-  <button type="button" onclick="openTwoPhonesHelpModal()" style="background:none;border:none;color:var(--ok);font-size:12px;padding:2px 0;cursor:pointer;display:flex;align-items:center;gap:5px;font-weight:600">
-   📱 ¿Cómo grabar con 2 o 3 móviles a la vez?
-  </button>
- </div>
-
- <label id="lbl-sim" style="flex-direction:row;align-items:center;gap:6px;margin:8px 0 10px"><input type="checkbox" id="sim" onchange="renderDual()"> Las dos cámaras grabaron los mismos swings a la vez</label>
- 
- <!-- Action Buttons -->
- <button id="go" class="main" disabled onclick="analyze()">Analizar swing</button>
- <button id="go-dual" class="main" hidden disabled onclick="analyzeDual()" style="background:linear-gradient(135deg,#00e6a4,#00d1ff);color:#06120d;font-weight:800;font-size:15px;box-shadow:0 4px 18px rgba(0,230,164,0.35)">⚡ Analizar las 2 Cámaras a la vez (Dual 3D)</button>
-
- <div class="pb"><i id="bar"></i></div><p id="st"></p>
-</section>
-
-<section id="res" class="card" hidden>
- <!-- Multi-Camera Angle Quick Switcher -->
- <div id="cam-switcher-bar" class="cam-switcher" hidden>
-  <button type="button" id="tab-cam-face" class="cam-tab-btn active" onclick="switchActiveCamera('face')">👤 Cámara Frente</button>
-  <button type="button" id="tab-cam-dtl" class="cam-tab-btn" onclick="switchActiveCamera('dtl')">🏌️ Cámara Atrás (DTL)</button>
-  <button type="button" id="tab-cam-impact" class="cam-tab-btn" onclick="switchActiveCamera('impact')">🎯 Cámara Impacto (Golfboy)</button>
- </div>
-
- <div class="vw"><video id="vid" playsinline muted></video><canvas id="cv"></canvas><div id="ph" hidden></div></div>
- <input id="sc" type="range" min="0" max="0" value="0">
- <div class="row" id="ctl" hidden style="margin:0 0 8px">
-  <button onclick="jump('ad')">Address</button><button onclick="jump('top')">Top</button><button onclick="jump('im')">Impacto</button><button onclick="jump('fin')">Finish</button>
-  <button onclick="step(-1)">◀ frame</button><button id="pl" onclick="toggle()">▶</button><button onclick="step(1)">frame ▶</button>
-  <select id="spd" onchange="v.playbackRate=+this.value" style="width:auto"><option value="1">1x</option><option value=".5">0.5x</option><option value=".25" selected>0.25x</option><option value=".1">0.1x</option></select>
- </div>
- <div class="row" id="ctl2" hidden style="margin:0">
-  <button class="on" data-o="sk">Esqueleto</button><button class="on" data-o="tr">Manos</button><button class="on" data-o="bt">Vuelo Bola 🚀</button><button class="on" data-o="strobe" style="color:#c6ff00;border-color:rgba(198,255,0,0.4)">Estela Strobe ⚡</button><button class="on" data-o="gd">Guías</button><button class="on" data-o="gh">Swing ideal</button><select id="sw" onchange="pick(+this.value)" style="width:auto"></select>
-  <button onclick="fix('top')">Fijar Top aquí</button><button onclick="fix('im')">Fijar Impacto aquí</button>
- </div>
- <div class="row" id="ctl-export" hidden style="margin-top:10px">
-  <button class="dl-btn" onclick="openExportModal()">
-   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-   Descargar vídeo analizado (MP4)
-  </button>
- </div>
-</section>
-
-<section id="out" hidden>
-
- <!-- GOLFBOY LIVE TELEMETRY HUD (Matches user photo) -->
- <div class="golfboy-hud" id="golfboy-live-card">
-  <div class="golfboy-top-grid">
-   <div class="golfboy-strobe-box">
-    <div class="golfboy-watermark">
-     <span style="color:#c6ff00">●</span> Golfboy AI · Impacto Club Path
+  <!-- Top App Navigation Bar -->
+  <header class="app-header">
+    <div class="brand-group">
+      <div class="brand-logo-icon">⚡</div>
+      <div>
+        <div class="brand-title">
+          <span>GolfStrike AI</span>
+          <span class="badge-version">PRO 5.7</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;margin-top:2px">
+          <span style="font-size:11px;color:var(--ok);font-weight:700">● MODO ZURDO ACTIVO</span>
+          <span id="user-status-text" style="font-size:11px;color:var(--mu)">· Modo Libre</span>
+        </div>
+      </div>
     </div>
-    <canvas id="golfboy-strobe-cv" width="360" height="190" style="width:100%;height:100%;display:block"></canvas>
-   </div>
-   <div class="golfboy-total-card">
-    <div style="display:flex;justify-content:space-between;align-items:flex-start">
-     <span style="font-size:11px;color:#94a3b8;font-weight:700;text-transform:uppercase;letter-spacing:1px">TOTAL</span>
-     <span style="font-size:10px;background:#1e293b;color:#c6ff00;padding:2px 6px;border-radius:4px;font-weight:700">TRACKMAN RADAR</span>
+
+    <div class="header-actions">
+      <!-- Credits Pill -->
+      <button type="button" class="pill-btn credits" onclick="openStoreModal()" title="Gestionar créditos de análisis">
+        🪙 <b id="credit-count">3</b> <span style="font-size:10px;text-transform:uppercase">créditos</span>
+      </button>
+
+      <!-- Auth Profile Slot -->
+      <div id="auth-header-slot">
+        <button type="button" id="login-open-btn" class="pill-btn" onclick="openAuthModal()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Entrar
+        </button>
+        <div id="user-profile-badge" hidden onclick="openUserMenuModal()" class="user-badge-btn">
+          <div class="user-avatar-circle" id="user-avatar-initials">RT</div>
+          <span id="user-profile-name">Rodrigo T.</span>
+        </div>
+      </div>
+
+      <!-- Landing Web -->
+      <a href="landing.html" class="pill-btn" title="Ir a la web de presentación">
+        🌐 Web
+      </a>
+      <!-- Pro Review -->
+      <button type="button" class="pill-btn pro" onclick="openProReviewModal()">
+        PGA Pro (50€)
+      </button>
     </div>
-    <div class="golfboy-total-num">
-     <span id="gb-total-val">168</span><small style="font-size:18px;color:#94a3b8;font-weight:600;margin-left:4px" id="gb-total-unit">yd</small>
+  </header>
+
+  <!-- The 5 Pillars Quick Navigation -->
+  <div class="feature-nav-bar">
+    <button type="button" class="feature-nav-btn" onclick="openPillarModal(1)">
+      <span>🟢</span> 01. Auto-Record
+    </button>
+    <button type="button" class="feature-nav-btn" onclick="openBallCalibModal()">
+      <span>⚙️</span> 02. Calibración 240fps
+    </button>
+    <button type="button" class="feature-nav-btn" onclick="openPhotoStripModal()">
+      <span>🎞️</span> 03. Tira de Fotos
+    </button>
+    <button type="button" class="feature-nav-btn" onclick="openProCompareModal()">
+      <span>🏆</span> 04. Comparar con Pros
+    </button>
+    <button type="button" class="feature-nav-btn" onclick="openShareShotCardModal()">
+      <span>📤</span> 05. Compartir Ficha
+    </button>
+  </div>
+
+  <!-- Ingestion Studio Card -->
+  <section class="card" id="studio-ingest-card">
+    <!-- Setup Controls (Mano, Cámara, Palo) -->
+    <div class="studio-setup-grid">
+      <!-- Handedness Switch (Zurdo default) -->
+      <div>
+        <span style="font-size:11px;color:var(--mu);display:block;margin-bottom:4px;font-weight:600">MANO DEL JUGADOR</span>
+        <div class="seg-control">
+          <button type="button" class="seg-btn active" id="btn-hand-l" onclick="setHandPreset('L')">🏌️ Zurdo (L)</button>
+          <button type="button" class="seg-btn" id="btn-hand-r" onclick="setHandPreset('R')">🏌️‍♂️ Diestro (R)</button>
+        </div>
+        <!-- Hidden select for script compatibility -->
+        <select id="hand" hidden onchange="onHandChange()"><option value="L" selected>Zurdo</option><option value="R">Diestro</option></select>
+      </div>
+
+      <!-- Club Selection -->
+      <div>
+        <span style="font-size:11px;color:var(--mu);display:block;margin-bottom:4px;font-weight:600">PALO UTILIZADO</span>
+        <div style="display:flex;gap:6px">
+          <input id="club" type="text" maxlength="4" placeholder="8" value="8" onchange="recalcFlight()" style="background:#070a13;border:1px solid var(--bd);border-radius:10px;padding:7px 12px;color:#fff;font-size:13px;font-weight:700;width:70px;text-align:center">
+          <div style="display:flex;gap:4px;flex:1">
+            <button type="button" class="seg-btn" style="background:#0e1526;border:1px solid #1a253a" onclick="$('club').value='Dr';recalcFlight()">Driver</button>
+            <button type="button" class="seg-btn" style="background:#0e1526;border:1px solid #1a253a" onclick="$('club').value='7';recalcFlight()">7I</button>
+            <button type="button" class="seg-btn" style="background:#0e1526;border:1px solid rgba(0,230,164,0.3);color:var(--ok)" onclick="$('club').value='8';recalcFlight()">8I</button>
+            <button type="button" class="seg-btn" style="background:#0e1526;border:1px solid #1a253a" onclick="$('club').value='PW';recalcFlight()">PW</button>
+          </div>
+        </div>
+      </div>
     </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;border-top:1px solid #1a2436;padding-top:8px">
-     <div>
-      <span style="display:block;font-size:10px;color:#8da2c0;text-transform:uppercase">Carry</span>
-      <b style="font-size:18px;color:#ffffff;font-family:monospace" id="gb-carry-val">141 <small style="font-size:11px;color:#8da2c0">yd</small></b>
-     </div>
-     <div>
-      <span style="display:block;font-size:10px;color:#8da2c0;text-transform:uppercase">Height</span>
-      <b style="font-size:18px;color:#ffffff;font-family:monospace" id="gb-height-val">62 <small style="font-size:11px;color:#8da2c0">ft</small></b>
-     </div>
+
+    <!-- Hidden Camera Selector for compatibility -->
+    <label id="lbl-camera" hidden>Cámara
+      <select id="view">
+        <option value="auto" selected>Auto</option>
+        <option value="dtl">DTL</option>
+        <option value="face">Frente</option>
+        <option value="impact">Impacto</option>
+      </select>
+    </label>
+
+    <!-- Unified Dropzone -->
+    <div id="wrap-smart-drop">
+      <label class="dropzone-box" id="drop-main">
+        <div class="dropzone-icon">📹</div>
+        <div class="dropzone-title" id="drop-main-title">Toca aquí para seleccionar tu(s) swing(s)</div>
+        <div class="dropzone-desc" id="drop-main-desc">
+          Admite <b>1, 2 o hasta 3 vídeos simultáneos</b> (Frente, Atrás DTL e Impacto a 240 fps)
+        </div>
+        <input id="file" type="file" accept="video/*" multiple hidden onchange="handleSmartUpload(this.files)">
+      </label>
     </div>
-   </div>
-  </div>
 
-  <!-- Bottom 5-Metric Telemetry Bar identical to Golfboy -->
-  <div class="golfboy-bot-bar">
-   <div class="golfboy-bot-col">
-    <span>Launch Angle</span>
-    <b id="gb-launch-angle">16.8°</b>
-   </div>
-   <div class="golfboy-bot-col">
-    <span>Launch Direction</span>
-    <b id="gb-launch-dir" style="color:#c6ff00">L4.4°</b>
-   </div>
-   <div class="golfboy-bot-col">
-    <span>Ball Speed</span>
-    <b id="gb-ball-spd">101 <small style="font-size:11px;color:#8da2c0">mph</small></b>
-   </div>
-   <div class="golfboy-bot-col">
-    <span>Club Speed</span>
-    <b id="gb-club-spd">72.7 <small style="font-size:11px;color:#8da2c0">mph</small></b>
-   </div>
-   <div class="golfboy-bot-col">
-    <span>Smash Factor</span>
-    <b id="gb-smash">1.39</b>
-   </div>
-  </div>
- </div>
+    <!-- Quick Ingest Action Tiles -->
+    <div class="ingest-actions-row">
+      <!-- Direct Camera on Mobile -->
+      <label class="btn-action-tile" style="margin:0">
+        <span>📸 Grabar Swing</span>
+        <input type="file" accept="video/*" capture="environment" hidden onchange="handleSmartUpload(this.files)">
+      </label>
 
- <div class="card" id="lm-card" style="background:linear-gradient(135deg,#0c111c,#080c14);border-color:#1e293b;box-shadow:0 10px 30px rgba(0,0,0,0.6)">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">
-   <div style="display:flex;align-items:center;gap:10px">
-    <div style="width:36px;height:36px;border-radius:10px;background:rgba(0,230,164,0.12);border:1px solid rgba(0,230,164,0.3);display:flex;align-items:center;justify-content:center;font-size:18px">🚀</div>
-    <div>
-     <h2 style="font-size:15px;color:#f8fafc;margin:0;letter-spacing:0.5px">Launch Monitor Radar <small style="color:var(--ok);font-size:10px;font-weight:800;background:rgba(0,230,164,0.15);padding:2px 6px;border-radius:6px;margin-left:4px">v5.0 3D</small></h2>
-     <span style="font-size:11px;color:var(--mu)">Física balística 3D TrackMan & estimación de vuelo Zurdo</span>
+      <!-- File Picker -->
+      <label class="btn-action-tile" style="margin:0">
+        <span>📁 Elegir Vídeo(s)</span>
+        <input type="file" accept="video/*" multiple hidden onchange="handleSmartUpload(this.files)">
+      </label>
+
+      <!-- Instant Demo Swing -->
+      <button type="button" class="btn-action-tile demo" onclick="loadDemoSwing()">
+        <span>⚡ Probar con Swing Demo</span>
+      </button>
     </div>
-   </div>
-   <button type="button" onclick="openBallCalibModal()" style="font-size:11px;padding:6px 10px;border-color:var(--lead);color:var(--lead);background:#0f172a;display:flex;align-items:center;gap:5px;border-radius:8px">
-    🎯 Calibrar Bola
-   </button>
-  </div>
 
-  <!-- Hero Carry & Total Distance -->
-  <div class="lm-hero">
-   <div class="lm-hero-card" style="border-color:rgba(0,230,164,0.35)">
-    <span style="font-size:10.5px;color:var(--mu);text-transform:uppercase;letter-spacing:1px;font-weight:600">Carry (Vuelo directo)</span>
-    <div class="lm-hero-val" style="color:var(--ok)"><span id="lm-carry-m">--</span> <small style="font-size:14px;color:var(--mu);font-weight:500">m</small></div>
-    <span style="font-size:12px;color:#94a3b8"><b id="lm-carry-yd">--</b> yd</span>
-   </div>
-   <div class="lm-hero-card" style="border-color:rgba(0,209,255,0.35)">
-    <span style="font-size:10.5px;color:var(--mu);text-transform:uppercase;letter-spacing:1px;font-weight:600">Total (con rodaje)</span>
-    <div class="lm-hero-val" style="color:var(--lead)"><span id="lm-total-m">--</span> <small style="font-size:14px;color:var(--mu);font-weight:500">m</small></div>
-    <span style="font-size:12px;color:#94a3b8"><b id="lm-total-yd">--</b> yd</span>
-   </div>
-  </div>
+    <!-- Dual Videos Detected Preview Card -->
+    <div id="multi-selected-card" hidden style="background:#070b14;border:1px solid #1e293b;border-radius:12px;padding:12px;margin:10px 0;animation:fadeIn .25s ease">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <span id="multi-card-title" style="font-size:12px;color:var(--ok);font-weight:700">✓ VÍDEOS DETECTADOS</span>
+        <button type="button" onclick="cycleMultiFiles()" style="font-size:11px;background:#141c2c;border:1px solid #233148;color:#f8fafc;padding:5px 9px;border-radius:6px;cursor:pointer;font-weight:600">
+          ⇄ Rotar cámaras
+        </button>
+      </div>
+      <div id="multi-card-grid" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(130px, 1fr));gap:8px">
+        <div id="badge-wrap-face" style="background:#090e1a;padding:8px 10px;border-radius:8px;border-left:3.5px solid var(--ok)">
+          <small style="color:var(--ok);font-size:10px;font-weight:700;display:block">👤 1. FRENTE (Face-on)</small>
+          <div id="dual-label-face" style="color:#f8fafc;font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">--</div>
+        </div>
+        <div id="badge-wrap-dtl" style="background:#090e1a;padding:8px 10px;border-radius:8px;border-left:3.5px solid var(--lead)">
+          <small style="color:var(--lead);font-size:10px;font-weight:700;display:block">🏌️ 2. ATRÁS (DTL)</small>
+          <div id="dual-label-dtl" style="color:#f8fafc;font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">--</div>
+        </div>
+        <div id="badge-wrap-impact" hidden style="background:#090e1a;padding:8px 10px;border-radius:8px;border-left:3.5px solid var(--lime)">
+          <small style="color:var(--lime);font-size:10px;font-weight:700;display:block">🎯 3. IMPACTO (Golfboy)</small>
+          <div id="dual-label-impact" style="color:#f8fafc;font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">--</div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;margin-top:6px">
+        <button type="button" onclick="resetUpload()" style="background:none;border:none;color:var(--mu);font-size:11px;cursor:pointer;text-decoration:underline">✕ Cancelar y elegir otros vídeos</button>
+      </div>
+    </div>
 
-  <!-- 6 Detailed Radar Telemetry Badges -->
-  <div class="lm-grid-stats">
-   <div class="lm-stat-cell" style="border-left-color:var(--ok)">
-    <span>Velocidad Bola</span>
-    <b id="lm-ball-spd">--</b><small>km/h</small>
-    <p id="lm-ball-mph">-- mph</p>
-   </div>
-   <div class="lm-stat-cell" style="border-left-color:var(--lead)">
-    <span>Velocidad Palo</span>
-    <b id="lm-club-spd">--</b><small>km/h</small>
-    <p id="lm-club-mph">-- mph</p>
-   </div>
-   <div class="lm-stat-cell" style="border-left-color:var(--wa)">
-    <span>Smash Factor</span>
-    <b id="lm-smash">--</b>
-    <p id="lm-smash-lbl" style="color:var(--wa)">Compresión</p>
-   </div>
-   <div class="lm-stat-cell" style="border-left-color:#a78bfa">
-    <span>Ángulo Salida</span>
-    <b id="lm-angle">--°</b>
-    <p>Elevación vertical</p>
-   </div>
-   <div class="lm-stat-cell" style="border-left-color:#f43f5e">
-    <span>Apex (Altura)</span>
-    <b id="lm-apex-m">--</b><small>m</small>
-    <p id="lm-apex-ft">-- ft</p>
-   </div>
-   <div class="lm-stat-cell" style="border-left-color:#38bdf8">
-    <span>Spin Estimado</span>
-    <b id="lm-spin">--</b><small>rpm</small>
-    <p>Efecto Magnus</p>
-   </div>
-  </div>
+    <!-- Manual 1-by-1 upload hidden compatibility -->
+    <details style="margin:8px 0;font-size:11px;color:var(--mu)">
+      <summary style="cursor:pointer;color:var(--mu)">Opciones de subida separada</summary>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
+        <label class="drop" id="drop-face" style="padding:8px;text-align:center;cursor:pointer">
+          <b style="color:var(--ok);font-size:11px">👤 Frente</b>
+          <span id="name-face" style="font-size:10px;color:var(--mu)">Elegir</span>
+          <input id="file-face" type="file" accept="video/*" hidden onchange="onDualFilePick('face', this)">
+        </label>
+        <label class="drop" id="drop-dtl" style="padding:8px;text-align:center;cursor:pointer">
+          <b style="color:var(--lead);font-size:11px">🏌️ Atrás</b>
+          <span id="name-dtl" style="font-size:10px;color:var(--mu)">Elegir</span>
+          <input id="file-dtl" type="file" accept="video/*" hidden onchange="onDualFilePick('dtl', this)">
+        </label>
+      </div>
+    </details>
 
-  <!-- Trajectory Canvas -->
-  <div style="background:#070a10;border:1px solid #1a2333;border-radius:10px;padding:10px">
-   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-    <span style="font-size:11px;color:var(--mu);font-weight:600">PARÁBOLA AERODINÁMICA 3D</span>
-    <span id="lm-hang-time" style="font-size:11px;color:var(--lead);font-family:monospace">Tiempo de vuelo: --s</span>
-   </div>
-   <canvas id="lm-traj-cv" width="500" height="150" style="width:100%;height:auto;display:block;background:#05070c;border-radius:6px"></canvas>
-  </div>
- </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin:10px 0 6px;flex-wrap:wrap;gap:8px">
+      <button type="button" onclick="openFramingGuideModal()" style="background:none;border:none;color:var(--lead);font-size:12px;cursor:pointer;font-weight:600">
+        📷 Guía de encuadre (DTL vs Frente)
+      </button>
+      <button type="button" onclick="openTwoPhonesHelpModal()" style="background:none;border:none;color:var(--ok);font-size:12px;cursor:pointer;font-weight:600">
+        📱 ¿Cómo sincronizar 2-3 móviles?
+      </button>
+    </div>
 
- <div class="card" id="dual" hidden><h2>Diagnóstico combinado · qué corregir</h2><div id="dualb"></div><button onclick="DATA.face=DATA.dtl=null;renderDual()" style="margin-top:8px">Borrar vistas guardadas</button></div>
- <div class="card"><h2>Swings de la sesión (toca para abrir)</h2><div id="cmp"></div></div>
- <div class="card"><h2>Diagnóstico</h2><div id="dg"></div></div>
- <div class="card"><h2 id="mh">Métricas</h2><div class="g" id="mt"></div></div>
- <button class="main" onclick="save()" style="background:#1b2333;color:var(--tx);border:1px solid var(--bd);font-size:14px">Guardar sesión</button>
- <div class="card"><h2>Historial</h2><div id="hist"></div></div>
-</section>
+    <label id="lbl-sim" hidden><input type="checkbox" id="sim" onchange="renderDual()"> Sincronizar cámaras</label>
+
+    <!-- Main Analyze Action Buttons -->
+    <button id="go" class="main" disabled onclick="analyze()">⚡ Analizar swing con IA</button>
+    <button id="go-dual" class="main" hidden disabled onclick="analyzeDual()">⚡ Analizar Multi-Cámara 3D</button>
+
+    <!-- Status & Progress -->
+    <div class="pb"><i id="bar"></i></div>
+    <p id="st"></p>
+  </section>
+
+  <!-- Player & Analysis Viewport (Shown when ready/analyzing) -->
+  <section id="res" class="card" hidden style="padding:14px">
+    <!-- Multi-Camera Angle Quick Switcher -->
+    <div id="cam-switcher-bar" class="cam-switcher" hidden>
+      <button type="button" id="tab-cam-face" class="cam-tab-btn active" onclick="switchActiveCamera('face')">👤 Frente</button>
+      <button type="button" id="tab-cam-dtl" class="cam-tab-btn" onclick="switchActiveCamera('dtl')">🏌️ Atrás (DTL)</button>
+      <button type="button" id="tab-cam-impact" class="cam-tab-btn" onclick="switchActiveCamera('impact')">🎯 Impacto 240fps</button>
+    </div>
+
+    <!-- Cinema Player Bezel -->
+    <div class="player-cinema-box">
+      <div class="vw">
+        <video id="vid" playsinline muted></video>
+        <canvas id="cv"></canvas>
+        <div id="ph" hidden></div>
+
+        <!-- On-Player Floating Action Dock -->
+        <div class="player-overlay-dock" id="ctl-overlay-dock">
+          <button type="button" class="player-dock-btn on" data-o="sk" title="Esqueleto">🦴 Esqueleto</button>
+          <button type="button" class="player-dock-btn on" data-o="tr" title="Trayectoria manos">✋ Manos</button>
+          <button type="button" class="player-dock-btn on" data-o="bt" title="Vuelo de bola">🚀 Bola</button>
+          <button type="button" class="player-dock-btn on" data-o="gd" title="Guías">📐 Guías</button>
+          <button type="button" class="player-dock-btn on" data-o="gh" title="Swing ideal">🏆 Pro</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tactile Timeline Scrubber -->
+    <input id="sc" type="range" min="0" max="0" value="0">
+
+    <!-- Phase Jump Buttons -->
+    <div class="phase-jump-row" id="ctl" hidden>
+      <button type="button" class="phase-btn" onclick="jump('ad')">🟢 Address</button>
+      <button type="button" class="phase-btn" onclick="jump('top')">🔵 Top</button>
+      <button type="button" class="phase-btn" onclick="jump('im')">🔴 Impacto</button>
+      <button type="button" class="phase-btn" onclick="jump('fin')">🟣 Finish</button>
+    </div>
+
+    <!-- Transport Controls Bar -->
+    <div class="transport-row" id="ctl2" hidden>
+      <div style="display:flex;align-items:center;gap:6px">
+        <span style="font-size:11px;color:var(--mu)">Swing:</span>
+        <select id="sw" onchange="pick(+this.value)" style="background:#131c2b;border:1px solid #233148;color:#fff;border-radius:6px;padding:4px 8px;font-size:11.5px;font-weight:700"></select>
+      </div>
+
+      <div class="transport-controls-center">
+        <button type="button" class="btn-transport" onclick="step(-1)">◀</button>
+        <button type="button" class="btn-transport play" id="pl" onclick="togglePlay()">▶</button>
+        <button type="button" class="btn-transport" onclick="step(1)">▶</button>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:6px">
+        <span style="font-size:11px;color:var(--mu)">Vel:</span>
+        <select id="spd" onchange="v.playbackRate=+this.value" style="background:#131c2b;border:1px solid #233148;color:#fff;border-radius:6px;padding:4px 8px;font-size:11.5px;font-weight:700">
+          <option value="0.1">0.10x</option>
+          <option value="0.25" selected>0.25x</option>
+          <option value="0.5">0.50x</option>
+          <option value="1">1.00x</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Manual Fix Keyframe Overrides -->
+    <div style="display:flex;gap:8px;margin-top:8px" id="ctl-fix">
+      <button type="button" onclick="fixPhase('top')" style="flex:1;background:#0d1422;border:1px solid #1a253a;color:var(--mu);font-size:11px;padding:6px;border-radius:8px">Fijar Top aquí</button>
+      <button type="button" onclick="fixPhase('im')" style="flex:1;background:#0d1422;border:1px solid #1a253a;color:var(--mu);font-size:11px;padding:6px;border-radius:8px">Fijar Impacto aquí</button>
+    </div>
+  </section>
+
+  <!-- Segmented Analysis Results Dashboard -->
+  <section id="out" hidden>
+    <!-- Segmented Tabs Navigation -->
+    <div class="analysis-tabs-nav">
+      <button type="button" class="analysis-tab-btn active" id="tab-btn-radar" onclick="switchAnalysisTab('radar')">
+        📊 Radar OLED
+      </button>
+      <button type="button" class="analysis-tab-btn" id="tab-btn-biomech" onclick="switchAnalysisTab('biomech')">
+        🦴 Biomecánica & IA
+      </button>
+      <button type="button" class="analysis-tab-btn" id="tab-btn-strip" onclick="switchAnalysisTab('strip')">
+        🎞️ Tira de Fotos
+      </button>
+      <button type="button" class="analysis-tab-btn" id="tab-btn-compare" onclick="switchAnalysisTab('compare')">
+        🏆 Comparar Pro
+      </button>
+    </div>
+
+    <!-- Tab 1: Radar OLED & Balística -->
+    <div class="analysis-pane" id="tab-pane-radar">
+      <div class="golfboy-hud" id="golfboy-radar-box">
+        <div class="golfboy-top-grid">
+          <!-- Impact Strobe Canvas -->
+          <div class="golfboy-strobe-box">
+            <div class="golfboy-watermark">
+              <span style="color:var(--lime)">●</span> Golfboy AI · Impacto Club Path
+            </div>
+            <canvas id="golfboy-strobe-cv" width="360" height="190" style="width:100%;height:100%;display:block"></canvas>
+          </div>
+
+          <!-- Total Distance OLED -->
+          <div class="golfboy-total-card">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start">
+              <span style="font-size:11px;color:#94a3b8;font-weight:700;text-transform:uppercase;letter-spacing:1px">DISTANCIA TOTAL</span>
+              <span style="font-size:10px;background:#1e293b;color:var(--lime);padding:2px 6px;border-radius:4px;font-weight:700">TRACKMAN 3D</span>
+            </div>
+            <div class="golfboy-total-num">
+              <span id="gb-total-val">168</span><small style="font-size:18px;color:#94a3b8;font-weight:600;margin-left:4px" id="gb-total-unit">yd</small>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;border-top:1px solid #1a2436;padding-top:8px">
+              <div>
+                <span style="display:block;font-size:10px;color:#8da2c0;text-transform:uppercase">Carry</span>
+                <b style="font-size:18px;color:#ffffff;font-family:monospace" id="gb-carry-val">141 <small style="font-size:11px;color:#8da2c0">yd</small></b>
+              </div>
+              <div>
+                <span style="display:block;font-size:10px;color:#8da2c0;text-transform:uppercase">Height / Apex</span>
+                <b style="font-size:18px;color:#ffffff;font-family:monospace" id="gb-height-val">62 <small style="font-size:11px;color:#8da2c0">ft</small></b>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom 5-Metric Telemetry Bar -->
+        <div class="golfboy-bot-bar">
+          <div class="golfboy-bot-col">
+            <span>Launch Angle</span>
+            <b id="gb-launch-angle">16.8°</b>
+          </div>
+          <div class="golfboy-bot-col">
+            <span>Launch Direction</span>
+            <b id="gb-launch-dir" style="color:var(--lime)">L4.4°</b>
+          </div>
+          <div class="golfboy-bot-col">
+            <span>Ball Speed</span>
+            <b id="gb-ball-spd">101 <small style="font-size:11px;color:#8da2c0">mph</small></b>
+          </div>
+          <div class="golfboy-bot-col">
+            <span>Club Speed</span>
+            <b id="gb-club-spd">72.7 <small style="font-size:11px;color:#8da2c0">mph</small></b>
+          </div>
+          <div class="golfboy-bot-col">
+            <span>Smash Factor</span>
+            <b id="gb-smash" style="color:var(--ok)">1.39</b>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3D Trajectory Card -->
+      <div class="card" id="lm-card" style="margin-bottom:12px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <div>
+            <h3 style="font-size:14px;color:#fff;margin:0">Parábola Aerodinámica 3D</h3>
+            <span style="font-size:11px;color:var(--mu)" id="lm-hang-time">Física balística y modelo de dispersión Zurdo</span>
+          </div>
+          <button type="button" onclick="openBallCalibModal()" style="font-size:11px;background:#0d1424;border:1px solid #1f2c44;color:var(--lead);padding:5px 10px;border-radius:8px;cursor:pointer">
+            🎯 Calibrar bola
+          </button>
+        </div>
+        <canvas id="lm-traj-cv" width="500" height="150" style="width:100%;height:auto;display:block;background:#05070c;border-radius:8px"></canvas>
+        
+        <!-- Metric Units Container for compatibility -->
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px;text-align:center;font-size:11px;color:var(--mu)">
+          <div style="background:#070a13;padding:6px;border-radius:6px">Carry: <b style="color:#fff" id="lm-carry-m">--</b> m (<b id="lm-carry-yd">--</b> yd)</div>
+          <div style="background:#070a13;padding:6px;border-radius:6px">Total: <b style="color:#fff" id="lm-total-m">--</b> m (<b id="lm-total-yd">--</b> yd)</div>
+          <div style="background:#070a13;padding:6px;border-radius:6px">Apex: <b style="color:#fff" id="lm-apex-m">--</b> m (<b id="lm-apex-ft">--</b> ft)</div>
+          <div style="background:#070a13;padding:6px;border-radius:6px">Spin: <b style="color:#fff" id="lm-spin">--</b> rpm</div>
+        </div>
+        <div hidden>
+          <span id="lm-ball-spd"></span><span id="lm-ball-mph"></span>
+          <span id="lm-club-spd"></span><span id="lm-club-mph"></span>
+          <span id="lm-smash"></span><span id="lm-smash-lbl"></span>
+          <span id="lm-angle"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 2: Biomecánica & IA Coach -->
+    <div class="analysis-pane" id="tab-pane-biomech" hidden>
+      <!-- Dual Camera Combined Diagnosis -->
+      <div class="card" id="dual" hidden style="margin-bottom:12px">
+        <h3 style="font-size:14px;color:var(--ok);margin-bottom:8px">DIAGNÓSTICO COMBINADO MULTI-CÁMARA</h3>
+        <div id="dualb"></div>
+        <button onclick="DATA.face=DATA.dtl=null;renderDual()" style="margin-top:8px;font-size:11px;background:#131c2b;border:1px solid #233148;color:var(--mu);padding:6px 10px;border-radius:6px;cursor:pointer">Borrar vistas guardadas</button>
+      </div>
+
+      <!-- Single View Diagnosis -->
+      <div class="card" style="margin-bottom:12px">
+        <h3 style="font-size:14px;color:#fff;margin-bottom:8px">Consejos IA · Qué Corregir</h3>
+        <div id="dg"></div>
+      </div>
+
+      <!-- 10 Biomechanics Metrics Grid -->
+      <div class="card" style="margin-bottom:12px">
+        <h3 style="font-size:14px;color:#fff;margin-bottom:10px" id="mh">Métricas de Ángulos y Articulaciones</h3>
+        <div class="g" id="mt"></div>
+      </div>
+    </div>
+
+    <!-- Tab 3: Tira de Fotogramas Clave -->
+    <div class="analysis-pane" id="tab-pane-strip" hidden>
+      <div class="card" style="margin-bottom:12px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <h3 style="font-size:14px;color:#fff">Secuencia HD de 4 Fases Maestras</h3>
+          <button type="button" class="pill-btn" onclick="openPhotoStripModal()">Ver en grande 🔍</button>
+        </div>
+        <p style="font-size:12px;color:var(--mu);margin-bottom:12px">
+          Instantáneas de Address, Top, Impacto y Finish con la colocación del esqueleto y articulaciones.
+        </p>
+        <button type="button" class="main" onclick="openPhotoStripModal()" style="margin-top:0">
+          🎞️ Generar y Descargar Tira de Fotos
+        </button>
+      </div>
+    </div>
+
+    <!-- Tab 4: Comparar Pro -->
+    <div class="analysis-pane" id="tab-pane-compare" hidden>
+      <div class="card" style="margin-bottom:12px">
+        <h3 style="font-size:14px;color:#fff;margin-bottom:8px">Comparador Lado a Lado con Pros PGA</h3>
+        <p style="font-size:12px;color:var(--mu);margin-bottom:12px">
+          Superpón tu técnica con Phil Mickelson (Zurdo), Rory McIlroy o Tiger Woods y evalúa la diferencia en retraso de muñecas y tempo.
+        </p>
+        <button type="button" class="main" onclick="openProCompareModal()" style="margin-top:0">
+          🏆 Abrir Comparador Pro Tour
+        </button>
+      </div>
+    </div>
+
+    <!-- Session Swings List & History -->
+    <div class="card" style="margin-bottom:12px">
+      <h3 style="font-size:14px;color:#fff;margin-bottom:8px">Swings Medidos en esta Sesión</h3>
+      <div id="cmp"></div>
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button type="button" class="pill-btn" style="flex:1;justify-content:center" onclick="save()">💾 Guardar Sesión</button>
+        <button type="button" class="pill-btn" style="flex:1;justify-content:center" onclick="resetUpload()">🔄 Nuevo Swing</button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:12px">
+      <h3 style="font-size:14px;color:#fff;margin-bottom:8px">Historial de Sesiones Anteriores</h3>
+      <div id="hist"></div>
+    </div>
+
+    <!-- Bottom Action Export Dock -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px">
+      <button id="ctl-export" class="main" onclick="openExportModal()" style="margin-top:0">
+        📥 Descargar Vídeo MP4
+      </button>
+      <button type="button" class="btn-action-tile demo" onclick="openShareShotCardModal()" style="margin-top:0;font-size:14px;font-weight:800">
+        📤 Ficha Instagram
+      </button>
+    </div>
+  </section>
+</main>
+
+</main>
 
 <script>
 const $=id=>document.getElementById(id),v=$('vid'),cv=$('cv'),cx=cv.getContext('2d'); let FPS=60;const HEV='⚠ El navegador no puede leer este vídeo (suele ser HEVC). En el iPhone: Ajustes → Cámara → Formatos → Más compatible; o abre la app en Safari; o convierte: ffmpeg -i entrada.mov -c:v libx264 -crf 18 salida.mp4';
@@ -2102,7 +2667,272 @@ function openPillarModal(num) {
 // Hook session init
 setTimeout(initUserSession, 300);
 
+
+
+// --- GOLFSTRIKE AI 5.7 NEW FEATURES ---
+async function loadDemoSwing() {
+  const statusEl = document.getElementById('st');
+  if (statusEl) statusEl.textContent = '⏳ Cargando swing de demostración (demo_swing.mp4)...';
+  try {
+    const res = await fetch('demo_swing.mp4');
+    if (!res.ok) throw new Error('No se pudo encontrar demo_swing.mp4');
+    const blob = await res.blob();
+    const file = new File([blob], 'demo_swing_zurdo_8iron.mp4', { type: 'video/mp4' });
+    handleSmartUpload([file]);
+    if (statusEl) statusEl.textContent = '⚡ Swing de demostración cargado. Iniciando análisis...';
+    setTimeout(() => {
+      const goBtn = document.getElementById('go');
+      if (goBtn && !goBtn.disabled) analyze();
+    }, 450);
+  } catch (err) {
+    console.error('Error cargando demo:', err);
+    if (statusEl) statusEl.textContent = 'Aviso: Selecciona tu propio vídeo con el botón "Elegir archivo".';
+  }
+}
+
+function switchAnalysisTab(tabName) {
+  document.querySelectorAll('.analysis-tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.analysis-pane').forEach(p => p.hidden = true);
+  
+  const btn = document.getElementById('tab-btn-' + tabName);
+  const pane = document.getElementById('tab-pane-' + tabName);
+  if (btn) btn.classList.add('active');
+  if (pane) pane.hidden = false;
+
+  if (tabName === 'radar' && typeof LM !== 'undefined' && LM) {
+    if (typeof drawGolfboyStrobeCanvas === 'function') drawGolfboyStrobeCanvas($('golfboy-strobe-cv'), LM);
+    if (typeof drawFlightTrajectory === 'function') drawFlightTrajectory($('lm-traj-cv'), LM.flight);
+  }
+}
+
+function setHandPreset(val) {
+  $('hand').value = val;
+  const bl = $('btn-hand-l'), br = $('btn-hand-r');
+  if (bl) bl.classList.toggle('active', val === 'L');
+  if (br) br.classList.toggle('active', val === 'R');
+  if (typeof onHandChange === 'function') onHandChange();
+}
+
+function setViewPreset(val) {
+  $('view').value = val;
+}
+
 </script>
+
+
+<!-- Social Authentication Modal (Apple ID / Google) -->
+<div id="auth-modal" class="modal-backdrop" hidden>
+  <div class="modal-card" style="max-width:440px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <h3 style="font-size:18px;font-weight:800;color:#fff;display:flex;align-items:center;gap:8px">
+        <span>⚡</span> Iniciar Sesión en GolfStrike AI
+      </h3>
+      <button type="button" onclick="closeAuthModal()" style="padding:4px 8px;font-size:18px;background:none;border:none;color:var(--mu);cursor:pointer">✕</button>
+    </div>
+    
+    <p style="font-size:13px;color:var(--mu);margin-bottom:18px;line-height:1.5">
+      Inicia sesión para sincronizar tus swings en la nube, registrar tu progreso y recibir <b>+2 créditos gratuitos de bienvenida</b>.
+    </p>
+
+    <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:18px">
+      <!-- Apple ID Button -->
+      <button type="button" class="auth-apple-btn" onclick="simulateLogin('apple')">
+        <svg width="18" height="18" viewBox="0 0 170 170" fill="currentColor">
+          <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.69-3.08-7.66-7.85-11.9-14.3-5.7-8.68-10.28-18.9-13.75-30.65-3.48-11.75-5.22-22.95-5.22-33.6 0-14.7 3.59-26.68 10.77-35.95 7.18-9.27 16.48-13.98 27.9-14.13 5.37 0 10.99 1.34 16.86 4.02 5.86 2.68 9.68 4.09 11.45 4.23 2.1.13 6.13-1.39 12.09-4.55 5.96-3.17 11.41-4.66 16.36-4.48 12.63.63 22.78 5.4 30.45 14.3-10.97 6.64-16.35 15.75-16.14 27.33.2 9.07 3.73 16.74 10.6 23.01 6.87 6.27 14.92 9.87 24.16 10.8-2.22 6.53-4.99 13.56-8.32 21.09zM119.22 33.15c0-7.05 2.61-13.79 7.83-20.22 5.22-6.43 11.66-10.74 19.32-12.93.43 1.05.65 2.21.65 3.48 0 7.05-2.67 13.84-8.01 20.37-5.34 6.53-11.83 10.72-19.46 12.57-.22-1.05-.33-2.14-.33-3.27z"/>
+        </svg>
+        <span>Continuar con Apple</span>
+      </button>
+
+      <!-- Google Button -->
+      <button type="button" class="auth-google-btn" onclick="simulateLogin('google')">
+        <svg width="18" height="18" viewBox="0 0 24 24">
+          <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"/>
+          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"/>
+          <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/>
+          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/>
+        </svg>
+        <span>Continuar con Google</span>
+      </button>
+    </div>
+
+    <div style="font-size:11px;color:#64748b;text-align:center;line-height:1.4">
+      Al identificarte aceptas los Términos de Servicio y la Política de Privacidad de GolfStrike AI.
+    </div>
+  </div>
+</div>
+
+<!-- User Account Profile Menu Modal -->
+<div id="user-menu-modal" class="modal-backdrop" hidden>
+  <div class="modal-card" style="max-width:400px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+      <h3 style="font-size:16px;font-weight:800;color:#fff">Mi Perfil de Jugador</h3>
+      <button type="button" onclick="closeUserMenuModal()" style="background:none;border:none;color:var(--mu);font-size:18px;cursor:pointer">✕</button>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:12px;background:#0c1220;border:1px solid #1a253a;border-radius:12px;padding:14px;margin-bottom:14px">
+      <div class="user-avatar-circle" id="menu-avatar-initials" style="width:42px;height:42px;font-size:16px">RT</div>
+      <div>
+        <b style="font-size:15px;color:#fff;display:block" id="menu-user-name">Rodrigo T.</b>
+        <span style="font-size:12px;color:var(--mu)" id="menu-user-email">golfista@icloud.com</span>
+      </div>
+    </div>
+
+    <div style="background:#070a13;border:1px solid #182338;border-radius:10px;padding:12px;margin-bottom:16px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:12px;color:var(--mu)">Créditos disponibles:</span>
+        <b style="font-size:15px;color:var(--ok)" id="menu-user-credits">3 créditos</b>
+      </div>
+      <button type="button" onclick="closeUserMenuModal();openStoreModal()" class="pill-btn credits" style="width:100%;justify-content:center;margin-top:10px">
+        + Comprar más créditos
+      </button>
+    </div>
+
+    <button type="button" onclick="simulateLogout()" style="width:100%;background:#181014;border:1px solid rgba(239,68,68,0.3);color:var(--ba);padding:10px;border-radius:8px;font-weight:700;cursor:pointer">
+      Cerrar Sesión
+    </button>
+  </div>
+</div>
+
+<!-- 03. Photo Strip Sequence Modal -->
+<div id="photostrip-modal" class="modal-backdrop" hidden>
+  <div class="modal-card" style="max-width:540px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <h3 style="font-size:16px;font-weight:800;color:#fff;display:flex;align-items:center;gap:8px">
+        <span>🎞️</span> Tira de Fotogramas Clave HD
+      </h3>
+      <button type="button" onclick="closePhotoStripModal()" style="background:none;border:none;color:var(--mu);font-size:18px;cursor:pointer">✕</button>
+    </div>
+
+    <p style="font-size:12px;color:var(--mu);margin-bottom:12px">
+      Las 4 fases maestras de tu swing congeladas en alta resolución con la línea del plano y articulaciones:
+    </p>
+
+    <div class="photostrip-grid">
+      <div class="photostrip-card">
+        <canvas id="strip-ad-cv" width="200" height="280"></canvas>
+        <span>01 · Address</span>
+      </div>
+      <div class="photostrip-card">
+        <canvas id="strip-top-cv" width="200" height="280"></canvas>
+        <span>02 · Top</span>
+      </div>
+      <div class="photostrip-card">
+        <canvas id="strip-im-cv" width="200" height="280"></canvas>
+        <span style="color:var(--lime)">03 · Impacto</span>
+      </div>
+      <div class="photostrip-card">
+        <canvas id="strip-fin-cv" width="200" height="280"></canvas>
+        <span>04 · Finish</span>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:10px;margin-top:14px">
+      <button type="button" class="main" onclick="downloadPhotoStrip()" style="margin-top:0">
+        📥 Descargar Tira de Fotos
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- 04. Pro Tour Comparison Modal -->
+<div id="pro-compare-modal" class="modal-backdrop" hidden>
+  <div class="modal-card" style="max-width:560px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <h3 style="font-size:16px;font-weight:800;color:#fff;display:flex;align-items:center;gap:8px">
+        <span>🏆</span> Comparador Pro Tour
+      </h3>
+      <button type="button" onclick="closeProCompareModal()" style="background:none;border:none;color:var(--mu);font-size:18px;cursor:pointer">✕</button>
+    </div>
+
+    <!-- Select Pro Golfer -->
+    <div style="margin-bottom:12px">
+      <span style="font-size:11px;color:var(--mu);display:block;margin-bottom:4px">SELECCIONA EL PROFESIONAL DE REFERENCIA:</span>
+      <select onchange="updateProReference(this.value)" style="background:#0b111d;border:1px solid #1e293b;color:#fff;padding:8px 12px;border-radius:8px;width:100%;font-size:13px;font-weight:700">
+        <option value="phil_mickelson" selected>⭐ Phil Mickelson (Zurdo PGA Legend)</option>
+        <option value="rory_mcilroy">⭐ Rory McIlroy (Número 1 en Driver)</option>
+        <option value="tiger_woods">⭐ Tiger Woods (Impacto Clásico)</option>
+        <option value="jon_rahm">⭐ Jon Rahm (Tempo Compacto)</option>
+      </select>
+    </div>
+
+    <!-- Side by Side Canvases -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
+      <div style="background:#070a13;border:1px solid var(--bd);border-radius:10px;padding:8px;text-align:center">
+        <span style="font-size:11px;color:var(--ok);font-weight:700;display:block;margin-bottom:4px">TU SWING (IMPACTO)</span>
+        <canvas id="user-compare-cv" width="220" height="260" style="width:100%;height:auto;background:#000;border-radius:6px"></canvas>
+      </div>
+      <div style="background:#070a13;border:1px solid var(--bd);border-radius:10px;padding:8px;text-align:center">
+        <span style="font-size:11px;color:var(--gold);font-weight:700;display:block;margin-bottom:4px" id="pro-compare-label">PRO: PHIL MICKELSON</span>
+        <canvas id="pro-compare-cv" width="220" height="260" style="width:100%;height:auto;background:#000;border-radius:6px"></canvas>
+      </div>
+    </div>
+
+    <div style="background:#070a13;border:1px solid #182338;border-radius:10px;padding:12px;margin-bottom:12px">
+      <b style="font-size:12px;color:#fff;display:block" id="pro-compare-metrics">Giro: 91° · Tempo: 3.0:1 (Ideal Lefty)</b>
+      <p style="font-size:11.5px;color:var(--mu);margin-top:4px;line-height:1.4" id="pro-tip-desc">
+        Phil Mickelson mantiene su brazo derecho guía extendido a 172° y una cadera compacta de 44°. Tu mecánica zurda es muy similar.
+      </p>
+    </div>
+
+    <button type="button" class="main" onclick="closeProCompareModal()" style="margin-top:0">
+      Entendido
+    </button>
+  </div>
+</div>
+
+<!-- 05. Social Share Shot Card Modal (Instagram Stories / WhatsApp) -->
+<div id="share-card-modal" class="modal-backdrop" hidden>
+  <div class="modal-card" style="max-width:440px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <h3 style="font-size:16px;font-weight:800;color:#fff;display:flex;align-items:center;gap:8px">
+        <span>📤</span> Ficha para Instagram Stories
+      </h3>
+      <button type="button" onclick="closeShareShotCardModal()" style="background:none;border:none;color:var(--mu);font-size:18px;cursor:pointer">✕</button>
+    </div>
+
+    <!-- Preview Box in 9:16 vertical story format -->
+    <div style="background:linear-gradient(180deg,#0a1222 0%,#050811 100%);border:1.5px solid #1e2e4a;border-radius:16px;padding:16px;text-align:center;margin-bottom:14px;box-shadow:0 15px 35px rgba(0,0,0,0.8)">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <div style="display:flex;align-items:center;gap:6px">
+          <span style="font-size:18px">⚡</span>
+          <b style="font-size:14px;color:#fff">GolfStrike AI</b>
+        </div>
+        <span style="font-size:10px;color:var(--lime);background:rgba(198,255,0,0.15);padding:2px 6px;border-radius:4px;font-weight:700">MODO ZURDO · 8I</span>
+      </div>
+
+      <div style="font-size:42px;font-weight:900;color:var(--lime);font-family:monospace;margin:6px 0" id="sc-total-val">
+        168 yd
+      </div>
+
+      <canvas id="share-card-canvas" width="340" height="160" style="width:100%;height:auto;border-radius:8px;background:#000;margin:6px 0"></canvas>
+
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#060912;padding:8px;border-radius:8px;border:1px solid #141c2c;margin-top:8px">
+        <div>
+          <span style="display:block;font-size:9px;color:var(--mu);text-transform:uppercase">Smash Factor</span>
+          <b style="font-size:14px;color:var(--ok)" id="sc-smash">1.39</b>
+        </div>
+        <div>
+          <span style="display:block;font-size:9px;color:var(--mu);text-transform:uppercase">Ball Speed</span>
+          <b style="font-size:14px;color:#fff" id="sc-ball-spd">101 mph</b>
+        </div>
+        <div>
+          <span style="display:block;font-size:9px;color:var(--mu);text-transform:uppercase">Launch</span>
+          <b style="font-size:14px;color:#fff" id="sc-launch">16.8°</b>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <button type="button" class="main" onclick="downloadShareCard()" style="margin-top:0">
+        📥 Guardar Imagen
+      </button>
+      <button type="button" class="btn-action-tile demo" onclick="shareToWhatsApp()" style="margin-top:0;font-size:13px">
+        💬 Enviar WhatsApp
+      </button>
+    </div>
+  </div>
+</div>
+
 
 <div id="exp-modal" class="modal-backdrop" hidden>
  <div class="modal-card">
@@ -2434,3 +3264,7 @@ setTimeout(initUserSession, 300);
 
 
 
+
+
+</body>
+</html>
