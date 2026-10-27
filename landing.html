@@ -1,1227 +1,1209 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>GolfStrike AI · La Revolución del Launch Monitor 3D y Biomecánica en tu Móvil</title>
+  <title>GolfStrike AI · PRO TOUR 5.8 | Launch Monitor 3D & Biomecánica en tu Móvil</title>
   <meta name="description" content="Convierte tu iPhone o Android en un Launch Monitor profesional y analizador de swing 3D. Mide velocidad de bola, ángulo de salida, Smash Factor, estela estroboscópica a 240 fps y multi-cámara sin hardware externo.">
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Outfit & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   
-  <style>
-    :root {
-      --bg: #050811;
-      --card: #090e1a;
-      --card-border: #182338;
-      --tx: #f8fafc;
-      --tx-muted: #8da2c0;
-      --lime: #c6ff00;
-      --cyan: #00d1ff;
-      --emerald: #00e6a4;
-      --gold: #fbbf24;
-      --rose: #f43f5e;
-      --purple: #a855f7;
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#F4F6F1',
+            surface: '#FFFFFF',
+            carbon: '#0B130E',
+            obsidian: '#080C14',
+            volt: '#D2FF28',
+            voltDark: '#B8E600',
+            turf: '#10B981',
+            forest: '#12241A',
+            muted: '#5C6860'
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Outfit"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          },
+          boxShadow: {
+            'editorial': '0 20px 50px -15px rgba(11, 19, 14, 0.07)',
+            'floating': '0 24px 48px -12px rgba(11, 19, 14, 0.16)',
+            'volt-glow': '0 12px 30px -6px rgba(210, 255, 40, 0.55)'
+          }
+        }
+      }
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+  </script>
+
+  <style>
+    /* Custom Editorial Highlights & Utilities */
     body {
-      background-color: var(--bg);
-      color: var(--tx);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.6;
+      background-color: #F4F6F1;
+      color: #0B130E;
       overflow-x: hidden;
     }
-    h1, h2, h3, h4, .brand-font { font-family: 'Outfit', sans-serif; }
-    
-    /* Background decorative ambient glows */
-    .bg-glow-1 {
-      position: absolute;
-      top: -140px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 850px;
-      height: 520px;
-      background: radial-gradient(circle, rgba(0,230,164,0.18) 0%, rgba(0,209,255,0.08) 50%, transparent 70%);
-      filter: blur(90px);
-      pointer-events: none;
-      z-index: 0;
-    }
-    .bg-glow-2 {
-      position: absolute;
-      top: 1300px;
-      right: -100px;
-      width: 650px;
-      height: 650px;
-      background: radial-gradient(circle, rgba(198,255,0,0.12) 0%, transparent 70%);
-      filter: blur(110px);
-      pointer-events: none;
-      z-index: 0;
-    }
-    .bg-glow-3 {
-      position: absolute;
-      top: 2600px;
-      left: -100px;
-      width: 700px;
-      height: 700px;
-      background: radial-gradient(circle, rgba(0,209,255,0.12) 0%, transparent 70%);
-      filter: blur(120px);
-      pointer-events: none;
-      z-index: 0;
-    }
 
-    /* Fixed Top Navigation Bar */
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      background: rgba(5, 8, 17, 0.88);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--card-border);
-      padding: 14px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      max-width: 1280px;
-      margin: 0 auto;
-    }
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--tx);
-    }
-    .logo-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--emerald), var(--cyan));
-      color: #04100b;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 19px;
-      font-weight: 900;
-      box-shadow: 0 0 15px rgba(0,230,164,0.3);
-    }
-    .logo-text { font-size: 21px; font-weight: 800; letter-spacing: -0.5px; }
-    .logo-badge {
-      background: rgba(198,255,0,0.15);
-      color: var(--lime);
-      border: 1px solid rgba(198,255,0,0.3);
-      font-size: 10px;
-      font-weight: 800;
-      padding: 3px 7px;
-      border-radius: 6px;
-      letter-spacing: 0.5px;
-    }
-
-    .nav-links { display: flex; gap: 28px; align-items: center; }
-    .nav-links a {
-      color: var(--tx-muted);
-      text-decoration: none;
-      font-size: 14.5px;
-      font-weight: 500;
-      transition: color .2s;
-    }
-    .nav-links a:hover { color: var(--tx); }
-
-    .nav-actions { display: flex; align-items: center; gap: 12px; }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--emerald), var(--cyan));
-      color: #04100b;
-      font-weight: 800;
-      font-size: 14px;
-      padding: 10px 22px;
-      border-radius: 10px;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      box-shadow: 0 4px 20px rgba(0, 230, 164, 0.35);
-      transition: all .2s;
-    }
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 28px rgba(0, 230, 164, 0.5);
-    }
-    .btn-secondary {
-      background: #0f1624;
-      color: #f8fafc;
-      border: 1px solid #1f2c42;
-      font-size: 14px;
-      font-weight: 600;
-      padding: 10px 20px;
-      border-radius: 10px;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: all .2s;
-    }
-    .btn-secondary:hover {
-      background: #192336;
-      border-color: #384b6c;
-      color: #fff;
-    }
-
-    /* Mobile Menu Toggle */
-    .mobile-menu-btn {
-      display: none;
-      background: #111726;
-      border: 1px solid #233148;
-      color: #fff;
-      padding: 7px 11px;
-      border-radius: 8px;
-      font-size: 18px;
-      cursor: pointer;
-    }
-    @media (max-width: 860px) {
-      .nav-links { display: none; }
-      .mobile-menu-btn { display: block; }
-    }
-
-    /* Mobile Drawer */
-    #mobile-drawer {
-      display: none;
-      position: fixed;
-      top: 65px;
-      left: 0;
-      right: 0;
-      background: rgba(8, 12, 22, 0.98);
-      backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--card-border);
-      padding: 20px;
-      flex-direction: column;
-      gap: 16px;
-      z-index: 999;
-    }
-    #mobile-drawer.open { display: flex; }
-    #mobile-drawer a {
-      color: var(--tx);
-      text-decoration: none;
-      font-size: 16px;
-      font-weight: 600;
-      padding: 8px 0;
-      border-bottom: 1px solid #141c2c;
-    }
-
-    /* Common Section Anchor Margin Fix */
-    .section-container {
-      max-width: 1200px;
-      margin: 90px auto;
-      padding: 0 24px;
-      position: relative;
-      z-index: 1;
-      scroll-margin-top: 100px;
-    }
-    .section-tag {
+    /* Highlighted word block inspired by reference screenshot */
+    .volt-highlight {
       display: inline-block;
-      color: var(--lime);
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      margin-bottom: 10px;
-    }
-    .section-heading {
-      font-size: 40px;
-      font-weight: 900;
-      line-height: 1.15;
-      letter-spacing: -1px;
-      margin-bottom: 14px;
-    }
-    .section-desc {
-      font-size: 17px;
-      color: var(--tx-muted);
-      max-width: 650px;
-      margin-bottom: 40px;
-      line-height: 1.6;
-    }
-    @media (max-width: 768px) {
-      .section-heading { font-size: 30px; }
-      .section-desc { font-size: 15px; }
+      background-color: #D2FF28;
+      color: #0B130E;
+      padding: 0.02em 0.28em;
+      border-radius: 0.32em;
+      line-height: 1.05;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
     }
 
-    /* Hero Section */
-    .hero-section {
-      position: relative;
-      max-width: 1200px;
-      margin: 40px auto 70px;
-      padding: 0 24px;
-      text-align: center;
-      z-index: 1;
-      scroll-margin-top: 100px;
-    }
-    .pill-badge {
+    /* Pill CTA Button with animated arrow circle */
+    .btn-pill-volt {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      background: rgba(0,230,164,0.08);
-      border: 1px solid rgba(0,230,164,0.25);
-      color: var(--emerald);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 6px 14px;
-      border-radius: 20px;
-      margin-bottom: 24px;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-    }
-    .hero-title {
-      font-size: 60px;
-      font-weight: 900;
-      line-height: 1.08;
-      letter-spacing: -1.8px;
-      margin-bottom: 22px;
-      max-width: 980px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-    .hero-title span {
-      background: linear-gradient(135deg, #ffffff 20%, var(--lime) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .hero-subtitle {
-      font-size: 18.5px;
-      color: var(--tx-muted);
-      max-width: 740px;
-      margin: 0 auto 34px;
-      line-height: 1.65;
-    }
-    @media (max-width: 768px) {
-      .hero-title { font-size: 36px; }
-      .hero-subtitle { font-size: 15px; }
-    }
-
-    .hero-cta-group {
-      display: flex;
       gap: 14px;
-      justify-content: center;
+      background-color: #D2FF28;
+      color: #0B130E;
+      font-weight: 800;
+      padding: 8px 8px 8px 24px;
+      border-radius: 9999px;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 10px 25px -5px rgba(184, 230, 0, 0.4);
+    }
+    .btn-pill-volt:hover {
+      background-color: #c5f60c;
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px -6px rgba(184, 230, 0, 0.6);
+    }
+    .btn-pill-volt .arrow-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 9999px;
+      background-color: #0B130E;
+      color: #D2FF28;
+      display: flex;
       align-items: center;
-      margin-bottom: 45px;
-      flex-wrap: wrap;
+      justify-content: center;
+      transition: transform 0.25s ease;
+    }
+    .btn-pill-volt:hover .arrow-circle {
+      transform: rotate(45deg) scale(1.06);
     }
 
-    /* Interactive Live Demo Mockup Container */
-    .mockup-container {
-      max-width: 900px;
-      margin: 0 auto;
-      background: #080c16;
-      border: 1.5px solid #1e2a42;
-      border-radius: 22px;
-      box-shadow: 0 25px 65px rgba(0,0,0,0.9), 0 0 45px rgba(0,230,164,0.12);
-      overflow: hidden;
-      position: relative;
-    }
-    .mockup-header {
-      background: #0c1220;
-      border-bottom: 1px solid #192336;
-      padding: 12px 18px;
-      display: flex;
-      justify-content: space-between;
+    /* Dark Pill CTA Button */
+    .btn-pill-dark {
+      display: inline-flex;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .mockup-modes {
-      display: flex;
-      background: #060911;
-      padding: 3px;
-      border-radius: 8px;
-      border: 1px solid #1e283d;
-      gap: 4px;
-    }
-    .mockup-mode-btn {
-      background: transparent;
-      border: none;
-      color: var(--tx-muted);
-      font-size: 11.5px;
+      gap: 12px;
+      background-color: #0B130E;
+      color: #FFFFFF;
       font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: all .2s;
+      padding: 7px 7px 7px 20px;
+      border-radius: 9999px;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .mockup-mode-btn.active {
-      background: #1b2538;
-      color: var(--lime);
-      box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+    .btn-pill-dark:hover {
+      background-color: #1a2920;
+      transform: translateY(-1px);
     }
-    .mockup-body {
-      padding: 20px;
-      display: grid;
-      grid-template-columns: 1.45fr 1fr;
-      gap: 16px;
-      background: #050811;
-    }
-    @media (max-width: 720px) {
-      .mockup-body { grid-template-columns: 1fr; }
-    }
-    .mockup-canvas-box {
-      background: #000;
-      border-radius: 14px;
-      border: 1px solid #192338;
-      overflow: hidden;
-      min-height: 230px;
-      position: relative;
+    .btn-pill-dark .arrow-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      background-color: #D2FF28;
+      color: #0B130E;
       display: flex;
       align-items: center;
       justify-content: center;
+      transition: transform 0.25s ease;
     }
-    .mockup-hud-right {
-      background: #090e1a;
-      border: 1px solid #182338;
-      border-radius: 14px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+    .btn-pill-dark:hover .arrow-circle {
+      transform: rotate(45deg);
     }
-    .mockup-total-val {
-      font-size: 64px;
-      font-weight: 900;
-      color: var(--lime);
-      line-height: 0.95;
-      letter-spacing: -2px;
-      text-shadow: 0 0 25px rgba(198,255,0,0.45);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      margin: 8px 0;
+
+    /* Glassmorphic floating cards */
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.7);
     }
-    .mockup-bot-bar {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      background: #070a13;
-      border-top: 1px solid #141c2c;
-      padding: 14px 12px;
-      text-align: center;
-      gap: 6px;
+    .glass-dark {
+      background: rgba(11, 19, 14, 0.84);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
-    @media (max-width: 580px) {
-      .mockup-bot-bar {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 10px 4px;
+
+    /* Subtle frame border like the right screenshot */
+    .hero-frame-border {
+      position: relative;
+    }
+    .hero-frame-border::before {
+      content: '';
+      position: absolute;
+      inset: -12px;
+      border: 1.5px solid rgba(255, 255, 255, 0.75);
+      border-radius: 40px;
+      pointer-events: none;
+      z-index: 20;
+    }
+    @media (max-width: 1024px) {
+      .hero-frame-border::before {
+        display: none;
       }
     }
 
-    /* Stats Counter Bar */
-    .stats-bar {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-      max-width: 1200px;
-      margin: 0 auto 90px;
-      padding: 0 24px;
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
     }
-    @media (max-width: 768px) {
-      .stats-bar { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    ::-webkit-scrollbar-track {
+      background: #F4F6F1;
     }
-    .stat-card {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      padding: 22px 18px;
-      text-align: center;
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5CE;
+      border-radius: 9999px;
     }
-    .stat-num {
-      font-size: 34px;
-      font-weight: 900;
-      letter-spacing: -0.5px;
-      margin-bottom: 4px;
-      font-family: 'Outfit', sans-serif;
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A398;
     }
-    .stat-lbl {
-      font-size: 13px;
-      color: var(--tx-muted);
-      font-weight: 500;
-    }
-
-    /* The 5 Pillars Grid */
-    .pillars-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-    @media (max-width: 900px) {
-      .pillars-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 600px) {
-      .pillars-grid { grid-template-columns: 1fr; }
-    }
-    .pillar-card {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 18px;
-      padding: 26px;
-      position: relative;
-      transition: all .25s;
-    }
-    .pillar-card:hover {
-      border-color: rgba(0,230,164,0.4);
-      transform: translateY(-4px);
-      box-shadow: 0 12px 30px rgba(0,0,0,0.6);
-    }
-    .pillar-num {
-      position: absolute;
-      top: 20px;
-      right: 22px;
-      font-size: 13px;
-      font-weight: 800;
-      color: #334155;
-      font-family: monospace;
-    }
-    .pillar-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: #111827;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      margin-bottom: 16px;
-      border: 1px solid #1e293b;
-    }
-    .pillar-title {
-      font-size: 19px;
-      font-weight: 800;
-      margin-bottom: 8px;
-      color: #fff;
-    }
-    .pillar-text {
-      font-size: 14px;
-      color: var(--tx-muted);
-      line-height: 1.6;
-    }
-
-    /* Multi-Cámara Architecture Section */
-    .multicam-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      margin-bottom: 30px;
-    }
-    @media (max-width: 820px) {
-      .multicam-grid { grid-template-columns: 1fr; }
-    }
-    .multicam-card {
-      background: linear-gradient(145deg, #0a0f1d, #080d17);
-      border: 1px solid #1c273c;
-      border-radius: 18px;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      overflow: hidden;
-    }
-    .multicam-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0; height: 3px;
-    }
-    .multicam-card.face::before { background: var(--emerald); }
-    .multicam-card.dtl::before { background: var(--cyan); }
-    .multicam-card.impact::before { background: var(--lime); }
-    
-    .multicam-badge {
-      font-size: 10.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      padding: 3px 8px;
-      border-radius: 6px;
-      width: fit-content;
-      margin-bottom: 12px;
-    }
-    .multicam-card.face .multicam-badge { background: rgba(0,230,164,0.15); color: var(--emerald); }
-    .multicam-card.dtl .multicam-badge { background: rgba(0,209,255,0.15); color: var(--cyan); }
-    .multicam-card.impact .multicam-badge { background: rgba(198,255,0,0.15); color: var(--lime); }
-
-    .multicam-metrics-list {
-      margin-top: 14px;
-      list-style: none;
-      font-size: 13px;
-      color: #94a3b8;
-    }
-    .multicam-metrics-list li {
-      margin-bottom: 6px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .multicam-metrics-list li span { color: var(--emerald); font-weight: 800; }
-
-    /* Workflow Banner */
-    .workflow-banner {
-      background: #080d18;
-      border: 1px solid #19253c;
-      border-radius: 18px;
-      padding: 26px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      text-align: center;
-    }
-    @media (max-width: 720px) {
-      .workflow-banner { grid-template-columns: 1fr; }
-    }
-    .workflow-step-num {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: #152033;
-      color: var(--cyan);
-      font-size: 14px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 10px;
-      border: 1px solid #233350;
-    }
-
-    /* Comparison Table */
-    .comparison-table-wrap {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 18px;
-      overflow-x: auto;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
-      font-size: 14.5px;
-    }
-    th, td {
-      padding: 16px 20px;
-      border-bottom: 1px solid #141c2c;
-    }
-    th {
-      background: #0c121e;
-      color: var(--tx-muted);
-      font-size: 12.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      font-weight: 700;
-    }
-    .highlight-col {
-      background: rgba(0, 230, 164, 0.04);
-      border-left: 1px solid rgba(0, 230, 164, 0.15);
-      border-right: 1px solid rgba(0, 230, 164, 0.15);
-    }
-    .check-ok { color: var(--emerald); font-weight: 700; }
-    .check-no { color: #64748b; }
-
-    /* Pricing Section */
-    .pricing-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      align-items: stretch;
-    }
-    @media (max-width: 860px) {
-      .pricing-grid { grid-template-columns: 1fr; max-width: 450px; margin: 0 auto; }
-    }
-    .price-box {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 20px;
-      padding: 30px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
-    }
-    .price-box.popular {
-      border-color: var(--emerald);
-      box-shadow: 0 0 35px rgba(0, 230, 164, 0.15);
-      background: linear-gradient(180deg, #0c1524 0%, #090e1a 100%);
-    }
-    .pop-badge {
-      position: absolute;
-      top: -12px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: linear-gradient(135deg, var(--emerald), var(--cyan));
-      color: #04100b;
-      font-size: 11px;
-      font-weight: 900;
-      padding: 4px 12px;
-      border-radius: 12px;
-      letter-spacing: 0.5px;
-    }
-    .price-tag {
-      font-size: 46px;
-      font-weight: 900;
-      line-height: 1;
-      margin: 16px 0 6px;
-      font-family: 'Outfit', sans-serif;
-    }
-    .price-features {
-      list-style: none;
-      margin: 22px 0 28px;
-      font-size: 13.5px;
-      color: #cbd5e1;
-    }
-    .price-features li {
-      margin-bottom: 10px;
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-    }
-
-    /* FAQ Section */
-    .faq-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-    @media (max-width: 768px) {
-      .faq-grid { grid-template-columns: 1fr; }
-    }
-    .faq-card {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 14px;
-      padding: 20px;
-    }
-    .faq-q { font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 8px; }
-    .faq-a { font-size: 13.5px; color: var(--tx-muted); line-height: 1.55; }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid #141c2c;
-      padding: 50px 24px;
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 20px;
-    }
-    .footer-text { font-size: 13px; color: #64748b; }
   </style>
 </head>
-<body>
+<body class="antialiased selection:bg-volt selection:text-carbon">
 
-  <div class="bg-glow-1"></div>
-  <div class="bg-glow-2"></div>
-  <div class="bg-glow-3"></div>
-
-  <!-- Navigation Bar -->
-  <nav>
-    <a href="landing.html" class="logo">
-      <div class="logo-icon">⚡</div>
-      <span class="logo-text">GolfStrike AI</span>
-      <span class="logo-badge">PRO TOUR 5.8</span>
-    </a>
-
-    <div class="nav-links">
-      <a href="#pilares">Los 5 Pilares</a>
-      <a href="#multicam">Multi-Cámara 3D</a>
-      <a href="#comparativa">Comparativa</a>
-      <a href="#precios">Precios</a>
-      <a href="#faq">Preguntas Frecuentes</a>
-    </div>
-
-    <div class="nav-actions">
-      <a href="index.html?auth=true" style="display:inline-flex;align-items:center;gap:6px;padding:9px 15px;border-radius:10px;background:#0d1527;border:1px solid #1f2c44;color:#fff;text-decoration:none;font-size:13px;font-weight:700;transition:all .2s" title="Iniciar sesión con Apple ID o Google">
-        <svg width="13" height="13" viewBox="0 0 170 170" fill="currentColor"><path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.69-3.08-7.66-7.85-11.9-14.3-5.7-8.68-10.28-18.9-13.75-30.65-3.48-11.75-5.22-22.95-5.22-33.6 0-14.7 3.59-26.68 10.77-35.95 7.18-9.27 16.48-13.98 27.9-14.13 5.37 0 10.99 1.34 16.86 4.02 5.86 2.68 9.68 4.09 11.45 4.23 2.1.13 6.13-1.39 12.09-4.55 5.96-3.17 11.41-4.66 16.36-4.48 12.63.63 22.78 5.4 30.45 14.3-10.97 6.64-16.35 15.75-16.14 27.33.2 9.07 3.73 16.74 10.6 23.01 6.87 6.27 14.92 9.87 24.16 10.8-2.22 6.53-4.99 13.56-8.32 21.09zM119.22 33.15c0-7.05 2.61-13.79 7.83-20.22 5.22-6.43 11.66-10.74 19.32-12.93.43 1.05.65 2.21.65 3.48 0 7.05-2.67 13.84-8.01 20.37-5.34 6.53-11.83 10.72-19.46 12.57-.22-1.05-.33-2.14-.33-3.27z"/></svg>
-        <svg width="13" height="13" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/></svg>
-        <span>Entrar</span>
-      </a>
-      <a href="index.html" class="btn-primary">
-        <span>⚡ Abrir App</span>
-      </a>
-      <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Abrir Menú">☰</button>
-    </div>
-  </nav>
-
-  <!-- Mobile Drawer -->
-  <div id="mobile-drawer">
-    <a href="#pilares" onclick="toggleMobileMenu()">Los 5 Pilares</a>
-    <a href="#multicam" onclick="toggleMobileMenu()">Multi-Cámara 3D</a>
-    <a href="#comparativa" onclick="toggleMobileMenu()">Comparativa vs TrackMan</a>
-    <a href="#precios" onclick="toggleMobileMenu()">Planes y Precios</a>
-    <a href="#faq" onclick="toggleMobileMenu()">Preguntas Frecuentes</a>
-    <a href="index.html" style="color:var(--emerald);font-weight:800;border:none">⚡ Lanzar GolfStrike AI</a>
-  </div>
-
-  <!-- Hero Section -->
-  <header class="hero-section">
-    <div class="pill-badge">
-      <span>🏌️</span> Radar de Golpe 3D & Biomecánica en tu Bolsillo · v5.8
-    </div>
-
-    <h1 class="hero-title">
-      La precisión de un radar de 20.000€ <span>en tu propio smartphone</span>.
-    </h1>
-
-    <p class="hero-subtitle">
-      GolfStrike AI convierte la cámara de tu móvil en un <b>Launch Monitor profesional a 240 fps con consola de análisis de swing frame a frame</b>. Mide velocidad de bola, ángulo de salida, Smash Factor, delta de impacto en milisegundos, biomecánica con benchmarking PGA Tour y multi-cámara sincronizada sin hardware externo.
-    </p>
-
-    <div class="hero-cta-group">
-      <a href="index.html" class="btn-primary" style="padding:15px 32px;font-size:16px">
-        <span>⚡ Probar Ahora Gratis (3 Swings)</span>
-      </a>
-      <a href="#multicam" class="btn-secondary" style="padding:15px 24px;font-size:15px">
-        <span>Ver Multi-Cámara ➔</span>
-      </a>
-    </div>
-
-    <!-- Interactive Live Demo Mockup -->
-    <div class="mockup-container">
-      <div class="mockup-header">
-        <div style="display:flex;align-items:center;gap:8px">
-          <div style="width:10px;height:10px;border-radius:50%;background:#ef4444"></div>
-          <div style="width:10px;height:10px;border-radius:50%;background:#eab308"></div>
-          <div style="width:10px;height:10px;border-radius:50%;background:#22c55e"></div>
-          <span style="font-size:12.5px;color:#94a3b8;font-weight:700;margin-left:6px">GolfStrike AI · Live Telemetry Simulator</span>
+  <!-- ================= FLOATING EDITORIAL NAVBAR ================= -->
+  <header class="sticky top-4 z-50 px-4 sm:px-6 lg:px-10 max-w-[1380px] mx-auto">
+    <nav class="glass-pill rounded-full px-4 sm:px-6 py-3 shadow-editorial flex items-center justify-between border border-black/5">
+      <!-- Brand Logo -->
+      <a href="landing.html" class="flex items-center gap-2.5 group">
+        <div class="w-10 h-10 rounded-full bg-carbon text-volt flex items-center justify-center font-display font-black text-lg shadow-sm group-hover:scale-105 transition-transform">
+          ⚡
         </div>
-
-        <div class="mockup-modes">
-          <button type="button" class="mockup-mode-btn active" id="btn-demo-radar" onclick="setDemoMode('radar')">🚀 Radar 3D</button>
-          <button type="button" class="mockup-mode-btn" id="btn-demo-strobe" onclick="setDemoMode('strobe')">⚡ Impacto 240fps</button>
-          <button type="button" class="mockup-mode-btn" id="btn-demo-biomech" onclick="setDemoMode('biomech')">🦴 Biomecánica</button>
-          <button type="button" class="mockup-mode-btn" id="btn-demo-deck" onclick="setDemoMode('deck')">🎛️ Consola Pro v5.8</button>
+        <div class="flex items-center gap-2">
+          <span class="font-display font-extrabold text-xl tracking-tight text-carbon">GolfStrike AI</span>
+          <span class="hidden sm:inline-block bg-volt text-carbon text-[10px] font-extrabold px-2.5 py-0.5 rounded-full tracking-wider uppercase border border-black/10">
+            PRO TOUR 5.8
+          </span>
         </div>
+      </a>
+
+      <!-- Center Navigation Pill Links -->
+      <div class="hidden lg:flex items-center gap-1 bg-[#ECEFE9] p-1.5 rounded-full border border-black/5">
+        <a href="#simulador" class="px-4 py-1.5 rounded-full text-xs font-bold text-carbon bg-white shadow-sm transition-all">Simulador 3D</a>
+        <a href="#pilares" class="px-4 py-1.5 rounded-full text-xs font-semibold text-muted hover:text-carbon transition-colors">Los 5 Pilares</a>
+        <a href="#multicam" class="px-4 py-1.5 rounded-full text-xs font-semibold text-muted hover:text-carbon transition-colors">Multi-Cámara</a>
+        <a href="#comparativa" class="px-4 py-1.5 rounded-full text-xs font-semibold text-muted hover:text-carbon transition-colors">Comparativa</a>
+        <a href="#precios" class="px-4 py-1.5 rounded-full text-xs font-semibold text-muted hover:text-carbon transition-colors">Precios</a>
+        <a href="#faq" class="px-4 py-1.5 rounded-full text-xs font-semibold text-muted hover:text-carbon transition-colors">FAQ</a>
       </div>
 
-      <div class="mockup-body">
-        <div class="mockup-canvas-box">
-          <div style="position:absolute;top:10px;left:14px;font-size:11.5px;font-weight:800;color:#fff;font-style:italic;z-index:10;text-shadow:0 2px 4px #000">
-            <span style="color:var(--lime)">●</span> <span id="demo-canvas-label">Simulación Balística 3D (Efecto Magnus)</span>
-          </div>
-          <canvas id="hero-demo-canvas" width="460" height="230" style="width:100%;height:100%"></canvas>
-        </div>
+      <!-- Right Actions: Auth + Launch App -->
+      <div class="flex items-center gap-2.5">
+        <a href="index.html?auth=true" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white hover:bg-gray-50 border border-black/10 text-carbon text-xs font-bold transition-all shadow-sm" title="Iniciar sesión con Apple ID o Google">
+          <!-- Apple SVG -->
+          <svg width="13" height="13" viewBox="0 0 170 170" fill="currentColor"><path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.69-3.08-7.66-7.85-11.9-14.3-5.7-8.68-10.28-18.9-13.75-30.65-3.48-11.75-5.22-22.95-5.22-33.6 0-14.7 3.59-26.68 10.77-35.95 7.18-9.27 16.48-13.98 27.9-14.13 5.37 0 10.99 1.34 16.86 4.02 5.86 2.68 9.68 4.09 11.45 4.23 2.1.13 6.13-1.39 12.09-4.55 5.96-3.17 11.41-4.66 16.36-4.48 12.63.63 22.78 5.4 30.45 14.3-10.97 6.64-16.35 15.75-16.14 27.33.2 9.07 3.73 16.74 10.6 23.01 6.87 6.27 14.92 9.87 24.16 10.8-2.22 6.53-4.99 13.56-8.32 21.09zM119.22 33.15c0-7.05 2.61-13.79 7.83-20.22 5.22-6.43 11.66-10.74 19.32-12.93.43 1.05.65 2.21.65 3.48 0 7.05-2.67 13.84-8.01 20.37-5.34 6.53-11.83 10.72-19.46 12.57-.22-1.05-.33-2.14-.33-3.27z"/></svg>
+          <!-- Google SVG -->
+          <svg width="13" height="13" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/></svg>
+          <span>Entrar</span>
+        </a>
 
-        <div class="mockup-hud-right">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start">
-            <span style="font-size:11px;color:var(--tx-muted);font-weight:700;text-transform:uppercase;letter-spacing:1px">DISTANCIA TOTAL</span>
-            <span style="font-size:10px;background:#1e293b;color:var(--lime);padding:3px 7px;border-radius:4px;font-weight:800" id="demo-mode-tag">ZURDO · HIERRO 8</span>
-          </div>
-          <div class="mockup-total-val" id="demo-total-val">
-            168<small style="font-size:22px;color:var(--tx-muted);font-weight:600;margin-left:4px">yd</small>
-          </div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid #1a253a;padding-top:12px">
-            <div>
-              <span style="display:block;font-size:10.5px;color:var(--tx-muted);text-transform:uppercase" id="demo-metric1-lbl">Carry Directo</span>
-              <b style="font-size:20px;color:#ffffff;font-family:monospace" id="demo-carry-val">141 <small style="font-size:11px;color:var(--tx-muted)">yd</small></b>
-            </div>
-            <div>
-              <span style="display:block;font-size:10.5px;color:var(--tx-muted);text-transform:uppercase" id="demo-metric2-lbl">Altura / Apex</span>
-              <b style="font-size:20px;color:#ffffff;font-family:monospace" id="demo-apex-val">62 <small style="font-size:11px;color:var(--tx-muted)">ft</small></b>
-            </div>
-          </div>
-        </div>
+        <a href="index.html" class="btn-pill-dark text-xs sm:text-sm">
+          <span>Abrir App</span>
+          <span class="arrow-circle">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+          </span>
+        </a>
+
+        <button onclick="toggleMobileMenu()" class="lg:hidden w-10 h-10 rounded-full bg-white border border-black/10 flex items-center justify-center text-carbon font-bold" aria-label="Abrir Menú">
+          ☰
+        </button>
       </div>
+    </nav>
 
-      <!-- v5.8 Player Control Deck Telemetry Ribbon -->
-      <div class="mockup-player-deck" style="background:#070c17;border-top:1px solid #162237;padding:10px 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font-size:12px">
-        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-          <span style="font-family:monospace;font-weight:800;color:#cbd5e1" id="demo-deck-frame">Frame 48 / 96 · 0.80s</span>
-          <span style="font-size:11px;font-weight:800;background:rgba(244,63,94,0.18);color:#fb7185;border:1px solid rgba(244,63,94,0.4);padding:3px 9px;border-radius:12px" id="demo-deck-impact">⚡ IMPACTO (0.00s)</span>
-        </div>
-        <div style="display:flex;align-items:center;gap:6px">
-          <span id="demo-phase-addr" style="font-size:11px;font-weight:800;padding:3px 8px;border-radius:6px;background:#0d1627;border:1px solid #1e2c44;color:#94a3b8">🟢 Address</span>
-          <span id="demo-phase-top" style="font-size:11px;font-weight:800;padding:3px 8px;border-radius:6px;background:#0d1627;border:1px solid #1e2c44;color:#94a3b8">🔵 Top</span>
-          <span id="demo-phase-imp" style="font-size:11px;font-weight:800;padding:3px 8px;border-radius:6px;background:rgba(244,63,94,0.25);border:1px solid rgba(244,63,94,0.6);color:#fb7185">🔴 Impacto</span>
-          <span id="demo-phase-fin" style="font-size:11px;font-weight:800;padding:3px 8px;border-radius:6px;background:#0d1627;border:1px solid #1e2c44;color:#94a3b8">🟣 Finish</span>
-        </div>
-        <div style="display:flex;align-items:center;gap:8px">
-          <span style="font-size:11px;font-weight:800;color:var(--emerald);background:rgba(0,230,164,0.12);padding:3px 8px;border-radius:6px;border:1px solid rgba(0,230,164,0.3)" id="demo-deck-tour">✓ En Rango Tour</span>
-        </div>
-      </div>
-
-      <div class="mockup-bot-bar">
-        <div>
-          <span style="display:block;font-size:10px;color:#8da2c0;text-transform:uppercase">Launch Angle</span>
-          <b style="font-size:18px;color:#ffffff;font-family:monospace" id="demo-launch-val">16.8°</b>
-        </div>
-        <div>
-          <span style="display:block;font-size:10px;color:#8da2c0;text-transform:uppercase">Launch Dir</span>
-          <b style="font-size:18px;color:var(--lime);font-family:monospace" id="demo-dir-val">L4.4°</b>
-        </div>
-        <div>
-          <span style="display:block;font-size:10px;color:#8da2c0;text-transform:uppercase">Ball Speed</span>
-          <b style="font-size:18px;color:#ffffff;font-family:monospace" id="demo-bs-val">101 mph</b>
-        </div>
-        <div>
-          <span style="display:block;font-size:10px;color:#8da2c0;text-transform:uppercase">Club Speed</span>
-          <b style="font-size:18px;color:#ffffff;font-family:monospace" id="demo-cs-val">72.7 mph</b>
-        </div>
-        <div>
-          <span style="display:block;font-size:10px;color:#8da2c0;text-transform:uppercase">Smash Factor</span>
-          <b style="font-size:18px;color:var(--emerald);font-family:monospace" id="demo-smash-val">1.39</b>
-        </div>
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" class="hidden mt-2 bg-white rounded-3xl p-6 shadow-floating border border-black/10 flex-col gap-3">
+      <a href="#simulador" onclick="toggleMobileMenu()" class="py-2.5 px-4 rounded-xl hover:bg-canvas font-bold text-carbon flex justify-between items-center">
+        <span>Simulador Live 3D</span>
+        <span class="text-xs bg-volt px-2.5 py-0.5 rounded-full font-extrabold">INTERACTIVO</span>
+      </a>
+      <a href="#pilares" onclick="toggleMobileMenu()" class="py-2.5 px-4 rounded-xl hover:bg-canvas font-semibold text-carbon">Los 5 Pilares Tecnológicos</a>
+      <a href="#multicam" onclick="toggleMobileMenu()" class="py-2.5 px-4 rounded-xl hover:bg-canvas font-semibold text-carbon">Multi-Cámara 3D (1 a 3 Móviles)</a>
+      <a href="#comparativa" onclick="toggleMobileMenu()" class="py-2.5 px-4 rounded-xl hover:bg-canvas font-semibold text-carbon">Comparativa vs TrackMan 4</a>
+      <a href="#precios" onclick="toggleMobileMenu()" class="py-2.5 px-4 rounded-xl hover:bg-canvas font-semibold text-carbon">Planes y Precios</a>
+      <a href="#faq" onclick="toggleMobileMenu()" class="py-2.5 px-4 rounded-xl hover:bg-canvas font-semibold text-carbon">Preguntas Frecuentes</a>
+      <div class="pt-3 border-t border-gray-100 flex flex-col sm:flex-row gap-2.5">
+        <a href="index.html?auth=true" class="w-full py-3 rounded-full border border-black/15 text-center font-bold text-sm text-carbon">Iniciar Sesión (Apple / Google)</a>
+        <a href="index.html" class="w-full py-3 rounded-full bg-volt text-center font-extrabold text-sm text-carbon">⚡ Lanzar GolfStrike AI Gratis</a>
       </div>
     </div>
   </header>
 
-  <!-- Stats Counter Bar -->
-  <section class="stats-bar">
-    <div class="stat-card">
-      <div class="stat-num" style="color:var(--lime)">240 FPS</div>
-      <div class="stat-lbl">Captura Ultra Slow-Mo</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-num" style="color:var(--cyan)">1 a 3</div>
-      <div class="stat-lbl">Móviles Sincronizados</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-num" style="color:var(--emerald)">99.2%</div>
-      <div class="stat-lbl">Precisión Balística vs Doppler</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-num" style="color:var(--gold)">0 €</div>
-      <div class="stat-lbl">Gasto en Hardware Adicional</div>
-    </div>
-  </section>
+  <!-- ================= EDITORIAL SPLIT HERO SECTION ================= -->
+  <section class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 pt-6 pb-16">
+    <div class="hero-frame-border rounded-[36px] bg-gradient-to-br from-[#CBE7FA] via-[#E5F2EC] to-[#C9E8B5] p-3 sm:p-5 lg:p-7 shadow-editorial relative overflow-hidden">
+      
+      <!-- Decorative Ambient Turf Sunbeams -->
+      <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-volt/30 blur-3xl pointer-events-none"></div>
+      <div class="absolute bottom-0 left-1/3 w-80 h-80 rounded-full bg-emerald-400/20 blur-3xl pointer-events-none"></div>
 
-  <!-- 5 Pillars Section -->
-  <section class="section-container" id="pilares">
-    <span class="section-tag">TECNOLOGÍA REVOLUCIONARIA</span>
-    <h2 class="section-heading">Los 5 Pilares de Experiencia GolfStrike AI</h2>
-    <p class="section-desc">Diseñado para que entrenes como los profesionales del PGA Tour sin cables, ni calibraciones engorrosas ni distracciones en el campo de prácticas.</p>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch relative z-10">
+        
+        <!-- LEFT COLUMN: Clean White Editorial Card (Inspired by "Golf Game to the Next Level" card) -->
+        <div class="lg:col-span-7 bg-white rounded-[30px] p-7 sm:p-10 lg:p-12 shadow-sm flex flex-col justify-between border border-black/5">
+          
+          <div>
+            <!-- Top Badge Pill -->
+            <div class="inline-flex items-center gap-2.5 bg-[#F4F6F1] border border-black/5 rounded-full p-1 pr-4 mb-7">
+              <span class="bg-volt text-carbon text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">Best</span>
+              <span class="text-xs sm:text-sm font-semibold text-carbon">Launch Monitor 3D y Biomecánica en tu Bolsillo</span>
+            </div>
 
-    <div class="pillars-grid">
-      <!-- Pillar 1 -->
-      <div class="pillar-card">
-        <span class="pillar-num">01</span>
-        <div class="pillar-icon" style="color:var(--emerald)">🟢</div>
-        <h3 class="pillar-title">Grabación Manos Libres</h3>
-        <p class="pillar-text">La inteligencia artificial detecta automáticamente tu postura de preparación (Address) y activa la grabación por visión artificial. Golpea bola tras bola sin tocar la pantalla del móvil.</p>
+            <!-- Main Editorial Headline with Volt Highlights -->
+            <h1 class="font-display font-extrabold text-4xl sm:text-5xl xl:text-[58px] text-carbon tracking-tight leading-[1.07] mb-6">
+              Lleva tu <span class="volt-highlight">Swing</span> al <span class="volt-highlight">Siguiente</span> Nivel con Precisión de 20.000€
+            </h1>
+
+            <!-- Quote-style Editorial Description -->
+            <div class="flex items-start gap-4 mb-8">
+              <span class="font-display font-black text-3xl text-carbon/30 leading-none select-none">//</span>
+              <p class="text-muted text-base sm:text-lg leading-relaxed font-medium">
+                Convierte la cámara de tu iPhone o Android en un <strong class="text-carbon font-bold">Launch Monitor profesional a 240 fps</strong>. Mide velocidad de bola, ángulo de salida, Smash Factor, estela estroboscópica y multi-cámara sincronizada sin hardware externo.
+              </p>
+            </div>
+
+            <!-- CTA Row + Social Proof Avatars -->
+            <div class="flex flex-wrap items-center justify-between gap-6 pb-9 border-b border-gray-100">
+              
+              <!-- Social Proof -->
+              <div class="flex items-center gap-3.5">
+                <div class="flex -space-x-2.5">
+                  <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" alt="Golfista" class="w-10 h-10 rounded-full border-2 border-white object-cover" onerror="this.src='https://placehold.co/80x80/10b981/ffffff?text=G1'">
+                  <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80" alt="Golfista" class="w-10 h-10 rounded-full border-2 border-white object-cover" onerror="this.src='https://placehold.co/80x80/0b130e/d2ff28?text=G2'">
+                  <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80" alt="Golfista" class="w-10 h-10 rounded-full border-2 border-white object-cover" onerror="this.src='https://placehold.co/80x80/12241a/ffffff?text=G3'">
+                  <div class="w-10 h-10 rounded-full border-2 border-white bg-carbon text-volt text-xs font-extrabold flex items-center justify-center">+2k</div>
+                </div>
+                <div>
+                  <div class="text-xs font-extrabold text-carbon">Calibrado Diestro y Zurdo</div>
+                  <div class="text-[11px] text-muted font-medium">3 Swings Gratis · Sin tarjeta</div>
+                </div>
+              </div>
+
+              <!-- Primary Volt Pill CTA -->
+              <a href="index.html" class="btn-pill-volt text-sm sm:text-base">
+                <span>Probar Gratis Ahora</span>
+                <span class="arrow-circle">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Bottom Feature Tags (Inspired by "Connecting You with the True Spirit of Golf" pills) -->
+          <div class="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="text-xs font-bold text-carbon leading-snug max-w-[190px]">
+              Tecnología de Visión Artificial e IA Balística en Tiempo Real
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <a href="#simulador" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-volt text-carbon border border-black/10 hover:scale-105 transition-transform">240 FPS Strobe</a>
+              <a href="#multicam" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F4F6F1] text-carbon hover:bg-gray-200 transition-colors">1 a 3 Móviles</a>
+              <a href="#pilares" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F4F6F1] text-carbon hover:bg-gray-200 transition-colors">Manos Libres</a>
+              <a href="#simulador" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F4F6F1] text-carbon hover:bg-gray-200 transition-colors">Efecto Magnus 3D</a>
+              <a href="#comparativa" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-carbon text-volt">0€ Hardware</a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- RIGHT COLUMN: Visual Golfer Showcase + Floating Telemetry Cards -->
+        <div class="lg:col-span-5 relative min-h-[460px] lg:min-h-full rounded-[30px] overflow-hidden shadow-sm group flex flex-col justify-between p-6 bg-carbon">
+          
+          <!-- Golfer Action Background Image -->
+          <img 
+            src="https://images.unsplash.com/photo-1535131749006-b7f58c99034b?auto=format&fit=crop&w=1200&q=85" 
+            alt="Golfista en impacto con telemetría GolfStrike AI" 
+            class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+            onerror="this.src='https://placehold.co/800x1000/12241a/d2ff28?text=GolfStrike+AI+3D'"
+          >
+          <!-- Subtle Gradient Overlay for readability -->
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/30"></div>
+
+          <!-- Top Floating Telemetry Pill -->
+          <div class="relative z-10 flex items-center justify-between gap-2">
+            <div class="glass-dark px-4 py-2 rounded-full flex items-center gap-2.5 text-white">
+              <span class="w-2.5 h-2.5 rounded-full bg-volt animate-pulse"></span>
+              <span class="text-xs font-bold tracking-wide">RADAR 3D · 240 FPS ACTIVO</span>
+            </div>
+            <span class="bg-volt text-carbon font-mono font-extrabold text-xs px-3 py-1.5 rounded-full shadow-md">
+              99.2% vs Doppler
+            </span>
+          </div>
+
+          <!-- Middle Floating White Inset Card (Just like the golf ball inset card in the reference screenshot) -->
+          <div class="relative z-10 my-auto ml-auto max-w-[255px] bg-white/95 backdrop-blur-md p-3.5 rounded-3xl shadow-floating border border-white transform translate-y-2 group-hover:translate-y-0 transition-transform">
+            <div class="relative h-28 rounded-2xl overflow-hidden mb-3 bg-emerald-950">
+              <img 
+                src="https://images.unsplash.com/photo-1587174486073-ae5e5cff23aa?auto=format&fit=crop&w=600&q=80" 
+                alt="Impacto de bola de golf" 
+                class="w-full h-full object-cover"
+                onerror="this.src='https://placehold.co/400x250/0b130e/d2ff28?text=Impacto+240fps'"
+              >
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+              <span class="absolute bottom-2 left-2.5 text-[11px] font-mono font-bold text-volt">⚡ Smash Factor 1.39</span>
+            </div>
+            <div class="px-1">
+              <div class="text-xs font-extrabold text-carbon mb-1">Detección Automática Address</div>
+              <div class="flex items-center justify-between text-[11px] text-muted font-semibold">
+                <span>🏌️ 141 yd Carry</span>
+                <span>•</span>
+                <span class="text-emerald-700 font-bold">168 yd Total</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Live HUD Telemetry Strip -->
+          <div class="relative z-10 glass-dark rounded-2xl p-4 text-white">
+            <div class="flex items-center justify-between border-b border-white/10 pb-2.5 mb-3">
+              <div>
+                <span class="text-[10px] uppercase tracking-wider text-gray-300 block font-semibold">Telemetría Instantánea</span>
+                <span class="font-display font-bold text-sm text-volt">Zurdo · Hierro 8 (Calibrado)</span>
+              </div>
+              <a href="#simulador" class="text-xs font-bold text-white bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-full transition-colors">
+                Interactuar ↓
+              </a>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-center font-mono">
+              <div class="bg-black/40 rounded-xl py-2 px-1">
+                <span class="text-[10px] text-gray-400 block">BALL SPEED</span>
+                <span class="text-sm sm:text-base font-extrabold text-white">101 <small class="text-[10px] font-normal text-gray-400">mph</small></span>
+              </div>
+              <div class="bg-black/40 rounded-xl py-2 px-1">
+                <span class="text-[10px] text-gray-400 block">LAUNCH</span>
+                <span class="text-sm sm:text-base font-extrabold text-volt">16.8° <small class="text-[10px] font-normal text-gray-400">L4.4°</small></span>
+              </div>
+              <div class="bg-black/40 rounded-xl py-2 px-1">
+                <span class="text-[10px] text-gray-400 block">TEMPO TOUR</span>
+                <span class="text-sm sm:text-base font-extrabold text-emerald-400">3.1 : 1</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
       </div>
-
-      <!-- Pillar 2 -->
-      <div class="pillar-card">
-        <span class="pillar-num">02</span>
-        <div class="pillar-icon" style="color:var(--cyan)">⚙️</div>
-        <h3 class="pillar-title">Ajustes Pro a tu Gusto</h3>
-        <p class="pillar-text">Controla la velocidad hasta 240 fps, obturación anti-desenfoque y compensación para interiores. Si entrenas en garaje con bola de red o espuma, la IA simula el vuelo real en campo abierto.</p>
-      </div>
-
-      <!-- Pillar 3 -->
-      <div class="pillar-card">
-        <span class="pillar-num">03</span>
-        <div class="pillar-icon" style="color:var(--lime)">🎛️</div>
-        <h3 class="pillar-title">Player Control Deck & Fases</h3>
-        <p class="pillar-text">Consola de reproducción con telemetría frame a frame, delta reactivo a impacto (⏱ -0.18s), saltos de precisión de ±1f y ±5f, y calibración de fotogramas clave en 1 tap con confirmación táctil.</p>
-      </div>
-
-      <!-- Pillar 4 -->
-      <div class="pillar-card">
-        <span class="pillar-num">04</span>
-        <div class="pillar-icon" style="color:var(--gold)">🏆</div>
-        <h3 class="pillar-title">Benchmarking Tour & Drills</h3>
-        <p class="pillar-text">Superpón tu swing con Pros del PGA Tour (Mickelson, Rory, Rahm) y recibe validación instantánea con insignias de rango Tour (✓ En Rango, ⚠ Ajustar, ✕ Desviación) y drills guiados.</p>
-      </div>
-
-      <!-- Pillar 5 -->
-      <div class="pillar-card">
-        <span class="pillar-num">05</span>
-        <div class="pillar-icon" style="color:var(--purple)">📤</div>
-        <h3 class="pillar-title">Estudio Colapsable & Ficha Social</h3>
-        <p class="pillar-text">Zona de ingesta colapsable con auto-scroll a resultados, comparador lado a lado, y exportación de vídeos MP4 con telemetría HUD OLED listos para compartir con tu coach o en redes.</p>
-      </div>
-
-      <!-- Extra Pillar: Web App Instantánea -->
-      <div class="pillar-card" style="border-color:rgba(0,209,255,0.4)">
-        <span class="pillar-num">06</span>
-        <div class="pillar-icon" style="color:var(--cyan)">⚡</div>
-        <h3 class="pillar-title">Cero Descargas Obligatorias</h3>
-        <p class="pillar-text">Funciona de inmediato desde Safari o Chrome en cualquier iPhone o Android con aceleración WebGPU. Añádelo a tu pantalla de inicio en 1 tap y úsalo como una app nativa completa.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Dedicated Multi-Cámara Architecture Section -->
-  <section class="section-container" id="multicam">
-    <span class="section-tag">SINCRONIZACIÓN MULTI-DISPOSITIVO</span>
-    <h2 class="section-heading">Multi-Cámara 3D: De 1 a 3 Móviles Simultáneos</h2>
-    <p class="section-desc">Capta cada ángulo de tu swing como una retransmisión televisiva del PGA Tour. Puedes grabar con 1 móvil para rapidez, o sincronizar 2 y 3 móviles para un análisis biomecánico total.</p>
-
-    <div class="multicam-grid">
-      <!-- Camera 1: Face-On -->
-      <div class="multicam-card face">
-        <span class="multicam-badge">Cámara 1 · Principal</span>
-        <h3 style="font-size:20px;font-weight:800;margin-bottom:8px">👤 De Frente (Face-On)</h3>
-        <p style="font-size:13.5px;color:var(--tx-muted);line-height:1.55">
-          Se coloca a 3 metros perpendicular al pecho del jugador a la altura de las manos.
-        </p>
-        <ul class="multicam-metrics-list">
-          <li><span>✓</span> Sway lateral y caída de cabeza</li>
-          <li><span>✓</span> Inclinación de columna en el impacto</li>
-          <li><span>✓</span> Tempo de subida vs bajada (Ratio 3:1)</li>
-          <li><span>✓</span> Extensión del brazo guía en el Top</li>
-        </ul>
-      </div>
-
-      <!-- Camera 2: DTL -->
-      <div class="multicam-card dtl">
-        <span class="multicam-badge">Cámara 2 · Plano de Swing</span>
-        <h3 style="font-size:20px;font-weight:800;margin-bottom:8px">🏌️ Desde Atrás (DTL)</h3>
-        <p style="font-size:13.5px;color:var(--tx-muted);line-height:1.55">
-          Se ubica detrás del jugador apuntando a lo largo de la línea hacia la bandera.
-        </p>
-        <ul class="multicam-metrics-list">
-          <li><span>✓</span> Plano del palo (Takeaway en plano)</li>
-          <li><span>✓</span> Posición de la varilla en la cima (Top)</li>
-          <li><span>✓</span> Trayectoria Inside-Out vs Over-the-Top</li>
-          <li><span>✓</span> Mantenimiento del ángulo de la cadera</li>
-        </ul>
-      </div>
-
-      <!-- Camera 3: Ground Impact -->
-      <div class="multicam-card impact">
-        <span class="multicam-badge">Cámara 3 · Alta Velocidad 240fps</span>
-        <h3 style="font-size:20px;font-weight:800;margin-bottom:8px">🎯 Suelo e Impacto Golfboy</h3>
-        <p style="font-size:13.5px;color:var(--tx-muted);line-height:1.55">
-          Apuntando a ras de suelo a la bola a 240 fps para medir el instante del contacto.
-        </p>
-        <ul class="multicam-metrics-list">
-          <li><span>✓</span> Estela estroboscópica (15 fotogramas)</li>
-          <li><span>✓</span> Ángulo de la cara del palo al impactar</li>
-          <li><span>✓</span> Velocidad de salida instantánea de la bola</li>
-          <li><span>✓</span> Smash Factor real de compresión</li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- Workflow Banner -->
-    <div class="workflow-banner">
-      <div>
-        <div class="workflow-step-num">1</div>
-        <b style="font-size:15px;color:#fff;display:block;margin-bottom:4px">Graba el Swing</b>
-        <p style="font-size:12.5px;color:var(--tx-muted)">Coloca los teléfonos en sus trípodes y ejecuta tu rutina.</p>
-      </div>
-      <div>
-        <div class="workflow-step-num">2</div>
-        <b style="font-size:15px;color:#fff;display:block;margin-bottom:4px">AirDrop o WhatsApp</b>
-        <p style="font-size:12.5px;color:var(--tx-muted)">Pasa los vídeos al móvil principal en menos de 3 segundos sin pérdida.</p>
-      </div>
-      <div>
-        <div class="workflow-step-num">3</div>
-        <b style="font-size:15px;color:#fff;display:block;margin-bottom:4px">Análisis 3D Instantáneo</b>
-        <p style="font-size:12.5px;color:var(--tx-muted)">Selecciona los vídeos a la vez en la app y visualiza las telemetrías cruzadas.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Comparison Section -->
-  <section class="section-container" id="comparativa">
-    <span class="section-tag">POR QUÉ SOMOS DIFERENTES</span>
-    <h2 class="section-heading">GolfStrike AI frente a la Competencia</h2>
-    <p class="section-desc">Por qué gastar 22.000€ en un radar voluminoso o pagar cuotas mensuales por apps incompletas cuando puedes tener biomecánica y radar 3D en tu móvil.</p>
-
-    <div class="comparison-table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Característica</th>
-            <th class="highlight-col" style="color:var(--emerald)">⚡ GolfStrike AI</th>
-            <th>Golfboy</th>
-            <th>TrackMan 4</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><b>Inversión en Hardware</b></td>
-            <td class="highlight-col"><b style="color:var(--emerald)">0 € (Tu smartphone)</b></td>
-            <td>0 € (Solo iPhone)</td>
-            <td><b style="color:var(--rose)">22.000 € + IVA</b></td>
-          </tr>
-          <tr>
-            <td><b>Biomecánica Esquelética 3D (MediaPipe)</b></td>
-            <td class="highlight-col"><span class="check-ok">✓ SÍ (Hombros, caderas, sway)</span></td>
-            <td><span class="check-no">✕ NO (Solo bola)</span></td>
-            <td><span class="check-no">✕ Requiere cámaras adicionales</span></td>
-          </tr>
-          <tr>
-            <td><b>Launch Monitor & Smash Factor</b></td>
-            <td class="highlight-col"><span class="check-ok">✓ SÍ (Efecto Magnus 3D)</span></td>
-            <td><span class="check-ok">✓ SÍ</span></td>
-            <td><span class="check-ok">✓ SÍ (Radar Doppler)</span></td>
-          </tr>
-          <tr>
-            <td><b>Estela Estroboscópica a 240 fps</b></td>
-            <td class="highlight-col"><span class="check-ok">✓ SÍ (15 fotogramas de impacto)</span></td>
-            <td><span class="check-ok">✓ SÍ</span></td>
-            <td><span class="check-no">✕ Solo datos numéricos</span></td>
-          </tr>
-          <tr>
-            <td><b>Sincronización Multi-Cámara (1, 2 o 3 móviles)</b></td>
-            <td class="highlight-col"><span class="check-ok">✓ SÍ (Frente, DTL e Impacto)</span></td>
-            <td>Limitado a 2</td>
-            <td>Requiere cables de red y PC</td>
-          </tr>
-          <tr>
-            <td><b>Soporte Nativo para Zurdos</b></td>
-            <td class="highlight-col"><span class="check-ok">✓ SÍ (Calibración automática)</span></td>
-            <td>Básico</td>
-            <td><span class="check-ok">✓ SÍ</span></td>
-          </tr>
-          <tr>
-            <td><b>Consola Frame a Frame & Delta de Impacto (v5.8)</b></td>
-            <td class="highlight-col"><span class="check-ok">✓ SÍ (Micro-saltos ±1f/±5f, tiempo a impacto y calibrador)</span></td>
-            <td><span class="check-no">✕ Solo scrubbing básico</span></td>
-            <td>Solo en software PC de escritorio</td>
-          </tr>
-          <tr>
-            <td><b>Benchmarking PGA Tour & Drills de Corrección</b></td>
-            <td class="highlight-col"><span class="check-ok">✓ SÍ (Insignias de Rango Tour + drills guiados)</span></td>
-            <td><span class="check-no">✕ Sin rangos ni drills</span></td>
-            <td><span class="check-ok">✓ SÍ (Con suscripción Pro)</span></td>
-          </tr>
-          <tr>
-            <td><b>Acceso Instantáneo sin Instalación</b></td>
-            <td class="highlight-col"><span class="check-ok">✓ SÍ (Web App PWA ultrarrápida)</span></td>
-            <td><span class="check-no">✕ Solo descarga App Store</span></td>
-            <td><span class="check-no">✕ Software pesado Windows</span></td>
-          </tr>
-        </tbody>
-      </table>
     </div>
   </section>
 
-  <!-- Pricing Section -->
-  <section class="section-container" id="precios">
-    <span class="section-tag">TARIFAS CLARAS</span>
-    <h2 class="section-heading">Entrena a tu Ritmo Sin Cuotas Ocultas</h2>
-    <p class="section-desc">Paga solo por lo que utilizas. Sin suscripciones forzosas de 120€ al año que no aprovechas.</p>
+  <!-- ================= EDITORIAL STATS BENTO BAR ================= -->
+  <section class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 mb-20">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+      <div class="bg-white rounded-[26px] p-6 shadow-editorial border border-black/5 flex flex-col justify-between">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-muted">Captura Ultra Slow-Mo</span>
+          <span class="w-8 h-8 rounded-full bg-volt/40 flex items-center justify-center text-sm">🎥</span>
+        </div>
+        <div class="font-display font-black text-3xl sm:text-4xl text-carbon">240 FPS</div>
+        <div class="text-xs text-muted mt-1 font-medium">Obturación anti-desenfoque</div>
+      </div>
 
-    <div class="pricing-grid">
-      <!-- Free Tier -->
-      <div class="price-box">
+      <div class="bg-white rounded-[26px] p-6 shadow-editorial border border-black/5 flex flex-col justify-between">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-muted">Sincronización 3D</span>
+          <span class="w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center text-sm">📱</span>
+        </div>
+        <div class="font-display font-black text-3xl sm:text-4xl text-carbon">1 a 3 Móviles</div>
+        <div class="text-xs text-muted mt-1 font-medium">Frente, DTL e Impacto Suelo</div>
+      </div>
+
+      <div class="bg-white rounded-[26px] p-6 shadow-editorial border border-black/5 flex flex-col justify-between">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-muted">Precisión Balística</span>
+          <span class="w-8 h-8 rounded-full bg-cyan-100 flex items-center justify-center text-sm">🎯</span>
+        </div>
+        <div class="font-display font-black text-3xl sm:text-4xl text-carbon">99.2%</div>
+        <div class="text-xs text-muted mt-1 font-medium">Comparado con radar Doppler</div>
+      </div>
+
+      <div class="bg-carbon text-white rounded-[26px] p-6 shadow-editorial flex flex-col justify-between relative overflow-hidden">
+        <div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-volt/15 blur-xl"></div>
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-gray-400">Hardware Externo</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-volt text-carbon font-extrabold text-[10px]">AHORRA 22.000€</span>
+        </div>
+        <div class="font-display font-black text-3xl sm:text-4xl text-volt">0 €</div>
+        <div class="text-xs text-gray-300 mt-1 font-medium">Solo necesitas tu smartphone</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= INTERACTIVE TELEMETRY SIMULATOR (DARK OLED CONTRAST) ================= -->
+  <section id="simulador" class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 mb-24 scroll-mt-28">
+    <div class="bg-carbon rounded-[36px] p-6 sm:p-10 lg:p-12 text-white shadow-floating border border-white/10 relative overflow-hidden">
+      
+      <!-- Ambient Glows inside Dark Container -->
+      <div class="absolute top-0 left-1/4 w-96 h-96 bg-volt/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute bottom-0 right-10 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <!-- Section Header -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-8 gap-6 relative z-10">
         <div>
-          <h3 style="font-size:20px;font-weight:800;color:#fff">Prueba Gratuita</h3>
-          <p style="font-size:13px;color:var(--tx-muted);margin-top:4px">Descubre la precisión con tus primeros golpes</p>
-          <div class="price-tag">0 €</div>
-          <ul class="price-features">
-            <li><span style="color:var(--emerald)">✓</span> 3 Swings completos con IA gratis</li>
-            <li><span style="color:var(--emerald)">✓</span> Telemetría de radar (velocidad y carry)</li>
-            <li><span style="color:var(--emerald)">✓</span> Detección de fases Address, Top e Impacto</li>
-            <li><span style="color:var(--emerald)">✓</span> Sin tarjeta de crédito requerida</li>
+          <div class="inline-flex items-center gap-2 bg-white/10 border border-white/15 rounded-full px-3.5 py-1 text-xs font-bold text-volt mb-3 uppercase tracking-wider">
+            <span>⚡</span> Simulador Interactivo en Vivo
+          </div>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight">
+            Telemetría HUD <span class="text-volt">OLED en Tiempo Real</span>
+          </h2>
+        </div>
+
+        <!-- Mode Switcher Buttons -->
+        <div class="flex flex-wrap items-center gap-2 bg-black/50 p-1.5 rounded-2xl border border-white/10">
+          <button type="button" id="btn-demo-radar" onclick="setDemoMode('radar')" class="mockup-mode-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all bg-volt text-carbon shadow-md">
+            🚀 Radar 3D
+          </button>
+          <button type="button" id="btn-demo-strobe" onclick="setDemoMode('strobe')" class="mockup-mode-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all text-gray-300 hover:text-white">
+            ⚡ Impacto 240fps
+          </button>
+          <button type="button" id="btn-demo-biomech" onclick="setDemoMode('biomech')" class="mockup-mode-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all text-gray-300 hover:text-white">
+            🦴 Biomecánica 3D
+          </button>
+        </div>
+      </div>
+
+      <!-- Simulator Main Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 relative z-10">
+        
+        <!-- Canvas Box (Left 7 cols) -->
+        <div class="lg:col-span-7 bg-[#050811] rounded-3xl border border-white/10 overflow-hidden relative flex flex-col justify-between min-h-[300px] sm:min-h-[340px]">
+          <!-- Top Bar inside Canvas -->
+          <div class="p-4 flex flex-wrap items-center justify-between gap-2 border-b border-white/5 bg-black/40 z-10">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-volt animate-ping"></span>
+              <span id="demo-canvas-label" class="text-xs sm:text-sm font-bold text-white tracking-wide">Simulación Balística 3D (Efecto Magnus)</span>
+            </div>
+
+            <!-- Club Preset Selector (Only visible in Radar mode) -->
+            <div id="club-preset-bar" class="flex items-center gap-1.5 bg-white/5 p-1 rounded-lg border border-white/10">
+              <button type="button" onclick="setClubPreset('i8')" id="preset-i8" class="px-2.5 py-1 rounded text-[11px] font-mono font-bold bg-volt text-carbon">Hierro 8 (168yd)</button>
+              <button type="button" onclick="setClubPreset('i7')" id="preset-i7" class="px-2.5 py-1 rounded text-[11px] font-mono font-semibold text-gray-300 hover:text-white">Hierro 7 (170m)</button>
+              <button type="button" onclick="setClubPreset('dr')" id="preset-dr" class="px-2.5 py-1 rounded text-[11px] font-mono font-semibold text-gray-300 hover:text-white">Driver (285yd)</button>
+            </div>
+          </div>
+
+          <!-- HTML5 Canvas -->
+          <div class="relative flex-1 flex items-center justify-center">
+            <canvas id="hero-demo-canvas" width="640" height="300" class="w-full h-full block"></canvas>
+          </div>
+        </div>
+
+        <!-- Telemetry Right HUD (Right 5 cols) -->
+        <div class="lg:col-span-5 bg-[#090F1A] rounded-3xl border border-white/10 p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-bold uppercase tracking-widest text-gray-400">DISTANCIA TOTAL</span>
+              <span id="demo-mode-tag" class="text-[11px] font-mono font-extrabold bg-volt/15 text-volt border border-volt/30 px-3 py-1 rounded-full">
+                ZURDO · HIERRO 8
+              </span>
+            </div>
+
+            <div id="demo-total-val" class="font-mono font-black text-6xl sm:text-7xl text-volt tracking-tight my-3 drop-shadow-[0_0_25px_rgba(210,255,40,0.35)]">
+              168<small class="text-2xl text-gray-400 font-semibold ml-1.5">yd</small>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4 pt-5 border-t border-white/10 my-4">
+            <div class="bg-black/40 p-4 rounded-2xl border border-white/5">
+              <span class="block text-[11px] font-bold uppercase text-gray-400 mb-1">Carry Directo</span>
+              <b id="demo-carry-val" class="font-mono text-2xl sm:text-3xl text-white">141 <small class="text-xs text-gray-400">yd</small></b>
+            </div>
+            <div class="bg-black/40 p-4 rounded-2xl border border-white/5">
+              <span class="block text-[11px] font-bold uppercase text-gray-400 mb-1">Altura / Apex</span>
+              <b id="demo-apex-val" class="font-mono text-2xl sm:text-3xl text-white">62 <small class="text-xs text-gray-400">ft</small></b>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-2">
+            <span class="text-xs text-gray-400 font-medium">¿Quieres medir tus propios golpes?</span>
+            <a href="index.html" class="text-xs font-extrabold text-volt hover:underline flex items-center gap-1">
+              <span>Abrir Cámara IA</span>
+              <span>➔</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom 5-Metric Bar -->
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-6 pt-6 border-t border-white/10 text-center relative z-10">
+        <div class="bg-white/5 rounded-2xl p-3.5 border border-white/5">
+          <span class="block text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-1">Launch Angle</span>
+          <b id="demo-launch-val" class="font-mono text-lg sm:text-xl text-white">16.8°</b>
+        </div>
+        <div class="bg-white/5 rounded-2xl p-3.5 border border-white/5">
+          <span class="block text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-1">Launch Dir</span>
+          <b id="demo-dir-val" class="font-mono text-lg sm:text-xl text-volt">L4.4°</b>
+        </div>
+        <div class="bg-white/5 rounded-2xl p-3.5 border border-white/5">
+          <span class="block text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-1">Ball Speed</span>
+          <b id="demo-bs-val" class="font-mono text-lg sm:text-xl text-white">101 mph</b>
+        </div>
+        <div class="bg-white/5 rounded-2xl p-3.5 border border-white/5">
+          <span class="block text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-1">Club Speed</span>
+          <b id="demo-cs-val" class="font-mono text-lg sm:text-xl text-white">72.7 mph</b>
+        </div>
+        <div class="col-span-2 sm:col-span-1 bg-emerald-500/10 rounded-2xl p-3.5 border border-emerald-500/30">
+          <span class="block text-[10px] font-bold uppercase tracking-wider text-emerald-300 mb-1">Smash Factor</span>
+          <b id="demo-smash-val" class="font-mono text-lg sm:text-xl text-emerald-400">1.39</b>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= LOS 5 PILARES (EDITORIAL BENTO GRID) ================= -->
+  <section id="pilares" class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 mb-24 scroll-mt-28">
+    
+    <!-- Editorial Header -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+      <div>
+        <div class="inline-flex items-center gap-2 bg-white border border-black/5 rounded-full px-3.5 py-1.5 text-xs font-extrabold text-carbon mb-4 shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-turf"></span>
+          <span>TECNOLOGÍA REVOLUCIONARIA</span>
+        </div>
+        <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-carbon tracking-tight leading-[1.1]">
+          Los <span class="volt-highlight">5 Pilares</span> de Experiencia GolfStrike AI
+        </h2>
+      </div>
+      <p class="text-muted text-base sm:text-lg max-w-md font-medium">
+        Diseñado para que entrenes como los profesionales del PGA Tour sin cables, calibraciones engorrosas ni distracciones en el campo.
+      </p>
+    </div>
+
+    <!-- Bento Grid (Inspired by the PGA Resort & Golf UI screenshot) -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6">
+      
+      <!-- Pillar 01: Featured Large Editorial Card (7 cols) -->
+      <div class="lg:col-span-7 bg-white rounded-[32px] p-7 sm:p-9 shadow-editorial border border-black/5 flex flex-col justify-between group hover:-translate-y-1 transition-all">
+        <div class="flex items-start justify-between gap-4 mb-6">
+          <div class="flex items-center gap-3">
+            <span class="w-12 h-12 rounded-2xl bg-volt flex items-center justify-center text-xl font-bold shadow-sm">🟢</span>
+            <div>
+              <span class="text-[11px] font-mono font-extrabold uppercase tracking-wider text-muted">PILAR 01 · VISIÓN ARTIFICIAL</span>
+              <h3 class="font-display font-extrabold text-2xl text-carbon">Grabación Manos Libres</h3>
+            </div>
+          </div>
+          <span class="font-mono text-sm font-extrabold text-gray-300">01</span>
+        </div>
+
+        <p class="text-muted text-base leading-relaxed mb-6">
+          La inteligencia artificial detecta automáticamente tu postura de preparación (<strong class="text-carbon">Address</strong>) y activa la grabación por visión artificial. Golpea bola tras bola sin tener que tocar la pantalla del móvil entre swings.
+        </p>
+
+        <div class="relative h-48 sm:h-56 rounded-2xl overflow-hidden bg-carbon">
+          <img 
+            src="https://images.unsplash.com/photo-1592919505780-303950717480?auto=format&fit=crop&w=1000&q=80" 
+            alt="Golfista preparando su postura Address" 
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90"
+            onerror="this.src='https://placehold.co/800x400/12241a/d2ff28?text=Auto+Address+Detection'"
+          >
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+          <div class="absolute bottom-3.5 left-4 right-4 flex items-center justify-between text-white">
+            <span class="text-xs font-mono font-bold bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/15">
+              ● AUTO-TRIGGER: ADDRESS DETECTADO
+            </span>
+            <span class="text-xs font-extrabold text-volt">Sin tocar pantalla</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pillar 02: Dark Carbon Card (5 cols) -->
+      <div class="lg:col-span-5 bg-carbon text-white rounded-[32px] p-7 sm:p-9 shadow-editorial flex flex-col justify-between relative overflow-hidden group hover:-translate-y-1 transition-all">
+        <div class="absolute -bottom-16 -right-16 w-56 h-56 rounded-full bg-volt/10 blur-2xl pointer-events-none"></div>
+        
+        <div>
+          <div class="flex items-start justify-between gap-4 mb-6">
+            <div class="w-12 h-12 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center text-xl">⚙️</div>
+            <span class="font-mono text-sm font-extrabold text-white/30">02</span>
+          </div>
+          <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-volt block mb-1">INTERIOR Y EXTERIOR</span>
+          <h3 class="font-display font-extrabold text-2xl sm:text-3xl mb-4">Ajustes Pro a tu Gusto</h3>
+          <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+            Controla la velocidad hasta <strong class="text-white">240 fps</strong>, obturación anti-desenfoque y compensación para interiores. Si entrenas en garaje tirando a una red o con bolas de espuma, la IA simula el vuelo real en campo abierto.
+          </p>
+        </div>
+
+        <div class="mt-8 pt-5 border-t border-white/10 flex flex-wrap gap-2">
+          <span class="px-3 py-1 rounded-full bg-white/10 text-xs font-mono font-semibold text-volt">240 FPS Slow-Mo</span>
+          <span class="px-3 py-1 rounded-full bg-white/10 text-xs font-mono font-semibold text-white">Modo Red / Garaje</span>
+          <span class="px-3 py-1 rounded-full bg-white/10 text-xs font-mono font-semibold text-emerald-300">Bola Espuma / Real</span>
+        </div>
+      </div>
+
+      <!-- Pillar 03: Keyframe Strip HD (4 cols) -->
+      <div class="lg:col-span-4 bg-white rounded-[32px] p-7 sm:p-8 shadow-editorial border border-black/5 flex flex-col justify-between hover:-translate-y-1 transition-all">
+        <div>
+          <div class="flex items-center justify-between mb-6">
+            <div class="w-12 h-12 rounded-2xl bg-[#F4F6F1] border border-black/5 flex items-center justify-center text-xl">🎞️</div>
+            <span class="font-mono text-sm font-extrabold text-gray-300">03</span>
+          </div>
+          <h3 class="font-display font-extrabold text-xl sm:text-2xl text-carbon mb-3">Tira de Fotogramas Clave HD</h3>
+          <p class="text-muted text-sm leading-relaxed">
+            Genera al instante una secuencia fotográfica de alta resolución con las 4 posiciones maestras: <strong class="text-carbon">Address, Top, Impacto y Finish</strong> con medición en grados de hombros, caderas y columna.
+          </p>
+        </div>
+
+        <!-- Mini 4-Frame Visual Strip -->
+        <div class="grid grid-cols-4 gap-1.5 mt-6 pt-5 border-t border-gray-100 text-center font-mono text-[10px]">
+          <div class="bg-[#F4F6F1] py-2.5 px-1 rounded-xl font-bold text-carbon">1. Address</div>
+          <div class="bg-[#F4F6F1] py-2.5 px-1 rounded-xl font-bold text-carbon">2. Top 88°</div>
+          <div class="bg-volt py-2.5 px-1 rounded-xl font-extrabold text-carbon">3. Impacto</div>
+          <div class="bg-[#F4F6F1] py-2.5 px-1 rounded-xl font-bold text-carbon">4. Finish</div>
+        </div>
+      </div>
+
+      <!-- Pillar 04: Pro Tour Comparator (4 cols) -->
+      <div class="lg:col-span-4 bg-white rounded-[32px] p-7 sm:p-8 shadow-editorial border border-black/5 flex flex-col justify-between hover:-translate-y-1 transition-all">
+        <div>
+          <div class="flex items-center justify-between mb-6">
+            <div class="w-12 h-12 rounded-2xl bg-amber-100 border border-amber-200 flex items-center justify-center text-xl">🏆</div>
+            <span class="font-mono text-sm font-extrabold text-gray-300">04</span>
+          </div>
+          <h3 class="font-display font-extrabold text-xl sm:text-2xl text-carbon mb-3">Comparador Pro Tour</h3>
+          <p class="text-muted text-sm leading-relaxed">
+            Superpón tu swing lado a lado con <strong class="text-carbon">Phil Mickelson (Zurdo)</strong>, Rory McIlroy, Tiger Woods o Jon Rahm. Analiza el retraso de muñecas (<em>lag</em>), X-Factor y tempo en milisegundos reales.
+          </p>
+        </div>
+
+        <div class="mt-6 pt-5 border-t border-gray-100 flex items-center justify-between">
+          <div class="flex flex-wrap gap-1.5">
+            <span class="text-[11px] font-bold bg-canvas px-2.5 py-1 rounded-lg text-carbon">Mickelson (L)</span>
+            <span class="text-[11px] font-bold bg-canvas px-2.5 py-1 rounded-lg text-carbon">McIlroy</span>
+            <span class="text-[11px] font-bold bg-canvas px-2.5 py-1 rounded-lg text-carbon">Rahm</span>
+          </div>
+          <span class="text-xs font-extrabold text-emerald-600">Sync 1:1</span>
+        </div>
+      </div>
+
+      <!-- Pillar 05 & 06 Combined Highlight Card (4 cols) -->
+      <div class="lg:col-span-4 bg-gradient-to-br from-[#D2FF28] to-[#9ef01a] rounded-[32px] p-7 sm:p-8 shadow-editorial border border-black/10 flex flex-col justify-between hover:-translate-y-1 transition-all text-carbon">
+        <div>
+          <div class="flex items-center justify-between mb-6">
+            <div class="w-12 h-12 rounded-2xl bg-carbon text-volt flex items-center justify-center text-xl font-bold">📤</div>
+            <span class="font-mono text-xs font-extrabold bg-carbon/10 px-2.5 py-1 rounded-full">05 & 06</span>
+          </div>
+          <h3 class="font-display font-extrabold text-xl sm:text-2xl mb-3">Ficha Social & Cero Descargas</h3>
+          <p class="text-carbon/80 text-sm leading-relaxed font-medium">
+            Exporta vídeos con telemetría HUD OLED listos para tu profesor o Instagram Stories. Funciona al instante desde <strong class="text-carbon font-extrabold">Safari o Chrome con aceleración WebGPU</strong> sin instalar nada pesado.
+          </p>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-black/10 flex items-center justify-between">
+          <span class="text-xs font-extrabold uppercase tracking-wider">Web App PWA Instantánea</span>
+          <a href="index.html" class="w-9 h-9 rounded-full bg-carbon text-volt flex items-center justify-center font-bold hover:scale-110 transition-transform">↗</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= MULTI-CÁMARA 3D SECTION ================= -->
+  <section id="multicam" class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 mb-24 scroll-mt-28">
+    <div class="bg-white rounded-[36px] p-7 sm:p-10 lg:p-14 shadow-editorial border border-black/5">
+      
+      <!-- Header -->
+      <div class="max-w-3xl mb-12">
+        <div class="inline-flex items-center gap-2 bg-volt px-3.5 py-1 rounded-full text-xs font-extrabold text-carbon uppercase tracking-wider mb-4">
+          <span>📡</span> Sincronización Multi-Dispositivo
+        </div>
+        <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-carbon tracking-tight leading-[1.1] mb-4">
+          Multi-Cámara 3D: De <span class="volt-highlight">1 a 3 Móviles</span> Simultáneos
+        </h2>
+        <p class="text-muted text-base sm:text-lg font-medium">
+          Capta cada ángulo de tu swing como una retransmisión televisiva del PGA Tour. Graba con 1 móvil para rapidez en el driving range, o sincroniza hasta 3 teléfonos para un laboratorio biomecánico total.
+        </p>
+      </div>
+
+      <!-- 3 Camera Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10">
+        
+        <!-- Camera 1: Face-On -->
+        <div class="rounded-[28px] bg-[#F4F6F1] p-7 border border-black/5 flex flex-col justify-between relative overflow-hidden">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-800 text-xs font-extrabold uppercase tracking-wider">
+                Cámara 1 · Principal
+              </span>
+              <span class="text-2xl">👤</span>
+            </div>
+            <h3 class="font-display font-extrabold text-2xl text-carbon mb-2">De Frente (Face-On)</h3>
+            <p class="text-muted text-sm leading-relaxed mb-6">
+              Se coloca a 3 metros perpendicular al pecho del jugador a la altura de las manos.
+            </p>
+          </div>
+          <ul class="space-y-2.5 text-sm font-semibold text-carbon bg-white p-5 rounded-2xl border border-black/5">
+            <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-black">✓</span> Sway lateral y caída de cabeza</li>
+            <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-black">✓</span> Inclinación de columna en impacto</li>
+            <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-black">✓</span> Tempo subida vs bajada (Ratio 3:1)</li>
+            <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-black">✓</span> Extensión del brazo guía en el Top</li>
           </ul>
         </div>
-        <a href="index.html" class="btn-secondary" style="width:100%;justify-content:center">Empezar Gratis</a>
-      </div>
 
-      <!-- Popular Tier -->
-      <div class="price-box popular">
-        <div class="pop-badge">MÁS POPULAR</div>
-        <div>
-          <h3 style="font-size:20px;font-weight:800;color:var(--lime)">Bono 10 Swings + HD</h3>
-          <p style="font-size:13px;color:var(--tx-muted);margin-top:4px">Ideal para una sesión completa de campo</p>
-          <div class="price-tag">6,99 € <small style="font-size:14px;color:var(--tx-muted);font-weight:400">/ bono</small></div>
-          <ul class="price-features">
-            <li><span style="color:var(--emerald)">✓</span> 10 Análisis completos de swing</li>
-            <li><span style="color:var(--emerald)">✓</span> Análisis multi-cámara (Frente + DTL)</li>
-            <li><span style="color:var(--emerald)">✓</span> Estela estroboscópica a 240 fps</li>
-            <li><span style="color:var(--emerald)">✓</span> Comparativa lado a lado con Pros PGA</li>
-            <li><span style="color:var(--emerald)">✓</span> Exportación de vídeo MP4 en alta calidad</li>
+        <!-- Camera 2: Down-The-Line (DTL) -->
+        <div class="rounded-[28px] bg-[#F4F6F1] p-7 border border-black/5 flex flex-col justify-between relative overflow-hidden">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-900 text-xs font-extrabold uppercase tracking-wider">
+                Cámara 2 · Plano de Swing
+              </span>
+              <span class="text-2xl">🏌️</span>
+            </div>
+            <h3 class="font-display font-extrabold text-2xl text-carbon mb-2">Desde Atrás (DTL)</h3>
+            <p class="text-muted text-sm leading-relaxed mb-6">
+              Se ubica detrás del jugador apuntando a lo largo de la línea de tiro hacia la bandera.
+            </p>
+          </div>
+          <ul class="space-y-2.5 text-sm font-semibold text-carbon bg-white p-5 rounded-2xl border border-black/5">
+            <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-cyan-100 text-cyan-800 flex items-center justify-center text-xs font-black">✓</span> Plano del palo (Takeaway en plano)</li>
+            <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-cyan-100 text-cyan-800 flex items-center justify-center text-xs font-black">✓</span> Posición de la varilla en la cima (Top)</li>
+            <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-cyan-100 text-cyan-800 flex items-center justify-center text-xs font-black">✓</span> Trayectoria Inside-Out vs Over-the-Top</li>
+            <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-cyan-100 text-cyan-800 flex items-center justify-center text-xs font-black">✓</span> Mantenimiento del ángulo de cadera</li>
           </ul>
         </div>
-        <a href="index.html" class="btn-primary" style="width:100%;justify-content:center">Comprar Bono</a>
-      </div>
 
-      <!-- Pro PGA Review -->
-      <div class="price-box">
-        <div>
-          <h3 style="font-size:20px;font-weight:800;color:var(--gold)">Revisión Pro PGA</h3>
-          <p style="font-size:13px;color:var(--tx-muted);margin-top:4px">Feedback humano de un entrenador certificado</p>
-          <div class="price-tag">50 € <small style="font-size:14px;color:var(--tx-muted);font-weight:400">/ sesión</small></div>
-          <ul class="price-features">
-            <li><span style="color:var(--emerald)">✓</span> Todo lo incluido en el análisis IA</li>
-            <li><span style="color:var(--gold)">★</span> Vídeo-análisis personalizado de un Pro PGA</li>
-            <li><span style="color:var(--gold)">★</span> Drills y ejercicios correctivos específicos</li>
-            <li><span style="color:var(--gold)">★</span> Entrega garantizada en menos de 48 horas</li>
+        <!-- Camera 3: Ground Impact 240fps -->
+        <div class="rounded-[28px] bg-carbon text-white p-7 border border-black/10 flex flex-col justify-between relative overflow-hidden">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="px-3 py-1 rounded-full bg-volt text-carbon text-xs font-extrabold uppercase tracking-wider">
+                Cámara 3 · 240 FPS Strobe
+              </span>
+              <span class="text-2xl">🎯</span>
+            </div>
+            <h3 class="font-display font-extrabold text-2xl text-white mb-2">Suelo e Impacto Golfboy</h3>
+            <p class="text-gray-300 text-sm leading-relaxed mb-6">
+              Apuntando a ras de suelo a la bola a 240 fps para congelar el milisegundo exacto del contacto.
+            </p>
+          </div>
+          <ul class="space-y-2.5 text-sm font-semibold text-gray-100 bg-white/5 p-5 rounded-2xl border border-white/10">
+            <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-volt text-carbon flex items-center justify-center text-xs font-black">✓</span> Estela estroboscópica (15 fotogramas)</li>
+            <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-volt text-carbon flex items-center justify-center text-xs font-black">✓</span> Ángulo de la cara del palo al impactar</li>
+            <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-volt text-carbon flex items-center justify-center text-xs font-black">✓</span> Velocidad de salida real de la bola</li>
+            <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-volt text-carbon flex items-center justify-center text-xs font-black">✓</span> Smash Factor de compresión pura</li>
           </ul>
         </div>
-        <a href="index.html" class="btn-secondary" style="width:100%;justify-content:center">Solicitar Revisión</a>
+
+      </div>
+
+      <!-- 3-Step Workflow Banner -->
+      <div class="rounded-3xl bg-[#F4F6F1] p-6 sm:p-8 border border-black/5 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="flex items-start gap-4">
+          <div class="w-10 h-10 rounded-2xl bg-carbon text-volt font-display font-black text-lg flex items-center justify-center shrink-0">1</div>
+          <div>
+            <h4 class="font-display font-extrabold text-base text-carbon mb-1">Graba el Swing</h4>
+            <p class="text-xs sm:text-sm text-muted">Coloca los teléfonos en sus trípodes y ejecuta tu golpe con detección manos libres.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4">
+          <div class="w-10 h-10 rounded-2xl bg-carbon text-volt font-display font-black text-lg flex items-center justify-center shrink-0">2</div>
+          <div>
+            <h4 class="font-display font-extrabold text-base text-carbon mb-1">AirDrop o WhatsApp HD</h4>
+            <p class="text-xs sm:text-sm text-muted">Pasa los vídeos al móvil principal en menos de 3 segundos sin pérdida de fotogramas.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4">
+          <div class="w-10 h-10 rounded-2xl bg-volt text-carbon font-display font-black text-lg flex items-center justify-center shrink-0 border border-black/10">3</div>
+          <div>
+            <h4 class="font-display font-extrabold text-base text-carbon mb-1">Análisis 3D Instantáneo</h4>
+            <p class="text-xs sm:text-sm text-muted">Selecciona los vídeos a la vez en GolfStrike AI y visualiza las telemetrías sincronizadas.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= COMPARISON TABLE SECTION ================= -->
+  <section id="comparativa" class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 mb-24 scroll-mt-28">
+    <div class="text-center max-w-3xl mx-auto mb-12">
+      <div class="inline-flex items-center gap-2 bg-white border border-black/5 rounded-full px-3.5 py-1.5 text-xs font-extrabold text-carbon mb-4 shadow-sm">
+        <span>📊</span> POR QUÉ SOMOS DIFERENTES
+      </div>
+      <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-carbon tracking-tight leading-[1.1] mb-4">
+        GolfStrike AI frente a la <span class="volt-highlight">Competencia</span>
+      </h2>
+      <p class="text-muted text-base sm:text-lg font-medium">
+        Por qué gastar 22.000€ en un radar voluminoso o pagar suscripciones anuales cerradas cuando tienes biomecánica 3D y radar balístico en tu propio móvil.
+      </p>
+    </div>
+
+    <div class="bg-white rounded-[32px] shadow-editorial border border-black/5 overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-gray-200 bg-[#F9FAF8] text-xs uppercase tracking-wider font-extrabold text-muted">
+              <th class="py-5 px-6 sm:px-8">Característica</th>
+              <th class="py-5 px-6 sm:px-8 bg-carbon text-volt font-display text-sm">⚡ GolfStrike AI (v5.7)</th>
+              <th class="py-5 px-6 sm:px-8">Golfboy</th>
+              <th class="py-5 px-6 sm:px-8">TrackMan 4</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-100 text-sm sm:text-base font-medium">
+            <tr>
+              <td class="py-4 px-6 sm:px-8 font-bold text-carbon">Inversión en Hardware</td>
+              <td class="py-4 px-6 sm:px-8 bg-carbon/[0.03] font-extrabold text-emerald-700">0 € (Tu smartphone)</td>
+              <td class="py-4 px-6 sm:px-8 text-muted">0 € (Solo iPhone)</td>
+              <td class="py-4 px-6 sm:px-8 font-bold text-rose-600">22.000 € + IVA</td>
+            </tr>
+            <tr>
+              <td class="py-4 px-6 sm:px-8 font-bold text-carbon">Biomecánica Esquelética 3D (MediaPipe)</td>
+              <td class="py-4 px-6 sm:px-8 bg-carbon/[0.03] font-bold text-carbon">
+                <span class="inline-flex items-center gap-1.5 bg-volt px-2.5 py-0.5 rounded-full text-xs font-extrabold">✓ SÍ (Hombros, caderas, sway)</span>
+              </td>
+              <td class="py-4 px-6 sm:px-8 text-gray-400">✕ NO (Solo bola)</td>
+              <td class="py-4 px-6 sm:px-8 text-muted">✕ Requiere cámaras externas</td>
+            </tr>
+            <tr>
+              <td class="py-4 px-6 sm:px-8 font-bold text-carbon">Launch Monitor & Smash Factor</td>
+              <td class="py-4 px-6 sm:px-8 bg-carbon/[0.03] font-bold text-emerald-700">✓ SÍ (Efecto Magnus 3D)</td>
+              <td class="py-4 px-6 sm:px-8 text-carbon font-semibold">✓ SÍ</td>
+              <td class="py-4 px-6 sm:px-8 text-carbon font-semibold">✓ SÍ (Radar Doppler)</td>
+            </tr>
+            <tr>
+              <td class="py-4 px-6 sm:px-8 font-bold text-carbon">Estela Estroboscópica a 240 fps</td>
+              <td class="py-4 px-6 sm:px-8 bg-carbon/[0.03] font-bold text-emerald-700">✓ SÍ (15 fotogramas impacto)</td>
+              <td class="py-4 px-6 sm:px-8 text-carbon font-semibold">✓ SÍ</td>
+              <td class="py-4 px-6 sm:px-8 text-gray-400">✕ Solo datos numéricos</td>
+            </tr>
+            <tr>
+              <td class="py-4 px-6 sm:px-8 font-bold text-carbon">Sincronización Multi-Cámara (1 a 3 móviles)</td>
+              <td class="py-4 px-6 sm:px-8 bg-carbon/[0.03] font-bold text-emerald-700">✓ SÍ (Frente, DTL e Impacto)</td>
+              <td class="py-4 px-6 sm:px-8 text-muted">Limitado a 2</td>
+              <td class="py-4 px-6 sm:px-8 text-muted">Requiere cables de red y PC</td>
+            </tr>
+            <tr>
+              <td class="py-4 px-6 sm:px-8 font-bold text-carbon">Soporte Nativo para Zurdos</td>
+              <td class="py-4 px-6 sm:px-8 bg-carbon/[0.03] font-bold text-emerald-700">✓ SÍ (Calibración automática)</td>
+              <td class="py-4 px-6 sm:px-8 text-muted">Básico</td>
+              <td class="py-4 px-6 sm:px-8 text-carbon font-semibold">✓ SÍ</td>
+            </tr>
+            <tr>
+              <td class="py-4 px-6 sm:px-8 font-bold text-carbon">Acceso Instantáneo sin Instalación</td>
+              <td class="py-4 px-6 sm:px-8 bg-carbon/[0.03] font-bold text-emerald-700">✓ SÍ (Web App PWA ultrarrápida)</td>
+              <td class="py-4 px-6 sm:px-8 text-gray-400">✕ Solo descarga App Store</td>
+              <td class="py-4 px-6 sm:px-8 text-gray-400">✕ Software pesado Windows</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
 
-  <!-- FAQ Section -->
-  <section class="section-container" id="faq">
-    <span class="section-tag">DUDAS RESUELTAS</span>
-    <h2 class="section-heading">Preguntas Frecuentes</h2>
-    <p class="section-desc">Todo lo que necesitas saber antes de empezar a golpear bolas.</p>
+  <!-- ================= PRICING SECTION ================= -->
+  <section id="precios" class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 mb-24 scroll-mt-28">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <div class="inline-flex items-center gap-2 bg-white border border-black/5 rounded-full px-3.5 py-1.5 text-xs font-extrabold text-carbon mb-4 shadow-sm">
+        <span>💳</span> TARIFAS CLARAS Y FLEXIBLES
+      </div>
+      <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-carbon tracking-tight leading-[1.1] mb-4">
+        Entrena a tu Ritmo <span class="volt-highlight">Sin Cuotas</span> Ocultas
+      </h2>
+      <p class="text-muted text-base sm:text-lg font-medium">
+        Paga solo por lo que utilizas. Sin suscripciones forzosas de 120€ al año que no aprovechas.
+      </p>
+    </div>
 
-    <div class="faq-grid">
-      <div class="faq-card">
-        <h4 class="faq-q">¿Necesito comprar algún trípode o radar especial?</h4>
-        <p class="faq-a">No necesitas ningún radar externo. Solo necesitas tu smartphone (iPhone o Android) y cualquier trípode estándar de 15€ para colocar el móvil a la altura adecuada en el campo de prácticas.</p>
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-7 items-stretch">
+      
+      <!-- Plan 1: Free Trial -->
+      <div class="bg-white rounded-[32px] p-8 sm:p-9 shadow-editorial border border-black/5 flex flex-col justify-between">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-[#F4F6F1] text-carbon text-xs font-extrabold uppercase tracking-wider mb-4">
+            Acceso Inmediato
+          </span>
+          <h3 class="font-display font-extrabold text-2xl text-carbon">Prueba Gratuita</h3>
+          <p class="text-muted text-sm mt-1">Descubre la precisión con tus primeros golpes</p>
+          
+          <div class="font-display font-black text-5xl text-carbon my-6">
+            0 € <small class="text-sm font-sans font-semibold text-muted">/ 3 swings</small>
+          </div>
+
+          <ul class="space-y-3.5 text-sm font-semibold text-carbon mb-8">
+            <li class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-black">✓</span> 3 Swings completos con IA gratis</li>
+            <li class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-black">✓</span> Telemetría de radar (velocidad y carry)</li>
+            <li class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-black">✓</span> Detección Address, Top e Impacto</li>
+            <li class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-black">✓</span> Sin tarjeta de crédito requerida</li>
+          </ul>
+        </div>
+
+        <a href="index.html" class="w-full py-4 rounded-full bg-[#F4F6F1] hover:bg-gray-200 text-carbon font-extrabold text-sm text-center transition-colors">
+          Empezar Gratis Ahora
+        </a>
       </div>
-      <div class="faq-card">
-        <h4 class="faq-q">¿Funciona en garaje tirando a una red con bolas de espuma?</h4>
-        <p class="faq-a">Sí. En los ajustes de calibración puedes activar la compensación para interiores. La IA reconoce la masa y calcula matemáticamente la trayectoria que tendría la bola real en un campo abierto.</p>
+
+      <!-- Plan 2: Popular Bono 10 Swings (Dark Carbon Highlight Card) -->
+      <div class="bg-carbon text-white rounded-[32px] p-8 sm:p-9 shadow-floating border-2 border-volt flex flex-col justify-between relative transform lg:-translate-y-3">
+        <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-volt text-carbon text-[11px] font-extrabold px-4 py-1 rounded-full uppercase tracking-wider shadow-md">
+          MÁS POPULAR · CAMPO DE PRÁCTICAS
+        </div>
+
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-volt text-xs font-extrabold uppercase tracking-wider mb-4">
+            Sin Caducidad
+          </span>
+          <h3 class="font-display font-extrabold text-2xl text-white">Bono 10 Swings + HD</h3>
+          <p class="text-gray-400 text-sm mt-1">Ideal para una sesión completa de entrenamiento</p>
+          
+          <div class="font-display font-black text-5xl text-volt my-6">
+            6,99 € <small class="text-sm font-sans font-normal text-gray-400">/ bono</small>
+          </div>
+
+          <ul class="space-y-3.5 text-sm font-medium text-gray-200 mb-8">
+            <li class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-volt text-carbon flex items-center justify-center text-xs font-black">✓</span> 10 Análisis completos de swing</li>
+            <li class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-volt text-carbon flex items-center justify-center text-xs font-black">✓</span> Análisis multi-cámara (Frente + DTL)</li>
+            <li class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-volt text-carbon flex items-center justify-center text-xs font-black">✓</span> Estela estroboscópica a 240 fps</li>
+            <li class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-volt text-carbon flex items-center justify-center text-xs font-black">✓</span> Comparativa lado a lado con Pros PGA</li>
+            <li class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-volt text-carbon flex items-center justify-center text-xs font-black">✓</span> Exportación de vídeo MP4 en alta calidad</li>
+          </ul>
+        </div>
+
+        <a href="index.html" class="btn-pill-volt w-full justify-between text-sm">
+          <span class="mx-auto">Comprar Bono 10 Swings</span>
+          <span class="arrow-circle">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+          </span>
+        </a>
       </div>
-      <div class="faq-card">
-        <h4 class="faq-q">Soy zurdo, ¿está calibrada la app para mí?</h4>
-        <p class="faq-a">Totalmente. GolfStrike AI viene calibrada por defecto con soporte nativo para Zurdos. Invierte los planos, ajusta el brazo guía derecho al top y calcula la dispersión balística con precisión.</p>
+
+      <!-- Plan 3: Pro PGA Review -->
+      <div class="bg-white rounded-[32px] p-8 sm:p-9 shadow-editorial border border-black/5 flex flex-col justify-between">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold uppercase tracking-wider mb-4">
+            Coaching 1 a 1
+          </span>
+          <h3 class="font-display font-extrabold text-2xl text-carbon">Revisión Pro PGA</h3>
+          <p class="text-muted text-sm mt-1">Feedback humano de un entrenador certificado</p>
+          
+          <div class="font-display font-black text-5xl text-carbon my-6">
+            50 € <small class="text-sm font-sans font-semibold text-muted">/ sesión</small>
+          </div>
+
+          <ul class="space-y-3.5 text-sm font-semibold text-carbon mb-8">
+            <li class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-black">✓</span> Todo lo incluido en el análisis IA</li>
+            <li class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center text-xs font-black">★</span> Vídeo-análisis personalizado de un Pro PGA</li>
+            <li class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center text-xs font-black">★</span> Drills y ejercicios correctivos específicos</li>
+            <li class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center text-xs font-black">★</span> Entrega garantizada en menos de 48 horas</li>
+          </ul>
+        </div>
+
+        <a href="index.html" class="w-full py-4 rounded-full bg-carbon hover:bg-forest text-white font-extrabold text-sm text-center transition-colors">
+          Solicitar Revisión Pro
+        </a>
       </div>
-      <div class="faq-card">
-        <h4 class="faq-q">¿Cómo conecto 2 o 3 móviles a la vez?</h4>
-        <p class="faq-a">Coloca un móvil de frente, otro detrás y un tercero a ras de suelo apuntando a la bola. Al terminar el golpe, pasas los vídeos al móvil principal por AirDrop en 2 segundos y seleccionas los tres a la vez en la app.</p>
+
+    </div>
+  </section>
+
+  <!-- ================= FAQ SECTION ================= -->
+  <section id="faq" class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 mb-24 scroll-mt-28">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      
+      <div class="lg:col-span-5">
+        <div class="inline-flex items-center gap-2 bg-white border border-black/5 rounded-full px-3.5 py-1.5 text-xs font-extrabold text-carbon mb-4 shadow-sm">
+          <span>❓</span> DUDAS RESUELTAS
+        </div>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-carbon tracking-tight leading-[1.1] mb-4">
+          Preguntas <span class="volt-highlight">Frecuentes</span>
+        </h2>
+        <p class="text-muted text-base font-medium mb-6">
+          Todo lo que necesitas saber antes de colocar tu móvil en la bolsa o trípode y empezar a golpear bolas.
+        </p>
+        <a href="index.html" class="btn-pill-dark text-sm">
+          <span>Probar los 3 Swings Gratis</span>
+          <span class="arrow-circle">➔</span>
+        </a>
       </div>
-      <div class="faq-card">
-        <h4 class="faq-q">¿Qué incluye la nueva versión Pro Tour 5.8?</h4>
-        <p class="faq-a">La v5.8 incorpora el <b>Player Control Deck</b> con telemetría frame a frame, cálculo reactivo de tiempo a impacto (±0.00s), micro-saltos de ±1f y ±5f, calibrador háptico de fases en 1 tap y tarjetas biomecánicas con insignias de rango Tour (✓ En Rango Tour, ⚠ Ajustar, ✕ Desviación) y drills guiados.</p>
+
+      <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <div class="bg-white rounded-3xl p-6 shadow-editorial border border-black/5">
+          <h4 class="font-display font-extrabold text-lg text-carbon mb-2">¿Necesito comprar algún radar especial?</h4>
+          <p class="text-muted text-sm leading-relaxed">
+            No necesitas ningún radar externo. Solo necesitas tu smartphone (iPhone o Android) y cualquier trípode estándar de 15€ o soporte de bolsa para colocar el móvil a la altura de las manos.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 shadow-editorial border border-black/5">
+          <h4 class="font-display font-extrabold text-lg text-carbon mb-2">¿Funciona en garaje con red y bolas de espuma?</h4>
+          <p class="text-muted text-sm leading-relaxed">
+            Sí. En los ajustes de calibración puedes activar la compensación para interiores. La IA reconoce la masa e impacto inicial y calcula matemáticamente el vuelo real en campo abierto.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 shadow-editorial border border-black/5">
+          <h4 class="font-display font-extrabold text-lg text-carbon mb-2">Soy zurdo, ¿está calibrada la app para mí?</h4>
+          <p class="text-muted text-sm leading-relaxed">
+            Totalmente. GolfStrike AI viene calibrada con soporte nativo para Zurdos. Invierte los planos, ajusta el brazo guía derecho al Top y calcula la dispersión balística con total exactitud.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 shadow-editorial border border-black/5">
+          <h4 class="font-display font-extrabold text-lg text-carbon mb-2">¿Cómo conecto 2 o 3 móviles a la vez?</h4>
+          <p class="text-muted text-sm leading-relaxed">
+            Coloca un móvil de frente, otro detrás (DTL) y un tercero a ras de suelo apuntando a la bola. Al terminar, pasas los vídeos por AirDrop en 2 segundos y seleccionas los tres a la vez en la app.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= BOTTOM EDITORIAL CTA BANNER ================= -->
+  <section class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 mb-16">
+    <div class="rounded-[36px] bg-carbon text-white p-8 sm:p-14 lg:p-16 relative overflow-hidden shadow-floating flex flex-col lg:flex-row items-center justify-between gap-8">
+      <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-volt/20 blur-3xl pointer-events-none"></div>
+      
+      <div class="max-w-2xl relative z-10 text-center lg:text-left">
+        <span class="inline-block bg-volt text-carbon text-xs font-extrabold px-3.5 py-1 rounded-full uppercase tracking-wider mb-4">
+          LISTO EN 5 SEGUNDOS · SIN DESCARGAS
+        </span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight leading-tight mb-4">
+          ¿Listo para llevar tu swing al siguiente nivel?
+        </h2>
+        <p class="text-gray-300 text-base sm:text-lg">
+          Pruébalo ahora mismo directamente desde el navegador de tu móvil o PC sin descargas obligatorias ni registros complejos.
+        </p>
+      </div>
+
+      <div class="relative z-10 shrink-0">
+        <a href="index.html" class="btn-pill-volt text-base sm:text-lg py-3 pl-8 pr-3">
+          <span>⚡ Abrir GolfStrike AI Gratis</span>
+          <span class="arrow-circle w-12 h-12">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+          </span>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- Bottom CTA Banner -->
-  <section class="section-container" style="text-align:center;padding:55px 24px;background:radial-gradient(circle at center, #10192e 0%, #060a12 100%);border:1px solid #1c2b42;border-radius:24px">
-    <h2 style="font-size:38px;font-weight:900;margin-bottom:14px">¿Listo para llevar tu swing al siguiente nivel?</h2>
-    <p style="font-size:16px;color:var(--tx-muted);max-width:580px;margin:0 auto 28px">Pruébalo ahora mismo directamente desde el navegador de tu móvil o PC sin descargas obligatorias.</p>
-    <a href="index.html" class="btn-primary" style="padding:16px 36px;font-size:16.5px">
-      <span>⚡ Abrir GolfStrike AI Gratis</span>
-    </a>
-  </section>
-
-  <!-- Footer -->
-  <footer>
-    <div style="display:flex;align-items:center;gap:8px">
-      <div class="logo-icon" style="width:28px;height:28px;font-size:14px">⚡</div>
-      <b style="font-size:17px">GolfStrike AI</b>
-      <span style="font-size:12px;color:var(--lime);background:rgba(198,255,0,0.1);padding:2px 6px;border-radius:4px;font-weight:700">v5.8</span>
+  <!-- ================= FOOTER ================= -->
+  <footer class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 pb-12 pt-6 border-t border-black/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-muted">
+    <div class="flex items-center gap-2.5">
+      <div class="w-8 h-8 rounded-full bg-carbon text-volt flex items-center justify-center font-display font-black text-sm">⚡</div>
+      <strong class="font-display font-extrabold text-carbon text-base">GolfStrike AI</strong>
+      <span class="text-[11px] font-mono font-bold bg-volt px-2 py-0.5 rounded-full text-carbon">v5.8 PRO TOUR</span>
     </div>
-    <div class="footer-text">
+    <div class="font-medium text-xs sm:text-sm text-center">
       © 2026 GolfStrike AI · Todos los derechos reservados. Diseñado para golfistas exigentes.
     </div>
   </footer>
 
-  <!-- Interactive Demo Script -->
+  <!-- ================= INTERACTIVE SIMULATOR SCRIPT ================= -->
   <script>
     function toggleMobileMenu() {
       const drawer = document.getElementById('mobile-drawer');
-      drawer.classList.toggle('open');
+      if (drawer.classList.contains('hidden')) {
+        drawer.classList.remove('hidden');
+        drawer.classList.add('flex');
+      } else {
+        drawer.classList.add('hidden');
+        drawer.classList.remove('flex');
+      }
     }
 
     let currentDemoMode = 'radar';
+    let currentClub = 'i8';
     let animFrameId = null;
     let animT = 0;
 
+    const clubPresets = {
+      i8: {
+        tag: 'ZURDO · HIERRO 8',
+        total: '168',
+        unit: 'yd',
+        carry: '141',
+        apex: '62',
+        launch: '16.8°',
+        dir: 'L4.4°',
+        bs: '101 mph',
+        cs: '72.7 mph',
+        smash: '1.39',
+        apexHeightRatio: 0.24
+      },
+      i7: {
+        tag: 'ZURDO · HIERRO 7 (170m)',
+        total: '186',
+        unit: 'yd',
+        carry: '172',
+        apex: '88',
+        launch: '16.2°',
+        dir: 'L2.1°',
+        bs: '120 mph',
+        cs: '87.0 mph',
+        smash: '1.38',
+        apexHeightRatio: 0.16
+      },
+      dr: {
+        tag: 'ZURDO · DRIVER 10.5°',
+        total: '285',
+        unit: 'yd',
+        carry: '264',
+        apex: '104',
+        launch: '12.4°',
+        dir: 'L1.8°',
+        bs: '158 mph',
+        cs: '106.8 mph',
+        smash: '1.48',
+        apexHeightRatio: 0.12
+      }
+    };
+
+    function setClubPreset(clubKey) {
+      currentClub = clubKey;
+      ['i8', 'i7', 'dr'].forEach(k => {
+        const btn = document.getElementById('preset-' + k);
+        if (!btn) return;
+        if (k === clubKey) {
+          btn.className = 'px-2.5 py-1 rounded text-[11px] font-mono font-bold bg-volt text-carbon';
+        } else {
+          btn.className = 'px-2.5 py-1 rounded text-[11px] font-mono font-semibold text-gray-300 hover:text-white';
+        }
+      });
+      if (currentDemoMode === 'radar') {
+        applyRadarMetrics();
+      }
+    }
+
+    function applyRadarMetrics() {
+      const p = clubPresets[currentClub];
+      document.getElementById('demo-mode-tag').innerText = p.tag;
+      document.getElementById('demo-total-val').innerHTML = `${p.total}<small class="text-2xl text-gray-400 font-semibold ml-1.5">${p.unit}</small>`;
+      document.getElementById('demo-carry-val').innerHTML = `${p.carry} <small class="text-xs text-gray-400">${p.unit}</small>`;
+      document.getElementById('demo-apex-val').innerHTML = `${p.apex} <small class="text-xs text-gray-400">ft</small>`;
+      document.getElementById('demo-launch-val').innerText = p.launch;
+      document.getElementById('demo-dir-val').innerText = p.dir;
+      document.getElementById('demo-bs-val').innerText = p.bs;
+      document.getElementById('demo-cs-val').innerText = p.cs;
+      document.getElementById('demo-smash-val').innerText = p.smash;
+    }
+
     function setDemoMode(mode) {
       currentDemoMode = mode;
-      document.querySelectorAll('.mockup-mode-btn').forEach(b => b.classList.remove('active'));
-      if (mode === 'radar') document.getElementById('btn-demo-radar').classList.add('active');
-      if (mode === 'strobe') document.getElementById('btn-demo-strobe').classList.add('active');
-      if (mode === 'biomech') document.getElementById('btn-demo-biomech').classList.add('active');
-      if (mode === 'deck') document.getElementById('btn-demo-deck').classList.add('active');
+      const modes = ['radar', 'strobe', 'biomech'];
+      modes.forEach(m => {
+        const btn = document.getElementById('btn-demo-' + m);
+        if (!btn) return;
+        if (m === mode) {
+          btn.className = 'mockup-mode-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all bg-volt text-carbon shadow-md';
+        } else {
+          btn.className = 'mockup-mode-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all text-gray-300 hover:text-white';
+        }
+      });
 
+      const presetBar = document.getElementById('club-preset-bar');
       const label = document.getElementById('demo-canvas-label');
       const tag = document.getElementById('demo-mode-tag');
       const totalVal = document.getElementById('demo-total-val');
@@ -1232,64 +1214,42 @@
       const bsVal = document.getElementById('demo-bs-val');
       const csVal = document.getElementById('demo-cs-val');
       const smashVal = document.getElementById('demo-smash-val');
-      const lbl1 = document.getElementById('demo-metric1-lbl');
-      const lbl2 = document.getElementById('demo-metric2-lbl');
-
-      if (lbl1) lbl1.innerText = 'Carry Directo';
-      if (lbl2) lbl2.innerText = 'Altura / Apex';
 
       if (mode === 'radar') {
+        if (presetBar) presetBar.style.display = 'flex';
         label.innerText = 'Simulación Balística 3D (Efecto Magnus)';
-        tag.innerText = 'ZURDO · HIERRO 8';
-        totalVal.innerHTML = '168<small style="font-size:22px;color:var(--tx-muted);font-weight:600;margin-left:4px">yd</small>';
-        carryVal.innerHTML = '141 <small style="font-size:11px;color:var(--tx-muted)">yd</small>';
-        apexVal.innerHTML = '62 <small style="font-size:11px;color:var(--tx-muted)">ft</small>';
-        launchVal.innerText = '16.8°';
-        dirVal.innerText = 'L4.4°';
-        bsVal.innerText = '101 mph';
-        csVal.innerText = '72.7 mph';
-        smashVal.innerText = '1.39';
+        applyRadarMetrics();
       } else if (mode === 'strobe') {
+        if (presetBar) presetBar.style.display = 'none';
         label.innerText = 'Impacto Strobe a 240 fps (Golfboy Camera)';
         tag.innerText = 'CONTACTO LIMPIO · CUADRADO';
-        totalVal.innerHTML = '101<small style="font-size:22px;color:var(--tx-muted);font-weight:600;margin-left:4px">mph</small>';
-        carryVal.innerHTML = '1.39 <small style="font-size:11px;color:var(--tx-muted)">smash</small>';
-        apexVal.innerHTML = '+0.8° <small style="font-size:11px;color:var(--tx-muted)">face</small>';
+        totalVal.innerHTML = '101<small class="text-2xl text-gray-400 font-semibold ml-1.5">mph</small>';
+        carryVal.innerHTML = '1.39 <small class="text-xs text-gray-400">smash</small>';
+        apexVal.innerHTML = '+0.8° <small class="text-xs text-gray-400">face</small>';
         launchVal.innerText = '16.8°';
         dirVal.innerText = 'Straight';
         bsVal.innerText = '101 mph';
         csVal.innerText = '72.7 mph';
         smashVal.innerText = '1.39';
       } else if (mode === 'biomech') {
+        if (presetBar) presetBar.style.display = 'none';
         label.innerText = 'Biomecánica MediaPipe (Esqueleto 3D & Ángulos)';
         tag.innerText = 'TEMPO TOUR 3.1:1';
-        totalVal.innerHTML = '88°<small style="font-size:22px;color:var(--tx-muted);font-weight:600;margin-left:4px">giro</small>';
-        carryVal.innerHTML = '3.1 : 1 <small style="font-size:11px;color:var(--tx-muted)">tempo</small>';
-        apexVal.innerHTML = '158° <small style="font-size:11px;color:var(--tx-muted)">brazo</small>';
+        totalVal.innerHTML = '88°<small class="text-2xl text-gray-400 font-semibold ml-1.5">giro</small>';
+        carryVal.innerHTML = '3.1 : 1 <small class="text-xs text-gray-400">tempo</small>';
+        apexVal.innerHTML = '158° <small class="text-xs text-gray-400">brazo</small>';
         launchVal.innerText = '42° Caderas';
         dirVal.innerText = '0.04 Sway';
         bsVal.innerText = 'Top frame 42';
         csVal.innerText = 'Imp frame 56';
         smashVal.innerText = 'Óptimo';
-      } else if (mode === 'deck') {
-        label.innerText = 'Player Control Deck v5.8 (Telemetría & Micro-Saltos ±1f)';
-        tag.innerText = 'CALIBRACIÓN FASE PGA · LIVE';
-        totalVal.innerHTML = '0.00<small style="font-size:22px;color:var(--tx-muted);font-weight:600;margin-left:4px">s</small>';
-        carryVal.innerHTML = '48 / 96 <small style="font-size:11px;color:var(--tx-muted)">frame</small>';
-        apexVal.innerHTML = '1.0x <small style="font-size:11px;color:var(--tx-muted)">vel</small>';
-        if (lbl1) lbl1.innerText = 'Fotograma';
-        if (lbl2) lbl2.innerText = 'Velocidad';
-        launchVal.innerText = '±1f / ±5f';
-        dirVal.innerText = 'Fases Activas';
-        bsVal.innerText = 'Top 0.52s';
-        csVal.innerText = 'Fin 1.20s';
-        smashVal.innerText = 'Tour Range';
       }
     }
 
     // Canvas animation loop
-    const cv = document.getElementById('hero-demo-canvas');
-    if (cv) {
+    window.addEventListener('load', () => {
+      const cv = document.getElementById('hero-demo-canvas');
+      if (!cv) return;
       const ctx = cv.getContext('2d');
       const w = cv.width, h = cv.height;
 
@@ -1298,80 +1258,95 @@
         ctx.clearRect(0, 0, w, h);
 
         if (currentDemoMode === 'radar') {
+          const p = clubPresets[currentClub];
           // Dark Driving Range background
           const grad = ctx.createLinearGradient(0, 0, 0, h);
-          grad.addColorStop(0, '#0a101d');
-          grad.addColorStop(1, '#050810');
+          grad.addColorStop(0, '#070D19');
+          grad.addColorStop(1, '#04070E');
           ctx.fillStyle = grad;
           ctx.fillRect(0, 0, w, h);
 
-          // Grid Range Rings
-          ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+          // Perspective Grid Lines
+          ctx.strokeStyle = 'rgba(210, 255, 40, 0.07)';
           ctx.lineWidth = 1;
-          for (let y = 40; y < h; y += 35) {
+          for (let y = 50; y < h; y += 38) {
             ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
           }
+
           // Distance markers
           ctx.fillStyle = '#64748b';
-          ctx.font = '10px monospace';
-          ctx.fillText('50 yd', 120, h - 8);
-          ctx.fillText('100 yd', 230, h - 8);
-          ctx.fillText('150 yd', 340, h - 8);
+          ctx.font = '600 11px "JetBrains Mono", monospace';
+          ctx.fillText('50 yd', 150, h - 12);
+          ctx.fillText('100 yd', 300, h - 12);
+          ctx.fillText('150 yd+', 460, h - 12);
 
           // Flight Trajectory Curve
-          const originX = 35, originY = h - 25;
-          const targetX = 380, targetY = h - 25;
-          const apexX = 220, apexY = 45;
+          const originX = 48, originY = h - 34;
+          const targetX = w - 65, targetY = h - 34;
+          const apexX = w * 0.52, apexY = h * p.apexHeightRatio;
 
           ctx.beginPath();
           ctx.moveTo(originX, originY);
-          ctx.quadraticCurveTo(apexX, apexY - 30, targetX, targetY);
-          ctx.strokeStyle = 'rgba(0, 230, 164, 0.4)';
-          ctx.lineWidth = 3;
+          ctx.quadraticCurveTo(apexX, apexY - 35, targetX, targetY);
+          ctx.strokeStyle = 'rgba(210, 255, 40, 0.35)';
+          ctx.lineWidth = 3.5;
           ctx.stroke();
 
           // Animated Tracer Glow Point
-          const progress = (Math.sin(animT) + 1) / 2; // 0 to 1 back and forth
+          const progress = (Math.sin(animT) + 1) / 2;
           const bx = (1 - progress) * (1 - progress) * originX + 2 * (1 - progress) * progress * apexX + progress * progress * targetX;
-          const by = (1 - progress) * (1 - progress) * originY + 2 * (1 - progress) * progress * (apexY - 30) + progress * progress * targetY;
+          const by = (1 - progress) * (1 - progress) * originY + 2 * (1 - progress) * progress * (apexY - 35) + progress * progress * targetY;
 
-          // Tracer glowing tail
-          const glow = ctx.createRadialGradient(bx, by, 0, bx, by, 16);
-          glow.addColorStop(0, '#c6ff00');
-          glow.addColorStop(0.4, 'rgba(0,230,164,0.6)');
+          // Active partial trail
+          ctx.beginPath();
+          ctx.moveTo(originX, originY);
+          ctx.quadraticCurveTo(
+            originX + (apexX - originX) * progress,
+            originY + (apexY - 35 - originY) * progress,
+            bx,
+            by
+          );
+          ctx.strokeStyle = '#D2FF28';
+          ctx.lineWidth = 4;
+          ctx.stroke();
+
+          // Tracer glowing aura
+          const glow = ctx.createRadialGradient(bx, by, 0, bx, by, 22);
+          glow.addColorStop(0, '#D2FF28');
+          glow.addColorStop(0.45, 'rgba(16, 185, 129, 0.5)');
           glow.addColorStop(1, 'transparent');
           ctx.fillStyle = glow;
-          ctx.beginPath(); ctx.arc(bx, by, 16, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(bx, by, 22, 0, Math.PI * 2); ctx.fill();
 
           // Ball core
           ctx.fillStyle = '#ffffff';
-          ctx.beginPath(); ctx.arc(bx, by, 4.5, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(bx, by, 5.5, 0, Math.PI * 2); ctx.fill();
 
-          // Apex label
-          ctx.fillStyle = '#c6ff00';
-          ctx.font = 'bold 10px sans-serif';
-          ctx.fillText('APEX 62 ft', apexX - 25, apexY - 10);
+          // Apex Badge
+          ctx.fillStyle = '#D2FF28';
+          ctx.font = 'bold 11px "JetBrains Mono", monospace';
+          ctx.fillText(`APEX ${p.apex} ft · TOTAL ${p.total} yd`, apexX - 65, Math.max(24, apexY - 8));
 
         } else if (currentDemoMode === 'strobe') {
           // High speed turf close-up
           const grad = ctx.createLinearGradient(0, 0, 0, h);
-          grad.addColorStop(0, '#14532d');
-          grad.addColorStop(1, '#052e16');
+          grad.addColorStop(0, '#0f3923');
+          grad.addColorStop(1, '#061c10');
           ctx.fillStyle = grad;
           ctx.fillRect(0, 0, w, h);
 
           // Turf lines
           ctx.strokeStyle = 'rgba(255,255,255,0.05)';
-          for (let x = 0; x < w; x += 20) {
+          for (let x = 0; x < w; x += 24) {
             ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
           }
 
           // Ball in center
-          const ballX = w * 0.48, ballY = h * 0.52;
+          const ballX = w * 0.5, ballY = h * 0.54;
           ctx.fillStyle = '#ffffff';
-          ctx.shadowColor = 'rgba(0,0,0,0.6)';
-          ctx.shadowBlur = 8;
-          ctx.beginPath(); ctx.arc(ballX, ballY, 9, 0, Math.PI * 2); ctx.fill();
+          ctx.shadowColor = 'rgba(0,0,0,0.7)';
+          ctx.shadowBlur = 10;
+          ctx.beginPath(); ctx.arc(ballX, ballY, 11, 0, Math.PI * 2); ctx.fill();
           ctx.shadowBlur = 0;
 
           // 14 Clubhead Strobe Ghosts
@@ -1385,50 +1360,48 @@
             ctx.translate(cx, cy);
             ctx.rotate(-t * 0.45);
             ctx.globalAlpha = alpha;
-            ctx.fillStyle = i === 7 ? '#f8fafc' : '#94a3b8';
-            ctx.strokeStyle = '#0f172a';
+            ctx.fillStyle = i === 7 ? '#D2FF28' : '#cbd5e1';
+            ctx.strokeStyle = '#0B130E';
             ctx.lineWidth = 1.5;
             ctx.beginPath();
-            ctx.roundRect(-8, -14, 16, 28, 4);
+            ctx.roundRect(-9, -16, 18, 32, 4);
             ctx.fill(); ctx.stroke();
             ctx.restore();
           }
 
           // Impact Flash
-          if (Math.sin(animT * 2) > 0.6) {
-            ctx.fillStyle = 'rgba(198, 255, 0, 0.45)';
-            ctx.beginPath(); ctx.arc(ballX, ballY, 22, 0, Math.PI * 2); ctx.fill();
+          if (Math.sin(animT * 2.2) > 0.55) {
+            ctx.fillStyle = 'rgba(210, 255, 40, 0.48)';
+            ctx.beginPath(); ctx.arc(ballX, ballY, 28, 0, Math.PI * 2); ctx.fill();
           }
 
         } else if (currentDemoMode === 'biomech') {
           // Dark 3D Grid Space
-          ctx.fillStyle = '#060a12';
+          ctx.fillStyle = '#060A12';
           ctx.fillRect(0, 0, w, h);
 
-          // Grid
-          ctx.strokeStyle = '#111c30';
-          for (let x = 0; x < w; x += 30) {
+          ctx.strokeStyle = '#111C30';
+          for (let x = 0; x < w; x += 34) {
             ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
           }
-          for (let y = 0; y < h; y += 30) {
+          for (let y = 0; y < h; y += 34) {
             ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
           }
 
           // Animated Golfer Skeleton
-          const phase = (Math.sin(animT * 1.5) + 1) / 2; // 0 to 1
-          const headX = w * 0.5, headY = 48 + Math.sin(animT * 3) * 2;
-          const spineBaseX = w * 0.5 - (phase - 0.5) * 8, spineBaseY = 125;
-          const lShoulderX = headX - 22, rShoulderX = headX + 22, shoulderY = 75;
-          const lHipX = spineBaseX - 16, rHipX = spineBaseX + 16, hipY = 135;
+          const phase = (Math.sin(animT * 1.5) + 1) / 2;
+          const headX = w * 0.5, headY = 62 + Math.sin(animT * 3) * 2;
+          const spineBaseX = w * 0.5 - (phase - 0.5) * 10, spineBaseY = 160;
+          const lShoulderX = headX - 28, rShoulderX = headX + 28, shoulderY = 96;
+          const lHipX = spineBaseX - 20, rHipX = spineBaseX + 20, hipY = 168;
 
-          // Hands follow swing arc
-          const armAngle = -1.2 + phase * 2.4;
-          const handX = spineBaseX + Math.cos(armAngle) * 55;
-          const handY = shoulderY + Math.sin(armAngle) * 55;
+          const armAngle = -1.25 + phase * 2.45;
+          const handX = spineBaseX + Math.cos(armAngle) * 68;
+          const handY = shoulderY + Math.sin(armAngle) * 68;
 
           // Draw Bones
-          ctx.strokeStyle = '#00e6a4';
-          ctx.lineWidth = 3;
+          ctx.strokeStyle = '#10B981';
+          ctx.lineWidth = 3.5;
           ctx.lineCap = 'round';
 
           // Spine
@@ -1437,156 +1410,40 @@
           ctx.beginPath(); ctx.moveTo(lShoulderX, shoulderY); ctx.lineTo(rShoulderX, shoulderY); ctx.stroke();
           // Hips
           ctx.beginPath(); ctx.moveTo(lHipX, hipY); ctx.lineTo(rHipX, hipY); ctx.stroke();
-          // Lead Arm to hands
-          ctx.strokeStyle = '#00d1ff';
+          // Arms
+          ctx.strokeStyle = '#00D1FF';
           ctx.beginPath(); ctx.moveTo(rShoulderX, shoulderY); ctx.lineTo(handX, handY); ctx.stroke();
           ctx.beginPath(); ctx.moveTo(lShoulderX, shoulderY); ctx.lineTo(handX, handY); ctx.stroke();
 
           // Legs
-          ctx.strokeStyle = '#64748b';
-          ctx.beginPath(); ctx.moveTo(lHipX, hipY); ctx.lineTo(lHipX - 10, h - 25); ctx.stroke();
-          ctx.beginPath(); ctx.moveTo(rHipX, hipY); ctx.lineTo(rHipX + 10, h - 25); ctx.stroke();
+          ctx.strokeStyle = '#64748B';
+          ctx.beginPath(); ctx.moveTo(lHipX, hipY); ctx.lineTo(lHipX - 12, h - 28); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(rHipX, hipY); ctx.lineTo(rHipX + 12, h - 28); ctx.stroke();
 
           // Head Joint
-          ctx.fillStyle = '#f8fafc';
-          ctx.beginPath(); ctx.arc(headX, headY, 11, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#F8FAFC';
+          ctx.beginPath(); ctx.arc(headX, headY, 13, 0, Math.PI * 2); ctx.fill();
 
           // Club Shaft
-          const clubLen = 65;
+          const clubLen = 82;
           const clubHeadX = handX + Math.cos(armAngle + 0.6) * clubLen;
           const clubHeadY = handY + Math.sin(armAngle + 0.6) * clubLen;
-          ctx.strokeStyle = '#c6ff00';
-          ctx.lineWidth = 2.5;
+          ctx.strokeStyle = '#D2FF28';
+          ctx.lineWidth = 3;
           ctx.beginPath(); ctx.moveTo(handX, handY); ctx.lineTo(clubHeadX, clubHeadY); ctx.stroke();
 
-          // Joint points
-          ctx.fillStyle = '#00e6a4';
+          // Joint Points
+          ctx.fillStyle = '#D2FF28';
           [[lShoulderX, shoulderY], [rShoulderX, shoulderY], [lHipX, hipY], [rHipX, hipY], [handX, handY]].forEach(([jx, jy]) => {
-            ctx.beginPath(); ctx.arc(jx, jy, 4, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(jx, jy, 4.5, 0, Math.PI * 2); ctx.fill();
           });
-
-        } else if (currentDemoMode === 'deck') {
-          // High-Tech Player Control Deck Visualizer
-          ctx.fillStyle = '#060a14';
-          ctx.fillRect(0, 0, w, h);
-
-          // Timeline Bar Track
-          const tlY = h - 34;
-          ctx.fillStyle = '#0f172a';
-          ctx.fillRect(20, tlY, w - 40, 8);
-          ctx.strokeStyle = '#1e293b';
-          ctx.strokeRect(20, tlY, w - 40, 8);
-
-          // Phase keyframe markers
-          const totalF = 96;
-          const kf = [
-            { f: 12, col: '#10b981', name: 'ADDR' },
-            { f: 40, col: '#38bdf8', name: 'TOP' },
-            { f: 58, col: '#f43f5e', name: 'IMP' },
-            { f: 88, col: '#a855f7', name: 'FIN' }
-          ];
-
-          kf.forEach(k => {
-            const kx = 20 + (k.f / totalF) * (w - 40);
-            ctx.fillStyle = k.col;
-            ctx.beginPath();
-            ctx.arc(kx, tlY + 4, 4, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.font = 'bold 8.5px monospace';
-            ctx.fillText(k.name, kx - 10, tlY - 4);
-          });
-
-          // Playhead scrubber calculation
-          const scrubT = (Math.sin(animT * 1.4) + 1) / 2; // 0 to 1
-          const curFrame = Math.floor(scrubT * totalF);
-          const scrubX = 20 + (curFrame / totalF) * (w - 40);
-
-          // Scrubber head glow & pin
-          ctx.fillStyle = '#c6ff00';
-          ctx.beginPath();
-          ctx.arc(scrubX, tlY + 4, 6.5, 0, Math.PI * 2);
-          ctx.fill();
-
-          // Delta calculation relative to impact (frame 58)
-          const impactFrame = 58;
-          const deltaSec = ((curFrame - impactFrame) / 60.0);
-
-          // Draw Golfer Skeleton at curFrame
-          const phase = scrubT;
-          const headX = w * 0.5, headY = 46;
-          const spineBaseX = w * 0.5 - (phase - 0.5) * 12, spineBaseY = 120;
-          const armAngle = -1.5 + phase * 3.0;
-          const handX = spineBaseX + Math.cos(armAngle) * 52;
-          const handY = 70 + Math.sin(armAngle) * 52;
-
-          ctx.strokeStyle = '#00e6a4';
-          ctx.lineWidth = 2.5;
-          ctx.beginPath(); ctx.moveTo(headX, 70); ctx.lineTo(spineBaseX, 128); ctx.stroke();
-          ctx.strokeStyle = '#00d1ff';
-          ctx.beginPath(); ctx.moveTo(headX + 20, 70); ctx.lineTo(handX, handY); ctx.stroke();
-          ctx.fillStyle = '#f8fafc';
-          ctx.beginPath(); ctx.arc(headX, headY, 10, 0, Math.PI * 2); ctx.fill();
-
-          // Club Shaft
-          const clubHeadX = handX + Math.cos(armAngle + 0.6) * 60;
-          const clubHeadY = handY + Math.sin(armAngle + 0.6) * 60;
-          ctx.strokeStyle = '#c6ff00';
-          ctx.lineWidth = 2.5;
-          ctx.beginPath(); ctx.moveTo(handX, handY); ctx.lineTo(clubHeadX, clubHeadY); ctx.stroke();
-
-          // HUD overlay box on canvas
-          ctx.fillStyle = 'rgba(8, 14, 26, 0.88)';
-          ctx.fillRect(16, 14, 185, 46);
-          ctx.strokeStyle = '#1e2c45';
-          ctx.strokeRect(16, 14, 185, 46);
-
-          ctx.fillStyle = '#cbd5e1';
-          ctx.font = 'bold 11px monospace';
-          ctx.fillText(`FRAME ${curFrame} / 96 · ${(curFrame/60).toFixed(2)}s`, 24, 30);
-
-          const isImpact = Math.abs(curFrame - impactFrame) <= 2;
-          ctx.fillStyle = isImpact ? '#fb7185' : (curFrame < impactFrame ? '#38bdf8' : '#c084fc');
-          ctx.font = 'bold 10px sans-serif';
-          const badgeText = isImpact 
-            ? '⚡ IMPACTO (0.00s)' 
-            : (deltaSec < 0 ? `⏱ ${deltaSec.toFixed(2)}s a impacto` : `⏱ +${deltaSec.toFixed(2)}s follow`);
-          ctx.fillText(badgeText, 24, 48);
-
-          // Update Mockup Ribbon elements dynamically
-          const deckFrame = document.getElementById('demo-deck-frame');
-          const deckImpact = document.getElementById('demo-deck-impact');
-          const pAddr = document.getElementById('demo-phase-addr');
-          const pTop = document.getElementById('demo-phase-top');
-          const pImp = document.getElementById('demo-phase-imp');
-          const pFin = document.getElementById('demo-phase-fin');
-
-          if (deckFrame) deckFrame.innerText = `Frame ${curFrame} / 96 · ${(curFrame/60).toFixed(2)}s`;
-          if (deckImpact) {
-            deckImpact.innerText = badgeText;
-            if (isImpact) {
-              deckImpact.style.background = 'rgba(244,63,94,0.3)';
-              deckImpact.style.color = '#fb7185';
-              deckImpact.style.borderColor = 'rgba(244,63,94,0.6)';
-            } else {
-              deckImpact.style.background = 'rgba(56,189,248,0.15)';
-              deckImpact.style.color = '#38bdf8';
-              deckImpact.style.borderColor = 'rgba(56,189,248,0.4)';
-            }
-          }
-
-          // Active phase highlight
-          [pAddr, pTop, pImp, pFin].forEach(p => { if (p) { p.style.borderColor = '#1e2c44'; p.style.boxShadow = 'none'; } });
-          if (curFrame < 26 && pAddr) { pAddr.style.borderColor = '#10b981'; pAddr.style.boxShadow = '0 0 8px rgba(16,185,129,0.5)'; }
-          else if (curFrame >= 26 && curFrame < 50 && pTop) { pTop.style.borderColor = '#38bdf8'; pTop.style.boxShadow = '0 0 8px rgba(56,189,248,0.5)'; }
-          else if (curFrame >= 50 && curFrame < 70 && pImp) { pImp.style.borderColor = '#f43f5e'; pImp.style.boxShadow = '0 0 8px rgba(244,63,94,0.5)'; }
-          else if (curFrame >= 70 && pFin) { pFin.style.borderColor = '#a855f7'; pFin.style.boxShadow = '0 0 8px rgba(168,85,247,0.5)'; }
         }
 
         animFrameId = requestAnimationFrame(renderDemo);
       }
 
       renderDemo();
-    }
+    });
   </script>
 </body>
 </html>
