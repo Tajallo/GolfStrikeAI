@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file.
 
+## [5.9.0-beta.1] - 2026-10-27
+### Added & Argon Editorial UI/UX Overhaul
+- **Diseño Editorial Luminoso + Volt Lime (#D2FF28) + OLED Carbon**:
+  - Incorporación íntegra de la nueva hoja de estilos Argon (`codigo ccs styles moderno cambios con argon.txt`) en [index.html](file:///c:/Users/h501drtl.ICS/OneDrive%20-%20Generalitat%20de%20Catalunya/OTHERS/GOLF/GolfAnalyzer/index.html).
+  - Fondo general canvas editorial marfil-verde suave (`#F4F6F1` / `var(--bg)`), tarjetas Bento blancas luminosas con bordes sutiles orgánicos (`#E2E8DD`) y sombras suaves multicapa.
+  - Tipografías modernas Google Fonts: `Plus Jakarta Sans` para titulares/cuerpo y `JetBrains Mono` para telemetría numérica de precisión.
+  - Acentos de alto impacto en **Volt Lime** (`#D2FF28`): insignias de versión (`PRO 5.8`), píldoras de créditos (`3 CRÉDITOS`), botones primarios de acción (`Analizar swing con IA`) y marcadores de estado activo.
+- **Motor de Reglas Inteligentes de Adaptación CSS**:
+  - Transformación automática de estilos inline antiguos (`style="color:#fff"`, `style="background:#090e1a"`, etc.) dentro de tarjetas y modales para adoptar la paleta luminosa de texto oscuro (`#0F1412`) y fondos suaves (`#F4F6F1`).
+  - **Preservación estricta de contenedores OLED Carbon**: Aislamiento selectivo de alta fidelidad para el visor de vídeo (`.player-cinema-box`, `.vw`), el radar Golfboy (`.golfboy-hud`), la trayectoria 3D (`#lm-card`), los lienzos de fotogramas (`.photostrip-card`) y la previsualización de Instagram 9:16, asegurando fondo negro profundo y telemetría luminiscente de máxima legibilidad.
+- **Cabecera y Modales Rediseñados**:
+  - Barra de navegación flotante estilo cápsula (`app-header`), botones segmentados táctiles para diestro/zurdo y palos.
+  - Modales de autenticación, perfil, comparador y compartir social con fondo de cristal translúcido (`backdrop-filter: blur(12px)`).
+
 ## [5.8.0] - 2026-10-27
 ### Added & UX/UI Overhaul
 - **Consola Unificada del Reproductor ("Player Control Deck")**:
