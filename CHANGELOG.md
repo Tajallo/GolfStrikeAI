@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## [5.9.3-beta.4] - 2026-10-27
+### Fixed & Swing Phase Kinematics Calibration
+- **Precisión en la Detección del Address (Colocación Limpia)**:
+  - Búsqueda y priorización automática de la postura de address inicial en la ventana de preparación temprana del clip (manos bajas, quietud y palo tras la bola), resolviendo la asignación errónea a fotogramas tardíos con la cabeza del palo levantada o desplazada (como el fotograma 226 en cámara frontal o 110 en trasera).
+- **Calibración Temporal del Impacto (+4/5 fotogramas por Lag de Muñecas)**:
+  - Incorporación del desfase cinemático natural de deshinge y flexión de vara (+0.12s ~ 4 fotogramas a 30 fps) entre el paso de manos a la altura de la cintura y el impacto real con la bola, evitando que el impacto se marque prematuramente antes de tocar la bola.
+- **Corrección de Identificación de Fases en Cámara Trasera (DTL)**:
+  - Sustitución del filtro por paridad alterna (`j % 2`) en la búsqueda de candidatos por un ranking de velocidad máxima de bajada (`downswing speed`). Esto evita que movimientos o recolocaciones previas al swing confundan la cima del backswing (Top) con el Impacto.
+- **Dock de Calibración Rápida con 4 Fases Completas**:
+  - Incorporación de los botones `Fijar Address` y `Fijar Finish` junto a `Fijar Top` y `Fijar Impacto`, permitiendo fijar cualquier fase con un solo toque y asegurando la coherencia cronológica y el refresco inmediato de telemetría y fotogramas.
+
 ## [5.9.2-beta.3] - 2026-10-27
 ### Fixed & Core Stability Overhaul
 - **Eliminación del Menú de Puntos Suspensivos `...` en la Cabecera**:
