@@ -2,6 +2,30 @@
 
 All notable changes to this project will be documented in this file.
 
+## [5.9.1-beta.2] - 2026-10-27
+### Fixed & Core Engine Upgrades
+- **Selector Desplegable de Palos Completo**:
+  - Sustitución de los botones fijos por un selector desplegable enriquecido y clasificado por categorías: Driver (10.5°), Maderas (3W, 5W, 7W), Híbridos (3H, 4H, 5H), Hierros (3I a 9I), Wedges (PW 46°, GW 50°, SW 56°, LW 60°) y Putter.
+  - Sincronización automática de física balística (loft, longitud de vara, smash cap y tasa de spin) y actualización del resumen del swing.
+- **Selector Visible de Encuadre de Cámara**:
+  - Desbloqueo y visualización permanente del selector de ángulo de cámara con opciones claras: `⚡ Auto-detectar encuadre`, `👤 Frente al jugador (Face-on)`, `🏌️ Línea de Tiro / Atrás (DTL)` y `🎯 Impacto a ras de suelo (Golfboy)`.
+  - Recálculo dinámico inmediato de métricas de postura, plano y Launch Monitor al alternar el ángulo.
+- **Gestor Visual Transparente de Vídeos Subidos (`#upload-manager-box`)**:
+  - Panel informativo claro al seleccionar 1, 2 o 3 vídeos: listado de archivos con nombre, tamaño y selector individual de rol asignado (`Frente`, `Atrás DTL`, `Impacto Golfboy`).
+  - Posibilidad de añadir vídeos adicionales de forma incremental (`+ Añadir otra cámara`) y botón de análisis dinámico adaptado al número de cámaras cargadas.
+- **Corrección de la Alineación y Deformación del Esqueleto (`.video-stage`)**:
+  - Creación del contenedor de escenario de vídeo que bloquea el aspect-ratio intrínseco del vídeo e impide que el canvas se ensanche sobre las barras negras laterales.
+  - Sincronización milimétrica 1:1 entre los puntos clave detectados por MediaPipe y los hombros, caderas, manos y pies del golfista en vídeos verticales y panorámicos.
+  - Actualización reactiva de telemetría de radar y captura de fotogramas al fijar manualmente Top o Impacto (`fixPhase`).
+- **Comparador Pro Tour de Nivel Profesional (Adiós Monigote)**:
+  - "Tu Swing (Impacto)": muestra el fotograma de vídeo real congelado en el impacto con las líneas articulares superpuestas en cian fluorescente.
+  - "Pro Tour": sustitución de la figura esquemática por un modelo anatómico atlético de Tour (Phil Mickelson para zurdos, Rory McIlroy para diestros) con ángulos reales de Tour (extensión de brazo 174°, retraso de vara 6.5°, apertura de caderas 44°).
+  - Tabla comparativa de telemetría con métricas clave y diagnóstico de entrenador PGA.
+- **Tira de Fotos HD Real con Captura de Fotogramas de Vídeo**:
+  - Extracción y renderizado de los 4 fotogramas reales de vídeo en Address, Top, Impacto y Finish (`PH.frameImages`), eliminando las cajas negras vacías.
+  - Superposición de planos articulares y cintas inferiores con telemetría clave en cada fase.
+  - Descarga real de la tira fotográfica panorámica en alta resolución (PNG) mediante `downloadPhotoStrip()`.
+
 ## [5.9.0-beta.1] - 2026-10-27
 ### Added & Argon Editorial UI/UX Overhaul
 - **Diseño Editorial Luminoso + Volt Lime (#D2FF28) + OLED Carbon**:
