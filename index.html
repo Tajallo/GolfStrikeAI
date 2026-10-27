@@ -2073,10 +2073,11 @@ input[type=range]::-webkit-slider-thumb:hover {
       <div>
         <span style="font-size:11px;color:var(--mu);display:block;margin-bottom:4px;font-weight:600">MODO DE VÍDEO (FPS)</span>
         <select id="calib-fps-quick" class="select-modern" onchange="syncFpsMode(this.value)">
-          <option value="240" selected>🎥 Slo-Mo 240 fps (iPhone / Android)</option>
-          <option value="120">🎥 Slo-Mo 120 fps</option>
-          <option value="60">📹 Vídeo Normal 60 fps</option>
-          <option value="30">📹 Vídeo Normal 30 fps</option>
+          <option value="auto" selected>⚡ Auto-detectar (IA Cinemática / Slo-Mo)</option>
+          <option value="240">🎥 Forzar Slo-Mo 240 fps (iPhone / Android)</option>
+          <option value="120">🎥 Forzar Slo-Mo 120 fps</option>
+          <option value="60">📹 Forzar Vídeo 60 fps</option>
+          <option value="30">📹 Forzar Vídeo 30 fps</option>
         </select>
       </div>
     </div>
@@ -3275,8 +3276,30 @@ async function analyzeInternal(deductCredit=true){
   opt(1);let vset=0;
   for(let k=0;k<K.length;k++){
     const{a,b}=K[k],im_c=a+sm.slice(a,b+1).indexOf(mn(a,b)),D=Math.max(dt,(im_c-a)*dt),tp=im_c*dt;
-    // For single swing clips (or first swing), preserve t0=0 so initial address stance (e.g. frame 8) is fully captured
-    const t0=Math.max(k?K[k-1].b*dt+.3:0,(k===0&&K.length===1&&a*dt<35)?0:a*dt-Math.max(4.0,6*D));
+    // Auto-detect capture FPS via biomechanical downswing duration D:
+    // In human golf biomechanics, downswing is physically 0.20s - 0.28s.
+    // D >= 1.05s -> 8x slow motion (240 fps)
+    // D >= 0.50s -> 4x slow motion (120 fps)
+    // D < 0.50s  -> normal 1x speed (30 or 60 fps)
+    const fpsQuickEl = $('calib-fps-quick');
+    const isAutoFps = !fpsQuickEl || fpsQuickEl.value === 'auto';
+    let inferredFps = 30;
+    if (D >= 1.05) {
+      inferredFps = 240;
+    } else if (D >= 0.50) {
+      inferredFps = 120;
+    } else if (FPS >= 60 || D >= 0.32) {
+      inferredFps = 60;
+    } else {
+      inferredFps = 30;
+    }
+    if (isAutoFps) {
+      calibConfig.fpsCapture = inferredFps;
+      if ($('calib-fps-select')) $('calib-fps-select').value = inferredFps;
+    }
+
+    // For single swing clips (or first swing), preserve t0=0 only for short clips <= 7s
+    const t0=Math.max(k?K[k-1].b*dt+.3:0,(k===0&&K.length===1&&a*dt<7.0)?0:a*dt-Math.max(4.0,6*D));
     const t1=Math.min(v.duration-.05,b*dt+Math.max(.8,1.5*D));
     $('st').textContent=`Midiendo swing ${k+1}/${K.length} (modelo de alta precisión)`;$('bar').style.width=(50+50*k/K.length)+'%';
     const f=await grab(t0,t1);if(!f)continue;if(!vset&&$('view').value==='auto'){VIEW=autoView(f);vset=1}F=f;PH=phases(Math.round((tp-t0)*FPS),Math.round(Math.max(.25,.6*D)*FPS),D);if(!PH)continue;PH.slow=D>.45||calibConfig.fpsCapture>=120;PH.view=view();PH.G=ghostDims();OFF=t0;M=metrics();const curLM=computeLaunchMonitor(F,PH);PH.LM=curLM;SW.push({F,PH,M,LM:curLM,off:t0,miss})}
@@ -3286,7 +3309,8 @@ async function analyzeInternal(deductCredit=true){
   collapseStudioCard(true);
   pick(0); await capturePhaseFrames(); DATA[view()]=SW.slice();renderDual();
   if(deductCredit&&credits>0){credits--;updateCreditsUI()}
-  $('st').textContent=`${SW.length} swing(s) medidos a ${FPS} fps (vídeo ≈${Math.round(src)} fps). Revisa las fases y corrige Top/Impacto si hace falta.`;
+  const autoNote = (fpsQuickEl && fpsQuickEl.value === 'auto') ? ` (⚡ Slo-Mo ${calibConfig.fpsCapture} fps auto-detectado por IA)` : (PH.slow ? ` (Slo-Mo ${calibConfig.fpsCapture} fps)` : '');
+  $('st').textContent=`${SW.length} swing(s) medidos a ${FPS} fps${autoNote}. Revisa las fases y corrige Top/Impacto si hace falta.`;
   setTimeout(()=>{
     const target = $('res');
     if (target) target.scrollIntoView({behavior:'smooth', block:'start'});
@@ -3441,7 +3465,9 @@ function render(){
  const isSloMo = PH.slow || slowFactor > 1.5;
  const bsReal = ((top-tk)/FPS)/slowFactor;
  const dsReal = ((im-top)/FPS)/slowFactor;
- const badgeSloMo = isSloMo ? `<span class="mh-chip" style="background:rgba(217,253,77,0.15);color:var(--volt-text);border:1px solid rgba(217,253,77,0.4);font-weight:700">🎥 Slo-Mo ${calibConfig.fpsCapture}fps (${slowFactor.toFixed(0)}x)</span> ` : '';
+ const isAuto = $('calib-fps-quick') && $('calib-fps-quick').value === 'auto';
+ const autoTag = isAuto ? '⚡ Auto' : '🎥';
+ const badgeSloMo = isSloMo ? `<span class="mh-chip" style="background:rgba(217,253,77,0.15);color:var(--volt-text);border:1px solid rgba(217,253,77,0.4);font-weight:700">${autoTag} Slo-Mo ${calibConfig.fpsCapture}fps (${slowFactor.toFixed(0)}x)</span> ` : '';
  const realTimeNote = isSloMo ? ` <small style="opacity:0.75">(≈${bsReal.toFixed(2)}s real)</small>` : '';
  const realDownNote = isSloMo ? ` <small style="opacity:0.75">(≈${dsReal.toFixed(2)}s real)</small>` : '';
  $('mh').innerHTML=`${badgeSloMo}<span class="mh-chip">Backswing: <b>${((top-tk)/FPS).toFixed(2)}s${realTimeNote}</b></span> <span class="mh-chip">⚡ Bajada: <b>${((im-top)/FPS).toFixed(2)}s${realDownNote}</b></span> <span class="mh-chip highlight">🎯 Ratio: <b>${((top-tk)/(im-top)).toFixed(1)}:1</b></span>`;
@@ -4163,8 +4189,10 @@ function toggleUnits(unitSystem) {
 function openBallCalibModal(){ $('calib-modal').hidden = false; }
 function closeBallCalibModal(){ $('calib-modal').hidden = true; recalcFlight(); }
 function syncFpsMode(val){
-  calibConfig.fpsCapture = +val;
-  if($('calib-fps-select')) $('calib-fps-select').value = val;
+  if(val !== 'auto'){
+    calibConfig.fpsCapture = +val;
+  }
+  if($('calib-fps-select')) $('calib-fps-select').value = (val === 'auto' ? calibConfig.fpsCapture : val);
   if($('calib-fps-quick')) $('calib-fps-quick').value = val;
   if(typeof SW !== 'undefined' && SW && SW.length && typeof PH !== 'undefined' && PH){
     PH.slow = calibConfig.fpsCapture >= 120 || PH.slow;

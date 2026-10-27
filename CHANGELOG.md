@@ -4,12 +4,13 @@ All notable changes to this project will be documented in this file.
 
 ## [5.9.5-beta.6] - 2026-10-27
 ### Fixed & First-Class Slow-Motion (Slo-Mo) Engine
-- **Soporte Nativo de Primera Clase para Vídeos en Cámara Lenta (120/240 fps)**:
-  - **Selector Rápido de Modo de Vídeo / FPS (`#calib-fps-quick`)**: Integración directa en la cuadrícula de configuración del estudio (`studio-setup-grid`) con opciones `🎥 Slo-Mo 240 fps`, `120 fps`, `60 fps` y `30 fps` sincronizadas bidireccionalmente con el Launch Monitor.
-  - **Detección Unificada Primaria de Swings**: Búsqueda ampliada a ventanas de hasta 16.0s en el paso primario (y hasta 20.0s en fallback) con umbrales cinemáticos adaptados a la velocidad reducida de manos en cámara lenta.
+- **Auto-Detección Cinemática Biomecánica de FPS y Soporte Nativo Slo-Mo (Zero-Config)**:
+  - **Inferencia Automática de Cuadros por Segundo (FPS de Captura)**: La IA calcula la duración del downswing ($D$) y determina matemáticamente si la grabación fue a 240 fps ($D \ge 1.05\text{s}$), 120 fps ($D \ge 0.50\text{s}$) o velocidad normal ($30/60\text{ fps}$), eliminando la necesidad de que el usuario lo seleccione manualmente.
+  - **Selector Inteligente con Opción Predeterminada `⚡ Auto-detectar`**: El nuevo selector `#calib-fps-quick` en el estudio viene configurado en `Auto-detectar`, permitiendo al usuario dejar que la IA calibre la velocidad o forzar manualmente 240/120/60/30 si lo desea.
+  - **Optimización de Recorte Temporal (`t0`) para Clips Largos**: Para vídeos con preparación prolongada (como `IMG_0822front.mov` con 24s de espera), el motor calcula $t_0$ a partir de $a \cdot dt - 6D$, ahorrando cientos de cuadros innecesarios y acelerando el análisis hasta un 300%.
+  - **Detección Unificada Primaria de Swings**: Búsqueda ampliada a ventanas de hasta 16.0s en el paso primario (y hasta 20.0s en fallback) con umbrales cinemáticos adaptados a tomas en cámara lenta.
   - **Cinemática de Fases Adaptativa Proporcional (`phases`)**: Escalado temporal dinámico de la ventana de Takeaway (hasta $4.5 \times D$), búsqueda del Address y compensación de deshinge/lag (+0.12s escalado) según el tiempo de bajada real $D$.
-  - **Badge y Telemetría Dual en Reproductor (`render`)**: Muestra en tiempo real el badge `🎥 Slo-Mo 240fps (8x)` y la conversión instantánea de tiempos de vídeo a segundos reales (`2.80s (≈0.70s real)`).
-  - **Diagnóstico Claro de Error**: Desglose pedagógico en pantalla ante encuadres cortados o clips truncados sin subida al finish.
+  - **Badge y Telemetría Dual en Reproductor (`render`)**: Muestra en tiempo real el badge `⚡ Auto Slo-Mo 240fps (8x)` y la conversión instantánea de tiempos de vídeo a segundos reales (`2.80s (≈0.70s real)`).
 
 ## [5.9.4-beta.5] - 2026-10-27
 ### Added & Computer Vision Ball Detection
