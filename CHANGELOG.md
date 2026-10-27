@@ -12,6 +12,12 @@ All notable changes to this project will be documented in this file.
 - **Motor de Reglas Inteligentes de Adaptación CSS**:
   - Transformación automática de estilos inline antiguos (`style="color:#fff"`, `style="background:#090e1a"`, etc.) dentro de tarjetas y modales para adoptar la paleta luminosa de texto oscuro (`#0F1412`) y fondos suaves (`#F4F6F1`).
   - **Preservación estricta de contenedores OLED Carbon**: Aislamiento selectivo de alta fidelidad para el visor de vídeo (`.player-cinema-box`, `.vw`), el radar Golfboy (`.golfboy-hud`), la trayectoria 3D (`#lm-card`), los lienzos de fotogramas (`.photostrip-card`) y la previsualización de Instagram 9:16, asegurando fondo negro profundo y telemetría luminiscente de máxima legibilidad.
+- **Sistema de Iconografía Vectorial Minimalista (Adiós Emojis Infantiles)**:
+  - Sustitución completa de más de 50 emojis coloridos tradicionales por un sistema de iconos vectoriales SVG de trazo fino técnico (`stroke-width: 1.8`, diseño geométrico minimalista estilo TrackMan / Apple Fitness / Argon).
+  - **Dropzone central**: Icono vectorial de cámara de vídeo de alta definición en negro profundo (`#0F1412`) sobre píldora Volt Lime, eliminando el antiguo emoji morado.
+  - **Acciones y controles**: Iconos SVG monocromáticos para `Grabar Swing` (cámara), `Elegir Vídeos` (carpeta), `Swing Demo` (reproductor Volt Lime), y el botón maestro `Analizar swing con IA` (destello estrella IA / Sparkles).
+  - **Píldoras de estudio y navegación**: Iconos vectoriales de precisión para `Auto-Record` (punto de pulso), `Calibración 240fps` (sliders ecualizadores), `Tira de Fotos` (fotograma de película) y `Comparar Pros` (pantalla dividida).
+  - **Consola del reproductor y modales**: Botones dock (`Esqueleto`, `Manos`, `Bola`, `Guías`, `Pro`) y botones de cierre (`&times;` minimalista SVG) uniformizados con estética técnica profesional.
 - **Cabecera y Modales Rediseñados**:
   - Barra de navegación flotante estilo cápsula (`app-header`), botones segmentados táctiles para diestro/zurdo y palos.
   - Modales de autenticación, perfil, comparador y compartir social con fondo de cristal translúcido (`backdrop-filter: blur(12px)`).

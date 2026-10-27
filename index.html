@@ -1731,7 +1731,49 @@ input[type=range]::-webkit-slider-thumb:hover {
 #share-card-modal .modal-card div[style*="background:#060912"] b {
   color: #FFFFFF !important;
 }
+
+/* ==========================================================================
+   MINIMALIST VECTOR ICON SYSTEM (TrackMan / Argon Style)
+   ========================================================================== */
+.icon-svg {
+  display: inline-block;
+  width: 1.1em;
+  height: 1.1em;
+  stroke-width: 1.8;
+  stroke: currentColor;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: -0.18em;
+  flex-shrink: 0;
+  transition: transform 0.15s ease, stroke 0.15s ease;
+}
+.icon-svg.sm { width: 14px; height: 14px; stroke-width: 1.8; }
+.icon-svg.md { width: 17px; height: 17px; stroke-width: 1.8; }
+.icon-svg.lg { width: 22px; height: 22px; stroke-width: 1.7; }
+.icon-svg.xl { width: 28px; height: 28px; stroke-width: 1.6; }
+.icon-svg.lime { stroke: var(--lime); }
+.icon-svg.ok { stroke: var(--ok); }
+.icon-svg.warn { stroke: var(--warn); }
+.icon-svg.bad { stroke: var(--bad); }
+
+.dropzone-icon .icon-svg {
+  width: 26px;
+  height: 26px;
+  stroke: #0F1412;
+  stroke-width: 1.8;
+  vertical-align: 0;
+}
+.brand-logo-icon .icon-svg {
+  width: 16px;
+  height: 16px;
+  stroke: var(--lime);
+  fill: var(--lime);
+  vertical-align: 0;
+}
+
 </style>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
 </head>
 <body>
 <main>
@@ -1739,7 +1781,7 @@ input[type=range]::-webkit-slider-thumb:hover {
   <!-- Top App Navigation Bar -->
   <header class="app-header">
     <div class="brand-group">
-      <div class="brand-logo-icon">⚡</div>
+      <div class="brand-logo-icon"><svg class="icon-svg" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
       <div>
         <div class="brand-title">
           <span>GolfStrike AI</span>
@@ -1755,7 +1797,7 @@ input[type=range]::-webkit-slider-thumb:hover {
     <div class="header-actions">
       <!-- Credits Pill -->
       <button type="button" class="pill-btn credits" onclick="openStoreModal()" title="Gestionar créditos de análisis">
-        🪙 <b id="credit-count">3</b> <span style="font-size:10px;text-transform:uppercase">créditos</span>
+        <svg class="icon-svg sm" viewBox="0 0 24 24" style="stroke:currentColor;fill:none;vertical-align:-0.15em;margin-right:2px"><circle cx="8" cy="8" r="6"/><path d="M18 10a6 6 0 1 1-6 6"/></svg><b id="credit-count">3</b> <span style="font-size:10px;text-transform:uppercase">créditos</span>
       </button>
 
       <!-- Auth Profile Slot -->
@@ -1785,7 +1827,7 @@ input[type=range]::-webkit-slider-thumb:hover {
         </button>
         <div class="header-menu-dropdown" id="header-menu-dropdown" hidden>
           <a href="landing.html" class="header-menu-item">
-            <span>🌐</span>
+            <svg class="icon-svg sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20M12 2a14.5 14.5 0 0 1 0 20M2 12h20"/></svg>
             <div>
               <b>Web de Presentación</b>
               <small>Ver landing comercial y características</small>
@@ -1799,14 +1841,14 @@ input[type=range]::-webkit-slider-thumb:hover {
             </div>
           </button>
           <button type="button" class="header-menu-item" onclick="toggleHeaderMenu();openFramingGuideModal()">
-            <span>📷</span>
+            <svg class="icon-svg sm" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
             <div>
               <b>Guía de Encuadre</b>
               <small>Ángulos DTL vs Frente y distancias</small>
             </div>
           </button>
           <button type="button" class="header-menu-item" onclick="toggleHeaderMenu();openTwoPhonesHelpModal()">
-            <span>📱</span>
+            <svg class="icon-svg sm" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
             <div>
               <b>Multi-Móvil Sync</b>
               <small>Cómo sincronizar 2 o 3 teléfonos</small>
@@ -1820,7 +1862,7 @@ input[type=range]::-webkit-slider-thumb:hover {
   <!-- Cloud Sync & Social Auth Promo Strip -->
   <div id="auth-promo-strip" class="auth-promo-strip">
     <div class="auth-promo-text">
-      <span style="font-size:16px">☁️</span>
+      <svg class="icon-svg md" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
       <span><b>Sincroniza tus swings en la nube:</b> Inicia sesión con Apple ID o Google (+2 créditos gratis):</span>
     </div>
     <div class="auth-promo-actions">
@@ -1832,7 +1874,7 @@ input[type=range]::-webkit-slider-thumb:hover {
         <svg width="13" height="13" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/></svg>
         <span>Google</span>
       </button>
-      <button type="button" class="auth-btn-quick dismiss" onclick="document.getElementById('auth-promo-strip').style.display='none'" title="Ocultar aviso">✕</button>
+      <button type="button" class="auth-btn-quick dismiss" onclick="document.getElementById('auth-promo-strip').style.display='none'" title="Ocultar aviso"><svg class="icon-svg sm" viewBox="0 0 24 24" style="stroke:currentColor"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     </div>
   </div>
 
@@ -1841,19 +1883,19 @@ input[type=range]::-webkit-slider-thumb:hover {
     <button type="button" class="nav-scroll-btn left" id="nav-scroll-left" onclick="scrollFeatureNav(-220)" aria-label="Desplazar a la izquierda" title="Desplazar opciones anteriores">‹</button>
     <div class="feature-nav-bar" id="feature-nav-bar">
       <button type="button" class="feature-nav-btn" onclick="openPillarModal(1)">
-        <span>🟢</span> 01. Auto-Record
+        <svg class="icon-svg sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3" fill="var(--ok)" stroke="none"/></svg> 01. Auto-Record
       </button>
       <button type="button" class="feature-nav-btn" onclick="openBallCalibModal()">
-        <span>⚙️</span> 02. Calibración 240fps
+        <svg class="icon-svg sm" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M2 14h4M10 8h4M18 16h4"/></svg> 02. Calibración 240fps
       </button>
       <button type="button" class="feature-nav-btn" onclick="openPhotoStripModal()">
-        <span>🎞️</span> 03. Tira de Fotos
+        <svg class="icon-svg sm" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18M17 3v18M3 7.5h4M3 12h4M3 16.5h4M17 7.5h4M17 12h4M17 16.5h4"/></svg> 03. Tira de Fotos
       </button>
       <button type="button" class="feature-nav-btn" onclick="openProCompareModal()">
-        <span>🏆</span> 04. Comparar con Pros
+        <svg class="icon-svg sm" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 3v18"/></svg> 04. Comparar con Pros
       </button>
       <button type="button" class="feature-nav-btn" onclick="openShareShotCardModal()">
-        <span>📤</span> 05. Compartir Ficha
+        <svg class="icon-svg sm" viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13"/></svg> 05. Compartir Ficha
       </button>
     </div>
     <button type="button" class="nav-scroll-btn right" id="nav-scroll-right" onclick="scrollFeatureNav(220)" aria-label="Desplazar a la derecha" title="Ver más opciones a la derecha">›</button>
@@ -1866,10 +1908,10 @@ input[type=range]::-webkit-slider-thumb:hover {
       <div class="summary-left">
         <span class="summary-badge">✓ VÍDEO ACTIVO</span>
         <b id="summary-video-name" class="summary-title">Vídeo cargado</b>
-        <span id="summary-setup-tags" class="summary-tags">🏌️ Zurdo · Palo: 8I</span>
+        <span id="summary-setup-tags" class="summary-tags">Zurdo · Palo: 8I</span>
       </div>
       <button type="button" class="btn-change-video" onclick="toggleStudioCollapse()" title="Volver a seleccionar vídeo o ajustar configuración">
-        ✏️ Cambiar vídeo / opciones
+        <svg class="icon-svg sm" viewBox="0 0 24 24" style="margin-right:4px"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>Cambiar vídeo / opciones
       </button>
     </div>
 
@@ -1881,8 +1923,8 @@ input[type=range]::-webkit-slider-thumb:hover {
       <div>
         <span style="font-size:11px;color:var(--mu);display:block;margin-bottom:4px;font-weight:600">MANO DEL JUGADOR</span>
         <div class="seg-control">
-          <button type="button" class="seg-btn active" id="btn-hand-l" onclick="setHandPreset('L')">🏌️ Zurdo (L)</button>
-          <button type="button" class="seg-btn" id="btn-hand-r" onclick="setHandPreset('R')">🏌️‍♂️ Diestro (R)</button>
+          <button type="button" class="seg-btn active" id="btn-hand-l" onclick="setHandPreset('L')"><svg class="icon-svg sm" viewBox="0 0 24 24" style="margin-right:4px"><circle cx="9" cy="6" r="2.5"/><path d="m14 19-3-6-4 2-2-4M14 13l2-6-3-2"/></svg>Zurdo (L)</button>
+          <button type="button" class="seg-btn" id="btn-hand-r" onclick="setHandPreset('R')"><svg class="icon-svg sm" viewBox="0 0 24 24" style="margin-right:4px"><circle cx="15" cy="6" r="2.5"/><path d="m10 19 3-6 4 2 2-4M10 13l-2-6 3-2"/></svg>Diestro (R)</button>
         </div>
         <!-- Hidden select for script compatibility -->
         <select id="hand" hidden onchange="onHandChange()"><option value="L" selected>Zurdo</option><option value="R">Diestro</option></select>
@@ -1916,7 +1958,7 @@ input[type=range]::-webkit-slider-thumb:hover {
     <!-- Unified Dropzone -->
     <div id="wrap-smart-drop">
       <label class="dropzone-box" id="drop-main">
-        <div class="dropzone-icon">📹</div>
+        <div class="dropzone-icon"><svg class="icon-svg xl" viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect width="14" height="14" x="1" y="5" rx="2" ry="2"/></svg></div>
         <div class="dropzone-title" id="drop-main-title">Toca aquí para seleccionar tu(s) swing(s)</div>
         <div class="dropzone-desc" id="drop-main-desc">
           Admite <b>1, 2 o hasta 3 vídeos simultáneos</b> (Frente, Atrás DTL e Impacto a 240 fps)
@@ -1929,19 +1971,19 @@ input[type=range]::-webkit-slider-thumb:hover {
     <div class="ingest-actions-row">
       <!-- Direct Camera on Mobile -->
       <label class="btn-action-tile" style="margin:0">
-        <span>📸 Grabar Swing</span>
+        <svg class="icon-svg sm" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg><span>Grabar Swing</span>
         <input type="file" accept="video/*" capture="environment" hidden onchange="handleSmartUpload(this.files)">
       </label>
 
       <!-- File Picker -->
       <label class="btn-action-tile" style="margin:0">
-        <span>📁 Elegir Vídeo(s)</span>
+        <svg class="icon-svg sm" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span>Elegir Vídeo(s)</span>
         <input type="file" accept="video/*" multiple hidden onchange="handleSmartUpload(this.files)">
       </label>
 
       <!-- Instant Demo Swing -->
       <button type="button" class="btn-action-tile demo" onclick="loadDemoSwing()">
-        <span>⚡ Probar con Swing Demo</span>
+        <svg class="icon-svg sm" viewBox="0 0 24 24" style="stroke:var(--lime)"><polygon points="6 3 20 12 6 21 6 3" fill="var(--lime)"/></svg><span>Probar con Swing Demo</span>
       </button>
     </div>
 
@@ -1955,15 +1997,15 @@ input[type=range]::-webkit-slider-thumb:hover {
       </div>
       <div id="multi-card-grid" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(130px, 1fr));gap:8px">
         <div id="badge-wrap-face" style="background:#090e1a;padding:8px 10px;border-radius:8px;border-left:3.5px solid var(--ok)">
-          <small style="color:var(--ok);font-size:10px;font-weight:700;display:block">👤 1. FRENTE (Face-on)</small>
+          <small style="color:var(--ok);font-size:10px;font-weight:700;display:block"><svg class="icon-svg sm ok" viewBox="0 0 24 24" style="margin-right:3px"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>1. FRENTE (Face-on)</small>
           <div id="dual-label-face" style="color:#f8fafc;font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">--</div>
         </div>
         <div id="badge-wrap-dtl" style="background:#090e1a;padding:8px 10px;border-radius:8px;border-left:3.5px solid var(--lead)">
-          <small style="color:var(--lead);font-size:10px;font-weight:700;display:block">🏌️ 2. ATRÁS (DTL)</small>
+          <small style="color:var(--lead);font-size:10px;font-weight:700;display:block"><svg class="icon-svg sm" viewBox="0 0 24 24" style="margin-right:3px"><circle cx="12" cy="12" r="9"/><path d="m10 8 4 4-4 4"/></svg>2. ATRÁS (DTL)</small>
           <div id="dual-label-dtl" style="color:#f8fafc;font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">--</div>
         </div>
         <div id="badge-wrap-impact" hidden style="background:#090e1a;padding:8px 10px;border-radius:8px;border-left:3.5px solid var(--lime)">
-          <small style="color:var(--lime);font-size:10px;font-weight:700;display:block">🎯 3. IMPACTO (Golfboy)</small>
+          <small style="color:var(--lime);font-size:10px;font-weight:700;display:block"><svg class="icon-svg sm lime" viewBox="0 0 24 24" style="margin-right:3px"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3" fill="var(--lime)"/></svg>3. IMPACTO (Golfboy)</small>
           <div id="dual-label-impact" style="color:#f8fafc;font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">--</div>
         </div>
       </div>
@@ -1977,12 +2019,12 @@ input[type=range]::-webkit-slider-thumb:hover {
       <summary style="cursor:pointer;color:var(--mu)">Opciones de subida separada</summary>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
         <label class="drop" id="drop-face" style="padding:8px;text-align:center;cursor:pointer">
-          <b style="color:var(--ok);font-size:11px">👤 Frente</b>
+          <b style="color:var(--ok);font-size:11px">Frente</b>
           <span id="name-face" style="font-size:10px;color:var(--mu)">Elegir</span>
           <input id="file-face" type="file" accept="video/*" hidden onchange="onDualFilePick('face', this)">
         </label>
         <label class="drop" id="drop-dtl" style="padding:8px;text-align:center;cursor:pointer">
-          <b style="color:var(--lead);font-size:11px">🏌️ Atrás</b>
+          <b style="color:var(--lead);font-size:11px">Atrás (DTL)</b>
           <span id="name-dtl" style="font-size:10px;color:var(--mu)">Elegir</span>
           <input id="file-dtl" type="file" accept="video/*" hidden onchange="onDualFilePick('dtl', this)">
         </label>
@@ -1991,18 +2033,18 @@ input[type=range]::-webkit-slider-thumb:hover {
 
     <div style="display:flex;justify-content:space-between;align-items:center;margin:10px 0 6px;flex-wrap:wrap;gap:8px">
       <button type="button" onclick="openFramingGuideModal()" style="background:none;border:none;color:var(--lead);font-size:12px;cursor:pointer;font-weight:600">
-        📷 Guía de encuadre (DTL vs Frente)
+        <svg class="icon-svg sm" viewBox="0 0 24 24" style="margin-right:4px"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18M3 9h18"/></svg>Guía de encuadre (DTL vs Frente)
       </button>
       <button type="button" onclick="openTwoPhonesHelpModal()" style="background:none;border:none;color:var(--ok);font-size:12px;cursor:pointer;font-weight:600">
-        📱 ¿Cómo sincronizar 2-3 móviles?
+        <svg class="icon-svg sm" viewBox="0 0 24 24" style="margin-right:4px"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>¿Cómo sincronizar 2-3 móviles?
       </button>
     </div>
 
     <label id="lbl-sim" hidden><input type="checkbox" id="sim" onchange="renderDual()"> Sincronizar cámaras</label>
 
     <!-- Main Analyze Action Buttons -->
-    <button id="go" class="main" disabled onclick="analyze()">⚡ Analizar swing con IA</button>
-    <button id="go-dual" class="main" hidden disabled onclick="analyzeDual()">⚡ Analizar Multi-Cámara 3D</button>
+    <button id="go" class="main" disabled onclick="analyze()"><svg class="icon-svg sm" viewBox="0 0 24 24" style="stroke-width:2.2;margin-right:5px"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>Analizar swing con IA</button>
+    <button id="go-dual" class="main" hidden disabled onclick="analyzeDual()"><svg class="icon-svg sm" viewBox="0 0 24 24" style="stroke-width:2.2;margin-right:5px"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>Analizar Multi-Cámara 3D</button>
 
     <!-- Status & Progress -->
     <div class="pb"><i id="bar"></i></div>
@@ -2014,9 +2056,9 @@ input[type=range]::-webkit-slider-thumb:hover {
   <section id="res" class="card" hidden style="padding:14px">
     <!-- Multi-Camera Angle Quick Switcher -->
     <div id="cam-switcher-bar" class="cam-switcher" hidden>
-      <button type="button" id="tab-cam-face" class="cam-tab-btn active" onclick="switchActiveCamera('face')">👤 Frente</button>
-      <button type="button" id="tab-cam-dtl" class="cam-tab-btn" onclick="switchActiveCamera('dtl')">🏌️ Atrás (DTL)</button>
-      <button type="button" id="tab-cam-impact" class="cam-tab-btn" onclick="switchActiveCamera('impact')">🎯 Impacto 240fps</button>
+      <button type="button" id="tab-cam-face" class="cam-tab-btn active" onclick="switchActiveCamera('face')"><svg class="icon-svg sm" viewBox="0 0 24 24" style="margin-right:4px"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Frente</button>
+      <button type="button" id="tab-cam-dtl" class="cam-tab-btn" onclick="switchActiveCamera('dtl')"><svg class="icon-svg sm" viewBox="0 0 24 24" style="margin-right:4px"><circle cx="12" cy="12" r="9"/><path d="m10 8 4 4-4 4"/></svg>Atrás (DTL)</button>
+      <button type="button" id="tab-cam-impact" class="cam-tab-btn" onclick="switchActiveCamera('impact')"><svg class="icon-svg sm" viewBox="0 0 24 24" style="margin-right:4px"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3" fill="var(--lime)"/></svg>Impacto 240fps</button>
     </div>
 
     <!-- Cinema Player Bezel -->
@@ -2028,11 +2070,11 @@ input[type=range]::-webkit-slider-thumb:hover {
 
         <!-- On-Player Floating Action Dock -->
         <div class="player-overlay-dock" id="ctl-overlay-dock">
-          <button type="button" class="player-dock-btn on" data-o="sk" title="Esqueleto">🦴 Esqueleto</button>
-          <button type="button" class="player-dock-btn on" data-o="tr" title="Trayectoria manos">✋ Manos</button>
-          <button type="button" class="player-dock-btn on" data-o="bt" title="Vuelo de bola">🚀 Bola</button>
-          <button type="button" class="player-dock-btn on" data-o="gd" title="Guías">📐 Guías</button>
-          <button type="button" class="player-dock-btn on" data-o="gh" title="Swing ideal">🏆 Pro</button>
+          <button type="button" class="player-dock-btn on" data-o="sk" title="Esqueleto"><svg class="icon-svg sm" viewBox="0 0 24 24" style="margin-right:3px"><circle cx="12" cy="5" r="2"/><path d="M12 7v6M8 10l4-1 4 1M7 21l3-5 2 2 2-2 3 5"/></svg>Esqueleto</button>
+          <button type="button" class="player-dock-btn on" data-o="tr" title="Trayectoria manos"><svg class="icon-svg sm" viewBox="0 0 24 24" style="margin-right:3px"><path d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>Manos</button>
+          <button type="button" class="player-dock-btn on" data-o="bt" title="Vuelo de bola"><svg class="icon-svg sm" viewBox="0 0 24 24" style="margin-right:3px"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>Bola</button>
+          <button type="button" class="player-dock-btn on" data-o="gd" title="Guías"><svg class="icon-svg sm" viewBox="0 0 24 24" style="margin-right:3px"><path d="M3 21h18M3 3v18M7 7h10M7 12h10M7 17h10"/></svg>Guías</button>
+          <button type="button" class="player-dock-btn on" data-o="gh" title="Swing ideal"><svg class="icon-svg sm" viewBox="0 0 24 24" style="margin-right:3px"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>Pro</button>
         </div>
       </div>
     </div>
@@ -2048,7 +2090,7 @@ input[type=range]::-webkit-slider-thumb:hover {
           <span id="player-time-label">0.00s</span>
         </div>
         <div class="telemetry-impact-badge pre" id="telemetry-impact-badge">
-          <span id="impact-delta-label">⏱ 0.00s</span>
+          <span id="impact-delta-label">T 0.00s</span>
         </div>
       </div>
 
@@ -2108,15 +2150,15 @@ input[type=range]::-webkit-slider-thumb:hover {
       <!-- Manual Keyframe Calibration Dock -->
       <div class="ctl-fix-dock" id="ctl-fix">
         <div class="fix-dock-header">
-          <span>🎯 Calibración de Puntos Clave:</span>
+          <span style="font-weight:700;color:var(--tx)">Calibración de Fases:</span>
           <small>Pausa en el frame deseado y fija la fase</small>
         </div>
         <div class="fix-dock-actions">
           <button type="button" class="btn-fix-keyframe top" onclick="fixPhase('top')" title="Establecer el frame actual como la cima del backswing">
-            <span>📍 Fijar Top aquí</span>
+            <svg class="icon-svg sm" viewBox="0 0 24 24" style="margin-right:4px"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg><span>Fijar Top</span>
           </button>
           <button type="button" class="btn-fix-keyframe im" onclick="fixPhase('im')" title="Establecer el frame actual como el impacto">
-            <span>⚡ Fijar Impacto aquí</span>
+            <svg class="icon-svg sm" viewBox="0 0 24 24" style="margin-right:4px"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="2" y2="6"/><line x1="12" x2="12" y1="18" y2="22"/><line x1="2" x2="6" y1="12" y2="12"/><line x1="18" x2="22" y1="12" y2="12"/></svg><span>Fijar Impacto</span>
           </button>
         </div>
       </div>
@@ -2128,16 +2170,16 @@ input[type=range]::-webkit-slider-thumb:hover {
     <!-- Segmented Tabs Navigation -->
     <div class="analysis-tabs-nav">
       <button type="button" class="analysis-tab-btn active" id="tab-btn-radar" onclick="switchAnalysisTab('radar')">
-        📊 Radar OLED
+        <svg class="icon-svg sm" viewBox="0 0 24 24" style="margin-right:5px"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Radar OLED
       </button>
       <button type="button" class="analysis-tab-btn" id="tab-btn-biomech" onclick="switchAnalysisTab('biomech')">
-        🦴 Biomecánica & IA
+        <svg class="icon-svg sm" viewBox="0 0 24 24" style="margin-right:5px"><circle cx="12" cy="5" r="2"/><path d="M12 7v6M8 10l4-1 4 1M7 21l3-5 2 2 2-2 3 5"/></svg>Biomecánica & IA
       </button>
       <button type="button" class="analysis-tab-btn" id="tab-btn-strip" onclick="switchAnalysisTab('strip')">
-        🎞️ Tira de Fotos
+        <svg class="icon-svg sm" viewBox="0 0 24 24" style="margin-right:5px"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18M17 3v18M3 7.5h4M3 12h4M3 16.5h4M17 7.5h4M17 12h4M17 16.5h4"/></svg>Tira de Fotos
       </button>
       <button type="button" class="analysis-tab-btn" id="tab-btn-compare" onclick="switchAnalysisTab('compare')">
-        🏆 Comparar Pro
+        <svg class="icon-svg sm" viewBox="0 0 24 24" style="margin-right:5px"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 3v18"/></svg>Comparar Pro
       </button>
     </div>
 
@@ -2208,7 +2250,7 @@ input[type=range]::-webkit-slider-thumb:hover {
             <span style="font-size:11px;color:var(--mu)" id="lm-hang-time">Física balística y modelo de dispersión Zurdo</span>
           </div>
           <button type="button" onclick="openBallCalibModal()" style="font-size:11px;background:#0d1424;border:1px solid #1f2c44;color:var(--lead);padding:5px 10px;border-radius:8px;cursor:pointer">
-            🎯 Calibrar bola
+            <svg class="icon-svg sm" viewBox="0 0 24 24" style="margin-right:4px"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>Calibrar bola
           </button>
         </div>
         <canvas id="lm-traj-cv" width="500" height="150" style="width:100%;height:auto;display:block;background:#05070c;border-radius:8px"></canvas>
@@ -2256,13 +2298,13 @@ input[type=range]::-webkit-slider-thumb:hover {
       <div class="card" style="margin-bottom:12px">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
           <h3 style="font-size:14px;color:var(--tx)">Secuencia HD de 4 Fases Maestras</h3>
-          <button type="button" class="pill-btn" onclick="openPhotoStripModal()">Ver en grande 🔍</button>
+          <button type="button" class="pill-btn" onclick="openPhotoStripModal()">Ver en grande <svg class="icon-svg sm" viewBox="0 0 24 24" style="margin-left:3px"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/></svg></button>
         </div>
         <p style="font-size:12px;color:var(--mu);margin-bottom:12px">
           Instantáneas de Address, Top, Impacto y Finish con la colocación del esqueleto y articulaciones.
         </p>
         <button type="button" class="main" onclick="openPhotoStripModal()" style="margin-top:0">
-          🎞️ Generar y Descargar Tira de Fotos
+          <svg class="icon-svg sm" viewBox="0 0 24 24" style="margin-right:4px"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18M17 3v18M3 7.5h4M3 12h4M3 16.5h4M17 7.5h4M17 12h4M17 16.5h4"/></svg>Generar y Descargar Tira de Fotos
         </button>
       </div>
     </div>
@@ -2275,7 +2317,7 @@ input[type=range]::-webkit-slider-thumb:hover {
           Superpón tu técnica con Phil Mickelson (Zurdo), Rory McIlroy o Tiger Woods y evalúa la diferencia en retraso de muñecas y tempo.
         </p>
         <button type="button" class="main" onclick="openProCompareModal()" style="margin-top:0">
-          🏆 Abrir Comparador Pro Tour
+          <svg class="icon-svg sm" viewBox="0 0 24 24" style="margin-right:4px"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 3v18"/></svg>Abrir Comparador Pro Tour
         </button>
       </div>
     </div>
@@ -2285,8 +2327,8 @@ input[type=range]::-webkit-slider-thumb:hover {
       <h3 style="font-size:14px;color:var(--tx);margin-bottom:8px">Swings Medidos en esta Sesión</h3>
       <div id="cmp"></div>
       <div style="display:flex;gap:8px;margin-top:10px">
-        <button type="button" class="pill-btn" style="flex:1;justify-content:center" onclick="save()">💾 Guardar Sesión</button>
-        <button type="button" class="pill-btn" style="flex:1;justify-content:center" onclick="resetUpload()">🔄 Nuevo Swing</button>
+        <button type="button" class="pill-btn" style="flex:1;justify-content:center" onclick="save()"><svg class="icon-svg sm" viewBox="0 0 24 24" style="margin-right:4px"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>Guardar Sesión</button>
+        <button type="button" class="pill-btn" style="flex:1;justify-content:center" onclick="resetUpload()"><svg class="icon-svg sm" viewBox="0 0 24 24" style="margin-right:4px"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 21h5v-5"/></svg>Nuevo Swing</button>
       </div>
     </div>
 
@@ -2298,10 +2340,10 @@ input[type=range]::-webkit-slider-thumb:hover {
     <!-- Bottom Action Export Dock -->
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px">
       <button id="ctl-export" class="main" onclick="openExportModal()" style="margin-top:0">
-        📥 Descargar Vídeo MP4
+        <svg class="icon-svg sm" viewBox="0 0 24 24" style="margin-right:4px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Descargar Vídeo MP4
       </button>
       <button type="button" class="btn-action-tile demo" onclick="openShareShotCardModal()" style="margin-top:0;font-size:14px;font-weight:800">
-        📤 Ficha Instagram
+        <svg class="icon-svg sm" viewBox="0 0 24 24" style="margin-right:4px"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>Ficha Instagram
       </button>
     </div>
   </section>
@@ -2372,7 +2414,7 @@ function collapseStudioCard(collapse) {
     const summaryNameEl = $('summary-video-name');
     const summaryTagsEl = $('summary-setup-tags');
     if (summaryNameEl) summaryNameEl.textContent = vidName;
-    if (summaryTagsEl) summaryTagsEl.textContent = `${lefty() ? '🏌️ Zurdo' : '🏌️‍♂️ Diestro'} · Palo: ${$('club').value || '7'} · ${view().toUpperCase()}`;
+    if (summaryTagsEl) summaryTagsEl.textContent = `${lefty() ? 'Zurdo (L)' : 'Diestro (R)'} · Palo: ${$('club').value || '7'} · ${view().toUpperCase()}`;
   } else {
     summary.hidden = true;
     fullBody.hidden = false;
@@ -2415,7 +2457,7 @@ function showToast(msg) {
 }
 
 async function analyze(){
- if(credits<=0){openStoreModal();$('st').textContent='⚠️ Sin créditos disponibles. Adquiere créditos para analizar nuevos swings.';return}
+ if(credits<=0){openStoreModal();$('st').textContent='Sin créditos disponibles. Adquiere créditos para analizar nuevos swings.';return}
  await analyzeInternal(true);
 }
 
@@ -2466,18 +2508,18 @@ function renderCmp(){const c=+$('sw').value,tv=s=>(s.M.find(x=>x.id==='tempo')||
     <div class="session-swing-item ${isSelected?'active':''}" onclick="pick(${i})">
       <div class="swing-item-main">
         <span class="swing-num">Swing #${i+1}</span>
-        <span class="swing-time">⏱ ${(s.off+s.PH.im/FPS).toFixed(1)}s</span>
+        <span class="swing-time">${(s.off+s.PH.im/FPS).toFixed(1)}s</span>
         <span class="swing-tempo">Tempo: <b>${tv(s).toFixed(2)}:1</b></span>
         <span class="swing-score ${ok===t?'perfect':ok>=t-2?'good':'warn'}">${ok}/${t} OK</span>
       </div>
       <div class="swing-item-sub">
-        <span class="swing-alerts">${b ? '⚠️ ' + b : '✅ Checkpoints en rango Tour'}</span>
+        <span class="swing-alerts">${b ? '▲ ' + b : '✓ Rango Tour'}</span>
       </div>
     </div>
   `;
  }).join('')+`
    <div class="session-tempo-summary">
-     <span>📊 <b>Tempo promedio de la sesión:</b> ${tm.toFixed(2)}:1</span>
+     <span><b>Tempo promedio de la sesión:</b> ${tm.toFixed(2)}:1</span>
      <span>Variación: ±${Math.sqrt(SW.reduce((a,s)=>a+(tv(s)-tm)**2,0)/SW.length).toFixed(2)} (menor = más repetible)</span>
    </div>
  `;}
@@ -2546,12 +2588,12 @@ function diag(){
 
 function render(){
  const{tk,top,im}=PH;
- $('mh').innerHTML=`<span class="mh-chip">⏱ Backswing: <b>${((top-tk)/FPS).toFixed(2)}s</b></span> <span class="mh-chip">⚡ Bajada: <b>${((im-top)/FPS).toFixed(2)}s</b></span> <span class="mh-chip highlight">🎯 Ratio: <b>${((top-tk)/(im-top)).toFixed(1)}:1</b></span>`;
+ $('mh').innerHTML=`<span class="mh-chip">Backswing: <b>${((top-tk)/FPS).toFixed(2)}s</b></span> <span class="mh-chip">⚡ Bajada: <b>${((im-top)/FPS).toFixed(2)}s</b></span> <span class="mh-chip highlight">🎯 Ratio: <b>${((top-tk)/(im-top)).toFixed(1)}:1</b></span>`;
  
  const getVerdict = st => {
-   if (st === 'ok') return '<span class="m-status-pill ok">✓ En Rango Tour</span>';
-   if (st === 'warn') return '<span class="m-status-pill warn">⚠ Ajustar</span>';
-   if (st === 'bad') return '<span class="m-status-pill bad">✕ Desviación</span>';
+   if (st === 'ok') return '<span class="m-status-pill ok"><svg class="icon-svg sm ok" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> En Rango Tour</span>';
+   if (st === 'warn') return '<span class="m-status-pill warn"><svg class="icon-svg sm warn" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg> Ajustar</span>';
+   if (st === 'bad') return '<span class="m-status-pill bad"><svg class="icon-svg sm bad" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg> Desviación</span>';
    return '<span class="m-status-pill info">ℹ Informativo</span>';
  };
 
@@ -2566,15 +2608,15 @@ function render(){
          <span class="m-val">${x.val.toFixed(x.d)}</span>
          <span class="m-unit">${x.u}</span>
        </div>
-       ${x.ok ? `<div class="m-target-chip">🎯 Tour: <b>${x.ok[0]} a ${x.ok[1]} ${x.u}</b></div>` : '<div class="m-target-chip info">Informativo</div>'}
+       ${x.ok ? `<div class="m-target-chip">Tour: <b>${x.ok[0]} a ${x.ok[1]} ${x.u}</b></div>` : '<div class="m-target-chip info">Informativo</div>'}
      </div>
-     ${x.tip ? `<div class="m-tip-box"><span class="m-tip-icon">💡</span><p class="m-tip-text">${x.tip}</p></div>` : ''}
+     ${x.tip ? `<div class="m-tip-box"><span class="m-tip-icon"><svg class="icon-svg sm lime" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4"/></svg></span><p class="m-tip-text">${x.tip}</p></div>` : ''}
    </div>
  `).join('');
 
  $('dg').innerHTML=diag().map(([c,t])=>`
    <div class="dg ${c}">
-     <span class="dg-icon">${c==='bad'?'🚨':c==='warn'?'⚠️':'✅'}</span>
+     <span class="dg-icon">${c==='bad'?'●':c==='warn'?'▲':'✓'}</span>
      <div class="dg-text">${t}</div>
    </div>
  `).join('');
@@ -2597,13 +2639,13 @@ function updateScrubberTelemetry(i) {
   if (deltaBadge && deltaLabel) {
     if (Math.abs(deltaFrames) <= 1) {
       deltaBadge.className = 'telemetry-impact-badge impact';
-      deltaLabel.textContent = '⚡ IMPACTO (0.00s)';
+      deltaLabel.textContent = '● IMPACTO (0.00s)';
     } else if (deltaFrames < 0) {
       deltaBadge.className = 'telemetry-impact-badge pre';
-      deltaLabel.textContent = `⏱ ${(deltaSec).toFixed(2)}s a impacto`;
+      deltaLabel.textContent = `T -${(Math.abs(deltaSec)).toFixed(2)}s a impacto`;
     } else {
       deltaBadge.className = 'telemetry-impact-badge post';
-      deltaLabel.textContent = `⏱ +${(deltaSec).toFixed(2)}s follow-through`;
+      deltaLabel.textContent = `T +${(deltaSec).toFixed(2)}s follow-through`;
     }
   }
 
@@ -2669,7 +2711,7 @@ function fix(k){
 }
 window.fixPhase = function(k){
   fix(k);
-  showToast(k==='top'?`📍 Top fijado en frame ${frame()}`:`⚡ Impacto fijado en frame ${frame()}`);
+  showToast(k==='top'?`Top fijado en frame ${frame()}`:`Impacto fijado en frame ${frame()}`);
 };
 $('sc').oninput=e=>{
   v.pause();
@@ -2773,7 +2815,7 @@ function drawHud(ctx,width,height,i,curPH,hudData,lw){
  const pad=Math.round(width*0.025),fs=Math.max(12,Math.round(width*0.022));
  let phase='ADDRESS',pc='#94a3b8';
  if(i>=curPH.fin){phase='FINISH';pc='#a78bfa'}
- else if(Math.abs(i-curPH.im)<=1){phase='★ IMPACTO ★';pc='#00e6a4'}
+ else if(Math.abs(i-curPH.im)<=1){phase='IMPACTO';pc='#00e6a4'}
  else if(i>=curPH.im){phase='FOLLOW-THROUGH';pc='#38bdf8'}
  else if(i>=curPH.top){phase='BAJADA (DOWNSWING)';pc='#fbbf24'}
  else if(i>=curPH.tk){phase='BACKSWING';pc='#38bdf8'}
@@ -2876,7 +2918,7 @@ function save(){
     const h=JSON.parse(localStorage.getItem('swingHist')||'[]');
     h.unshift({d:new Date().toLocaleString(),club:clubName(),view:view(),m:M.map(x=>[x.id,+x.val.toFixed(2),x.st])});
     localStorage.setItem('swingHist',JSON.stringify(h.slice(0,30)));
-    showToast('💾 Sesión guardada con éxito en el historial');
+    showToast('Sesión guardada con éxito en el historial');
   }catch(e){}
   renderHist();
 }
@@ -2889,7 +2931,7 @@ function renderHist(){
     return `
       <div class="history-item-card">
         <div class="hist-card-header">
-          <b>📅 ${s.d}</b>
+          <b>${s.d}</b>
           <span class="hist-club-badge">${s.club}</span>
           <span class="hist-view-badge">${s.view.toUpperCase()}</span>
         </div>
@@ -2899,7 +2941,7 @@ function renderHist(){
         </div>
       </div>
     `;
-  }).join(''):'<div class="history-empty-card">⛳ Aún no has guardado sesiones. Haz clic en "Guardar Sesión" para archivar tus métricas.</div>';
+  }).join(''):'<div class="history-empty-card">Aún no has guardado sesiones. Haz clic en "Guardar Sesión" para archivar tus métricas.</div>';
 }
 renderHist();
 
@@ -3326,7 +3368,7 @@ function renderLaunchMonitor(){
  $('lm-club-spd').textContent = LM.clubSpeed_kmh;
  $('lm-club-mph').textContent = LM.clubSpeed_mph + ' mph';
  $('lm-smash').textContent = LM.smash.toFixed(2);
- $('lm-smash-lbl').textContent = LM.smash >= 1.44 ? '★ Excelente compresión' : LM.smash >= 1.34 ? 'Buen contacto' : 'Golpe descentrado';
+ $('lm-smash-lbl').textContent = LM.smash >= 1.44 ? 'Excelente compresión' : LM.smash >= 1.34 ? 'Buen contacto' : 'Golpe descentrado';
  $('lm-smash-lbl').style.color = LM.smash >= 1.44 ? 'var(--ok)' : LM.smash >= 1.34 ? 'var(--lead)' : 'var(--wa)';
  $('lm-angle').textContent = LM.launchAngle.toFixed(1) + '°';
  $('lm-apex-m').textContent = LM.flight.apex_m;
@@ -3416,7 +3458,7 @@ function drawFlightTrajectory(canvas, flight){
 
  // Flag at Carry
  ctx.fillStyle = '#00e6a4'; ctx.beginPath(); ctx.arc(carryX, groundY, 4, 0, 7); ctx.fill();
- ctx.fillText('⛳ ' + flight.carry_m + 'm', carryX, groundY - 8);
+ ctx.fillText(flight.carry_m + ' m', carryX, groundY - 8);
 }
 
 function drawBallFlightOverlay(targetCtx, width, height, i, curPH, lw){
@@ -3583,7 +3625,7 @@ function resetUpload() {
  $('go').hidden = false;
  $('go').disabled = true;
  $('lbl-camera').hidden = false;
- $('drop-main-title').textContent = '📹📹📹 Toca aquí para elegir tu(s) swing(s)';
+ $('drop-main-title').textContent = 'Toca aquí para seleccionar tu(s) swing(s)';
  $('drop-main-desc').innerHTML = 'Selecciona <b>1, 2 o hasta 3 vídeos a la vez</b> (Frente, Atrás y Zona de Impacto Golfboy)';
  $('file').value = '';
  $('cam-switcher-bar').hidden = true;
@@ -3613,7 +3655,7 @@ function handleSmartUpload(fileList) {
   $('ctl').hidden = $('ctl2').hidden = $('ctl-export').hidden = $('ph').hidden = true;
   $('go').disabled = false;
   $('st').textContent = 'Vídeo cargado: ' + f.name;
-  $('drop-main-title').textContent = '✓ ' + f.name;
+  $('drop-main-title').textContent = 'Seleccionado: ' + f.name;
   renderHist();
   return;
  }
@@ -3658,15 +3700,15 @@ function handleSmartUpload(fileList) {
  $('sim').checked = true;
 
  if (count >= 3 && multiFiles.impact) {
-  $('multi-card-title').textContent = '✓ 3 VÍDEOS DETECTADOS (SETUP TRIPLE PROFESIONAL)';
-  $('drop-main-title').textContent = '✓ 3 Vídeos listos (Frente + Atrás + Impacto Golfboy)';
-  $('go-dual').textContent = '⚡ Analizar las 3 Cámaras a la vez (Triple 3D + Golfboy)';
-  $('st').textContent = `✅ 3 cámaras listas: ${multiFiles.face.name} (Frente), ${multiFiles.dtl.name} (Atrás) y ${multiFiles.impact.name} (Impacto Golfboy).`;
+  $('multi-card-title').textContent = '3 VÍDEOS DETECTADOS (TRIPLE CÁMARA)';
+  $('drop-main-title').textContent = '3 Vídeos listos (Frente + Atrás + Impacto Golfboy)';
+  $('go-dual').innerHTML = '<svg class="icon-svg sm" viewBox="0 0 24 24" style="margin-right:5px"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Analizar 3 Cámaras (Triple 3D + Golfboy)';
+  $('st').textContent = `3 cámaras listas: ${multiFiles.face.name} (Frente), ${multiFiles.dtl.name} (Atrás) y ${multiFiles.impact.name} (Impacto Golfboy).`;
  } else {
-  $('multi-card-title').textContent = '✓ 2 VÍDEOS DETECTADOS (MODO DUAL)';
-  $('drop-main-title').textContent = '✓ 2 Vídeos listos para análisis Dual';
-  $('go-dual').textContent = '⚡ Analizar las 2 Cámaras a la vez (Dual 3D)';
-  $('st').textContent = `✅ 2 cámaras listas: ${multiFiles.face?.name || multiFiles.dtl?.name} y ${multiFiles.dtl?.name || multiFiles.impact?.name}.`;
+  $('multi-card-title').textContent = '2 VÍDEOS DETECTADOS (DUAL 3D)';
+  $('drop-main-title').textContent = '2 Vídeos listos para análisis Dual';
+  $('go-dual').innerHTML = '<svg class="icon-svg sm" viewBox="0 0 24 24" style="margin-right:5px"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Analizar las 2 Cámaras (Dual 3D)';
+  $('st').textContent = `2 cámaras listas: ${multiFiles.face?.name || multiFiles.dtl?.name} y ${multiFiles.dtl?.name || multiFiles.impact?.name}.`;
  }
 }
 
@@ -3727,7 +3769,7 @@ async function analyzeDual() {
  const requiredCredits = camsToAnalyze.length;
  if (credits < requiredCredits) {
   openStoreModal();
-  $('st').textContent = `⚠️ Se requieren ${requiredCredits} créditos (1 por cámara) para este análisis multi-cámara.`;
+  $('st').textContent = `Se requieren ${requiredCredits} créditos (1 por cámara) para este análisis multi-cámara.`;
   return;
  }
 
@@ -3762,7 +3804,7 @@ async function analyzeDual() {
   switchActiveCamera(camsToAnalyze[0].id);
   collapseStudioCard(true);
 
-  $('st').textContent = `🎉 ¡Análisis ${camsToAnalyze.length === 3 ? 'Triple' : 'Dual'} completado con éxito! Todas las cámaras sincronizadas.`;
+  $('st').textContent = `¡Análisis ${camsToAnalyze.length === 3 ? 'Triple' : 'Dual'} completado con éxito! Todas las cámaras sincronizadas.`;
   $('bar').style.width = '100%';
   setTimeout(()=>{
     const target = $('res');
@@ -3815,7 +3857,7 @@ function simulateLogin(provider) {
  localStorage.setItem('golfStrikeUser', JSON.stringify(currentUser));
  applyUserSessionUI();
  closeAuthModal();
- alert(`🎉 ¡Bienvenido a GolfStrike AI! Sesión iniciada con ${isApple ? 'Apple ID' : 'Google'}. Te hemos añadido +2 créditos de bienvenida.`);
+ alert(`¡Bienvenido a GolfStrike AI! Sesión iniciada con ${isApple ? 'Apple ID' : 'Google'}. Te hemos añadido +2 créditos de bienvenida.`);
 }
 
 function simulateLogout() {
@@ -3982,7 +4024,7 @@ function renderPhotoStripCanvases() {
 }
 
 function downloadPhotoStrip() {
- alert('📸 Tira de fotos exportada. Preparada para compartir con tu coach.');
+ alert('Tira de fotos exportada con éxito.');
 }
 
 /* ==========================================================
@@ -4002,7 +4044,7 @@ function openShareShotCardModal() {
 function closeShareShotCardModal() { $('share-card-modal').hidden = true; }
 
 function downloadShareCard() {
- alert('🖼️ Ficha de golpe guardada en formato imagen HD (1080x1920) para Stories de Instagram.');
+ alert('Ficha de golpe exportada en alta definición.');
 }
 
 function shareToWhatsApp() {
@@ -4011,7 +4053,7 @@ function shareToWhatsApp() {
 }
 
 function openPillarModal(num) {
- if (num === 1) alert('🟢 01. Auto-Record: La cámara detecta tu colocación estática frente a la bola y activa la grabación de alta velocidad automáticamente al iniciar el backswing.');
+ if (num === 1) alert('01. Auto-Record: La cámara detecta tu colocación estática frente a la bola y activa la grabación de alta velocidad automáticamente al iniciar el backswing.');
  else if (num === 2) openBallCalibModal();
 }
 
@@ -4103,14 +4145,14 @@ setTimeout(initFeatureNavInteractions, 200);
 // --- GOLFSTRIKE AI 5.7 NEW FEATURES ---
 async function loadDemoSwing() {
   const statusEl = document.getElementById('st');
-  if (statusEl) statusEl.textContent = '⏳ Cargando swing de demostración (demo_swing.mp4)...';
+  if (statusEl) statusEl.textContent = 'Cargando swing de demostración (demo_swing.mp4)...';
   try {
     const res = await fetch('demo_swing.mp4');
     if (!res.ok) throw new Error('No se pudo encontrar demo_swing.mp4');
     const blob = await res.blob();
     const file = new File([blob], 'demo_swing_zurdo_8iron.mp4', { type: 'video/mp4' });
     handleSmartUpload([file]);
-    if (statusEl) statusEl.textContent = '⚡ Swing de demostración cargado. Iniciando análisis...';
+    if (statusEl) statusEl.textContent = 'Swing de demostración cargado. Analizando...';
     setTimeout(() => {
       const goBtn = document.getElementById('go');
       if (goBtn && !goBtn.disabled) analyze();
@@ -4157,9 +4199,9 @@ function setViewPreset(val) {
   <div class="modal-card" style="max-width:440px">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
       <h3 style="font-size:18px;font-weight:800;color:var(--tx);display:flex;align-items:center;gap:8px">
-        <span>⚡</span> Iniciar Sesión en GolfStrike AI
+        <svg class="icon-svg md" viewBox="0 0 24 24" style="stroke:var(--lime);fill:var(--lime);margin-right:6px"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Iniciar Sesión en GolfStrike AI
       </h3>
-      <button type="button" onclick="closeAuthModal()" style="padding:4px 8px;font-size:18px;background:none;border:none;color:var(--mu);cursor:pointer">✕</button>
+      <button type="button" onclick="closeAuthModal()" style="padding:4px 8px;font-size:18px;background:none;border:none;color:var(--mu);cursor:pointer"><svg class="icon-svg sm" viewBox="0 0 24 24" style="stroke:currentColor"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     </div>
     
     <p style="font-size:13px;color:var(--mu);margin-bottom:18px;line-height:1.5">
@@ -4198,7 +4240,7 @@ function setViewPreset(val) {
   <div class="modal-card" style="max-width:400px">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
       <h3 style="font-size:16px;font-weight:800;color:var(--tx)">Mi Perfil de Jugador</h3>
-      <button type="button" onclick="closeUserMenuModal()" style="background:none;border:none;color:var(--mu);font-size:18px;cursor:pointer">✕</button>
+      <button type="button" onclick="closeUserMenuModal()" style="background:none;border:none;color:var(--mu);font-size:18px;cursor:pointer"><svg class="icon-svg sm" viewBox="0 0 24 24" style="stroke:currentColor"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     </div>
 
     <div style="display:flex;align-items:center;gap:12px;background:#0c1220;border:1px solid #1a253a;border-radius:12px;padding:14px;margin-bottom:14px">
@@ -4245,9 +4287,9 @@ function setViewPreset(val) {
   <div class="modal-card" style="max-width:540px">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
       <h3 style="font-size:16px;font-weight:800;color:var(--tx);display:flex;align-items:center;gap:8px">
-        <span>🎞️</span> Tira de Fotogramas Clave HD
+        <svg class="icon-svg md" viewBox="0 0 24 24" style="margin-right:6px"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18M17 3v18M3 7.5h4M3 12h4M3 16.5h4M17 7.5h4M17 12h4M17 16.5h4"/></svg>Tira de Fotogramas Clave HD
       </h3>
-      <button type="button" onclick="closePhotoStripModal()" style="background:none;border:none;color:var(--mu);font-size:18px;cursor:pointer">✕</button>
+      <button type="button" onclick="closePhotoStripModal()" style="background:none;border:none;color:var(--mu);font-size:18px;cursor:pointer"><svg class="icon-svg sm" viewBox="0 0 24 24" style="stroke:currentColor"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     </div>
 
     <p style="font-size:12px;color:var(--mu);margin-bottom:12px">
@@ -4275,7 +4317,7 @@ function setViewPreset(val) {
 
     <div style="display:flex;gap:10px;margin-top:14px">
       <button type="button" class="main" onclick="downloadPhotoStrip()" style="margin-top:0">
-        📥 Descargar Tira de Fotos
+        <svg class="icon-svg sm" viewBox="0 0 24 24" style="margin-right:4px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Descargar Tira de Fotos
       </button>
     </div>
   </div>
@@ -4286,9 +4328,9 @@ function setViewPreset(val) {
   <div class="modal-card" style="max-width:560px">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
       <h3 style="font-size:16px;font-weight:800;color:var(--tx);display:flex;align-items:center;gap:8px">
-        <span>🏆</span> Comparador Pro Tour
+        <svg class="icon-svg md" viewBox="0 0 24 24" style="margin-right:6px"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 3v18"/></svg>Comparador Pro Tour
       </h3>
-      <button type="button" onclick="closeProCompareModal()" style="background:none;border:none;color:var(--mu);font-size:18px;cursor:pointer">✕</button>
+      <button type="button" onclick="closeProCompareModal()" style="background:none;border:none;color:var(--mu);font-size:18px;cursor:pointer"><svg class="icon-svg sm" viewBox="0 0 24 24" style="stroke:currentColor"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     </div>
 
     <!-- Select Pro Golfer -->
@@ -4332,16 +4374,16 @@ function setViewPreset(val) {
   <div class="modal-card" style="max-width:440px">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
       <h3 style="font-size:16px;font-weight:800;color:var(--tx);display:flex;align-items:center;gap:8px">
-        <span>📤</span> Ficha para Instagram Stories
+        <svg class="icon-svg md" viewBox="0 0 24 24" style="margin-right:6px"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>Ficha para Instagram Stories
       </h3>
-      <button type="button" onclick="closeShareShotCardModal()" style="background:none;border:none;color:var(--mu);font-size:18px;cursor:pointer">✕</button>
+      <button type="button" onclick="closeShareShotCardModal()" style="background:none;border:none;color:var(--mu);font-size:18px;cursor:pointer"><svg class="icon-svg sm" viewBox="0 0 24 24" style="stroke:currentColor"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     </div>
 
     <!-- Preview Box in 9:16 vertical story format -->
     <div style="background:linear-gradient(180deg,#0a1222 0%,#050811 100%);border:1.5px solid #1e2e4a;border-radius:16px;padding:16px;text-align:center;margin-bottom:14px;box-shadow:0 15px 35px rgba(0,0,0,0.8)">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
         <div style="display:flex;align-items:center;gap:6px">
-          <span style="font-size:18px">⚡</span>
+          <svg class="icon-svg sm" viewBox="0 0 24 24" style="stroke:var(--lime);fill:var(--lime)"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
           <b style="font-size:14px;color:#fff">GolfStrike AI</b>
         </div>
         <span style="font-size:10px;color:var(--lime);background:rgba(198,255,0,0.15);padding:2px 6px;border-radius:4px;font-weight:700">MODO ZURDO · 8I</span>
@@ -4371,10 +4413,10 @@ function setViewPreset(val) {
 
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
       <button type="button" class="main" onclick="downloadShareCard()" style="margin-top:0">
-        📥 Guardar Imagen
+        <svg class="icon-svg sm" viewBox="0 0 24 24" style="margin-right:4px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Guardar Imagen
       </button>
       <button type="button" class="btn-action-tile demo" onclick="shareToWhatsApp()" style="margin-top:0;font-size:13px">
-        💬 Enviar WhatsApp
+        <svg class="icon-svg sm" viewBox="0 0 24 24" style="margin-right:4px"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Enviar WhatsApp
       </button>
     </div>
   </div>
@@ -4388,7 +4430,7 @@ function setViewPreset(val) {
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--ok)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
     Exportar vídeo analizado
    </h3>
-   <button type="button" onclick="closeExportModal()" style="padding:4px 8px;font-size:16px;background:none;border:none;color:var(--mu);cursor:pointer">✕</button>
+   <button type="button" onclick="closeExportModal()" style="padding:4px 8px;font-size:16px;background:none;border:none;color:var(--mu);cursor:pointer"><svg class="icon-svg sm" viewBox="0 0 24 24" style="stroke:currentColor"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
   </div>
   <p style="font-size:12px;color:var(--mu);margin-bottom:12px">El vídeo se procesará fotograma a fotograma con todos los esqueletos, trayectoria y líneas en formato MP4 de alta calidad listo para compartir o enviar a tu profesor.</p>
   <div class="row" style="margin:8px 0">
@@ -4437,9 +4479,9 @@ function setViewPreset(val) {
  <div class="modal-card">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
    <h3 style="font-size:16px;font-weight:700;color:var(--tx);display:flex;align-items:center;gap:8px">
-    🪙 Comprar créditos de análisis IA
+    <svg class="icon-svg md" viewBox="0 0 24 24" style="stroke:var(--lime);margin-right:6px"><circle cx="8" cy="8" r="6"/><path d="M18 10a6 6 0 1 1-6 6"/></svg>Comprar créditos de análisis IA
    </h3>
-   <button type="button" onclick="closeStoreModal()" style="padding:4px 8px;font-size:16px;background:none;border:none;color:var(--mu);cursor:pointer">✕</button>
+   <button type="button" onclick="closeStoreModal()" style="padding:4px 8px;font-size:16px;background:none;border:none;color:var(--mu);cursor:pointer"><svg class="icon-svg sm" viewBox="0 0 24 24" style="stroke:currentColor"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
   </div>
   <p style="font-size:12px;color:var(--mu);margin-bottom:14px">Cada análisis instantáneo con IA utiliza 1 crédito. Incluye desglose biomecánico completo, detección de fases y exportación de vídeo en MP4.</p>
   
@@ -4492,7 +4534,7 @@ function setViewPreset(val) {
    <h3 style="font-size:16px;font-weight:700;color:var(--tx);display:flex;align-items:center;gap:8px">
     ⭐ Revisión con Profesor Titulado PGA
    </h3>
-   <button type="button" onclick="closeProReviewModal()" style="padding:4px 8px;font-size:16px;background:none;border:none;color:var(--mu);cursor:pointer">✕</button>
+   <button type="button" onclick="closeProReviewModal()" style="padding:4px 8px;font-size:16px;background:none;border:none;color:var(--mu);cursor:pointer"><svg class="icon-svg sm" viewBox="0 0 24 24" style="stroke:currentColor"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
   </div>
   
   <div id="pro-form-wrap">
@@ -4544,7 +4586,7 @@ function setViewPreset(val) {
   </div>
 
   <div id="pro-success-wrap" hidden style="text-align:center;padding:16px 8px">
-   <div style="font-size:42px;margin-bottom:10px">🎉</div>
+   <div style="display:flex;justify-content:center;margin-bottom:14px"><div style="width:52px;height:52px;border-radius:50%;background:rgba(210,255,40,0.15);border:1px solid var(--lime);display:flex;align-items:center;justify-content:center"><svg class="icon-svg lg" viewBox="0 0 24 24" style="stroke:#0F1412;stroke-width:2.2"><polyline points="20 6 9 17 4 12"/></svg></div></div>
    <h4 style="font-size:17px;color:var(--ok);margin-bottom:6px">¡Solicitud recibida correctamente!</h4>
    <p style="font-size:13px;color:var(--tx);margin-bottom:12px">Referencia: <b id="pro-order-id" style="color:var(--lead)">PGA-000000</b></p>
    <p style="font-size:12px;color:var(--mu);line-height:1.45;margin-bottom:16px">Hemos asignado tu swing a nuestro profesor PGA titulado. Recibirás tu vídeo de análisis detallado y los ejercicios correctivos en menos de 24 horas.</p>
@@ -4558,29 +4600,29 @@ function setViewPreset(val) {
  <div class="modal-card">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
    <h3 style="font-size:16px;font-weight:700;color:var(--tx);display:flex;align-items:center;gap:8px">
-    📷 Guía de Encuadre para Máxima Fiabilidad
+    <svg class="icon-svg md" viewBox="0 0 24 24" style="margin-right:6px"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>Guía de Encuadre para Máxima Fiabilidad
    </h3>
-   <button type="button" onclick="closeFramingGuideModal()" style="padding:4px 8px;font-size:16px;background:none;border:none;color:var(--mu);cursor:pointer">✕</button>
+   <button type="button" onclick="closeFramingGuideModal()" style="padding:4px 8px;font-size:16px;background:none;border:none;color:var(--mu);cursor:pointer"><svg class="icon-svg sm" viewBox="0 0 24 24" style="stroke:currentColor"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
   </div>
   <p style="font-size:12px;color:var(--mu);margin-bottom:14px">Para que la IA y el profesor analicen tus ángulos al milímetro, coloca el móvil según la vista que vayas a grabar:</p>
 
   <div class="guide-box" style="border-left:4px solid var(--ok)">
    <b style="color:var(--ok);font-size:13px">1. Vista Desde Atrás (DTL / Down The Line)</b>
    <p style="font-size:11px;color:#cbd5e1;margin-top:4px">
-    📍 <b>Colocación:</b> Detrás del jugador, en la prolongación de la línea de las manos o del palo hacia el objetivo.<br>
-    ⚠ <b>¡Ojo!:</b> NO colocar la cámara delante de la red ni en ángulo diagonal de 45°.<br>
-    📏 <b>Distancia y altura:</b> 3,5 a 4 metros por detrás, a la altura de las manos en el address (~1 metro del suelo).<br>
-    🎯 <b>Mide:</b> Eje de columna, Early Extension (caderas hacia la bola), y plano del palo (Over the Top).
+    <b style="color:var(--tx)">Posición:</b> Detrás del jugador, en la prolongación de la línea de las manos o del palo hacia el objetivo.<br>
+    <b style="color:var(--warn)">Atención:</b> NO colocar la cámara delante de la red ni en ángulo diagonal de 45°.<br>
+    <b style="color:var(--tx)">Distancia y altura:</b> 3,5 a 4 metros por detrás, a la altura de las manos en el address (~1 metro del suelo).<br>
+    <b style="color:var(--lime)">Métricas clave:</b> Eje de columna, Early Extension (caderas hacia la bola), y plano del palo (Over the Top).
    </p>
   </div>
 
   <div class="guide-box" style="border-left:4px solid var(--lead)">
    <b style="color:var(--lead);font-size:13px">2. Vista De Frente (Face-On)</b>
    <p style="font-size:11px;color:#cbd5e1;margin-top:4px">
-    📍 <b>Colocación:</b> Justo enfrente del esternón del jugador, formando 90° exactos con la línea del objetivo.<br>
-    📏 <b>Distancia y altura:</b> 3 a 4 metros de distancia, a la altura del pecho o cintura.<br>
-    📐 <b>Encuadre:</b> Asegúrate de que se vean los pies en el suelo y el arco completo del palo en el top.<br>
-    🎯 <b>Mide:</b> Giro de hombros (90°), giro de caderas (45°), X-Factor, estabilidad de cabeza (Sway) y flexión de rodilla.
+    <b style="color:var(--tx)">Posición:</b> Justo enfrente del esternón del jugador, formando 90° exactos con la línea del objetivo.<br>
+    <b style="color:var(--tx)">Distancia y altura:</b> 3 a 4 metros de distancia, a la altura del pecho o cintura.<br>
+    <b style="color:var(--tx)">Encuadre:</b> Asegúrate de que se vean los pies en el suelo y el arco completo del palo en el top.<br>
+    <b style="color:var(--lime)">Métricas clave:</b> Giro de hombros (90°), giro de caderas (45°), X-Factor, estabilidad de cabeza (Sway) y flexión de rodilla.
    </p>
   </div>
 
@@ -4593,16 +4635,16 @@ function setViewPreset(val) {
  <div class="modal-card">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
    <h3 style="font-size:16px;font-weight:700;color:var(--tx);display:flex;align-items:center;gap:8px">
-    🎯 Calibración Espacial de Bola y Escala
+    <svg class="icon-svg md" viewBox="0 0 24 24" style="margin-right:6px"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>Calibración Espacial de Bola y Escala
    </h3>
-   <button type="button" onclick="closeBallCalibModal()" style="padding:4px 8px;font-size:16px;background:none;border:none;color:var(--mu);cursor:pointer">✕</button>
+   <button type="button" onclick="closeBallCalibModal()" style="padding:4px 8px;font-size:16px;background:none;border:none;color:var(--mu);cursor:pointer"><svg class="icon-svg sm" viewBox="0 0 24 24" style="stroke:currentColor"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
   </div>
   <p style="font-size:12px;color:var(--mu);margin-bottom:14px">
    Para calcular la velocidad exacta en km/h y metros de vuelo, fijamos la escala píxel/metro usando el estándar reglamentario de golf:
   </p>
 
   <div class="guide-box" style="border-left:4px solid var(--ok);margin-bottom:14px">
-   <b style="color:var(--ok);font-size:13px">⚪ Bola Oficial Reglamentaria: 42,67 mm (1,68 pulg.)</b>
+   <b style="color:var(--ok);font-size:13px">Bola Oficial Reglamentaria: 42,67 mm (1,68 pulg.)</b>
    <p style="font-size:11px;color:#cbd5e1;margin-top:4px;line-height:1.45">
     Al analizar, la IA busca la bola en el césped/tee en el momento del impacto. Si la bola mide ~20 píxeles, la app calcula exactamente la escala métrica real de tu cámara.
    </p>
@@ -4622,14 +4664,14 @@ function setViewPreset(val) {
   <div class="row" style="margin-top:8px">
    <label>Tipo de bola utilizada
     <select id="calib-ball-type" onchange="calibConfig.ballType=this.value;recalcFlight()">
-     <option value="real" selected>⚪ Bola Real de Golf (Reglamentaria)</option>
-     <option value="foam">🟡 Bola de Red / Espuma (Compensar a vuelo real)</option>
+     <option value="real" selected>Bola Real de Golf (Reglamentaria)</option>
+     <option value="foam">Bola de Red / Espuma (Compensar a vuelo real)</option>
     </select>
    </label>
    <label>Superficie de tiro
     <select id="calib-surface" onchange="calibConfig.surface=this.value;recalcFlight()">
-     <option value="mat" selected>🟩 Alfombrilla de Prácticas (Mat)</option>
-     <option value="grass">🌿 Césped Natural (Fairway / Tee)</option>
+     <option value="mat" selected>Alfombrilla de Prácticas (Mat)</option>
+     <option value="grass">Césped Natural (Fairway / Tee)</option>
     </select>
    </label>
   </div>
@@ -4671,9 +4713,9 @@ function setViewPreset(val) {
  <div class="modal-card" style="max-width:480px">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
    <h3 style="font-size:16px;font-weight:700;color:var(--tx);display:flex;align-items:center;gap:8px">
-    📱 Grabar y Subir con 2 o 3 Móviles a la vez
+    <svg class="icon-svg md" viewBox="0 0 24 24" style="margin-right:6px"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>Grabar y Subir con 2 o 3 Móviles a la vez
    </h3>
-   <button type="button" onclick="closeTwoPhonesHelpModal()" style="padding:4px 8px;font-size:16px;background:none;border:none;color:var(--mu);cursor:pointer">✕</button>
+   <button type="button" onclick="closeTwoPhonesHelpModal()" style="padding:4px 8px;font-size:16px;background:none;border:none;color:var(--mu);cursor:pointer"><svg class="icon-svg sm" viewBox="0 0 24 24" style="stroke:currentColor"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
   </div>
   
   <p style="font-size:12px;color:var(--mu);margin-bottom:14px">
