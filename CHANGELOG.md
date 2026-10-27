@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## [5.9.5-beta.6] - 2026-10-27
+### Fixed & Resilient Swing Detection Engine
+- **Motor de Detección de Swings Multicapa y Soporte Slo-Mo (Cámara Lenta)**:
+  - **Nivel 1 (Estándar)**: Detección rápida de swing completo a velocidad 1x con dos picos de manos (Top y Finish).
+  - **Nivel 2 (Fallback Tolerante / Slo-Mo)**: Soporte para vídeos grabados en cámara lenta (iPhone/Android a 120/240 fps exportados a 30 fps), ampliando la ventana temporal permitida de 3.2s a 12.0s y flexibilizando los umbrales de velocidad y altura de manos para swings compactos o planos.
+  - **Nivel 3 (Fallback Clips Truncados)**: Detección adaptativa de impacto y swing en vídeos que finalizan inmediatamente tras impactar la bola (sin subida completa al Finish).
+  - **Escalado Dinámico en Cálculo de Fases (`phases`)**: Adaptación de los rangos de búsqueda de Top e Impacto en función del tiempo de bajada `D`.
+  - **Diagnóstico Claro de Error**: Reemplazo del mensaje genérico por un desglose asistido con las 3 causas y soluciones concretas.
+
 ## [5.9.4-beta.5] - 2026-10-27
 ### Added & Computer Vision Ball Detection
 - **Corrección de Compatibilidad CSS en Scrubber**:

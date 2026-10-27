@@ -3214,6 +3214,7 @@ async function analyzeInternal(deductCredit=true){
   const first=P.find(Boolean);if(!first)throw Error('No se detecta a la persona en el vídeo.');let pv=first;const Pf=P.map(p=>pv=p||pv);
   const tl=med(Pf.map(p=>p.tl)),hr0=Pf.map(p=>(p.sy-p.y)/tl),sm=hr0.map((x,i)=>((hr0[i-1]??x)+x+(hr0[i+1]??x))/3),
    sp=Pf.map((p,i)=>i?Math.hypot(p.x-Pf[i-1].x,p.y-Pf[i-1].y)/dt/tl:0);
+  // 1. Primary candidate search (Standard 1x speed full swing)
   let pk=[];for(let i=1;i<sm.length-1;i++)if(sm[i]>.05&&sm[i]>=sm[i-1]&&sm[i]>sm[i+1])pk.push(i);
   const mn=(a,b)=>Math.min(...sm.slice(a,b+1)),mxs=(a,b)=>Math.max(...sp.slice(a,b+1));
   for(let ch=1;ch&&pk.length>1;){ch=0;for(let j=0;j<pk.length-1;j++){const a=pk[j],b=pk[j+1];if(mn(a,b)>Math.min(sm[a],sm[b])-.25){pk.splice(sm[a]<sm[b]?j:j+1,1);ch=1;break}}}
@@ -3224,12 +3225,42 @@ async function analyzeInternal(deductCredit=true){
       if(dur>=0.35&&dur<=3.2) pr.push({j,a,b,s:mxs(a,b)});
     }
   }
+
+  // 2. Fallback Tier A: Slo-Mo videos (up to 12s) or compact / flatter swings (thresholds relaxed)
+  if(!pr.length){
+    let pk_fb=[];for(let i=1;i<sm.length-1;i++)if(sm[i]>-0.25&&sm[i]>=sm[i-1]&&sm[i]>sm[i+1])pk_fb.push(i);
+    for(let ch=1;ch&&pk_fb.length>1;){ch=0;for(let j=0;j<pk_fb.length-1;j++){const a=pk_fb[j],b=pk_fb[j+1];if(mn(a,b)>Math.min(sm[a],sm[b])-.18){pk_fb.splice(sm[a]<sm[b]?j:j+1,1);ch=1;break}}}
+    for(let j=0;j<pk_fb.length-1;j++){
+      const a=pk_fb[j],b=pk_fb[j+1];
+      if(mn(a,b)<=Math.min(sm[a],sm[b])-.22){
+        const dur=(b-a)*dt;
+        if(dur>=0.30&&dur<=12.0) pr.push({j,a,b,s:mxs(a,b)});
+      }
+    }
+  }
+
+  // 3. Fallback Tier B: Truncated finish videos (clip stops right after impact)
+  if(!pr.length&&sm.length>=5){
+    const maxPeakIdx=sm.map((v,i)=>({v,i})).filter(x=>x.i>0&&x.i<sm.length-2&&x.v>-0.25).sort((a,b)=>b.v-a.v);
+    for(const candidate of maxPeakIdx){
+      const a=candidate.i;
+      const after=sm.slice(a);
+      const minVal=Math.min(...after);
+      const impIdx=a+after.indexOf(minVal);
+      if(minVal<=candidate.v-0.35&&(impIdx-a)*dt>=0.15&&(impIdx-a)*dt<=6.0){
+        const b=Math.min(sm.length-1,impIdx+Math.max(3,Math.round((impIdx-a)*0.8)));
+        pr.push({j:0,a,b,s:mxs(a,b)});
+        break;
+      }
+    }
+  }
+
   // Robust swing candidate filtering: real swings have maximum downswing speed
   pr.sort((x,y)=>y.s-x.s);
   const maxSpd=pr.length?pr[0].s:0;
-  let K=pr.filter(x=>x.s>=Math.max(2.2,maxSpd*0.5)).sort((x,y)=>x.a-y.a);
+  let K=pr.filter(x=>x.s>=Math.max(0.6,maxSpd*0.45)).sort((x,y)=>x.a-y.a);
   if(!K.length&&pr.length) K=[pr[0]];
-  if(!K.length)throw Error('No encuentro un swing completo (subida y bajada de manos). ¿Se ve el cuerpo entero?');
+  if(!K.length)throw Error('No encuentro un swing completo (subida y bajada de manos). Verifica: 1) Que el cuerpo entero se vea (de pies a cabeza). 2) Que las manos no salgan del plano arriba en el Backswing/Finish. 3) Que el vídeo no esté cortado justo al impactar.');
   opt(1);let vset=0;
   for(let k=0;k<K.length;k++){
     const{a,b}=K[k],im_c=a+sm.slice(a,b+1).indexOf(mn(a,b)),D=Math.max(dt,(im_c-a)*dt),tp=im_c*dt;
@@ -3237,7 +3268,7 @@ async function analyzeInternal(deductCredit=true){
     const t0=Math.max(k?K[k-1].b*dt+.3:0,(k===0&&K.length===1&&a*dt<35)?0:a*dt-Math.max(4.0,6*D));
     const t1=Math.min(v.duration-.05,b*dt+Math.max(.8,1.5*D));
     $('st').textContent=`Midiendo swing ${k+1}/${K.length} (modelo de alta precisión)`;$('bar').style.width=(50+50*k/K.length)+'%';
-    const f=await grab(t0,t1);if(!f)continue;if(!vset&&$('view').value==='auto'){VIEW=autoView(f);vset=1}F=f;PH=phases(Math.round((tp-t0)*FPS),Math.round(Math.max(.25,.6*D)*FPS));if(!PH)continue;PH.slow=D>.6;PH.view=view();PH.G=ghostDims();OFF=t0;M=metrics();const curLM=computeLaunchMonitor(F,PH);PH.LM=curLM;SW.push({F,PH,M,LM:curLM,off:t0,miss})}
+    const f=await grab(t0,t1);if(!f)continue;if(!vset&&$('view').value==='auto'){VIEW=autoView(f);vset=1}F=f;PH=phases(Math.round((tp-t0)*FPS),Math.round(Math.max(.25,.6*D)*FPS),D);if(!PH)continue;PH.slow=D>.6;PH.view=view();PH.G=ghostDims();OFF=t0;M=metrics();const curLM=computeLaunchMonitor(F,PH);PH.LM=curLM;SW.push({F,PH,M,LM:curLM,off:t0,miss})}
   if(!SW.length)throw Error('No pude medir ningún swing completo.');
   $('sw').innerHTML=SW.map((_,i)=>`<option value="${i}">Swing ${i+1}</option>`).join('');
   $('bar').style.width='100%';$('ctl').hidden=$('ctl2').hidden=$('ctl-export').hidden=$('ph').hidden=false;$('out').hidden=false;
@@ -3277,8 +3308,9 @@ function renderCmp(){const c=+$('sw').value,tv=s=>(s.M.find(x=>x.id==='tempo')||
  `;
 }
 
-function phases(est,W){
+function phases(est,W,D){
  W=W||Math.round(.25*FPS);
+ D=D||0.3;
  const n=F.length;
  if(n<10)return null;
  const TL=med(F.map(f=>dist(mid(f,11,12),mid(f,23,24))))||100;
@@ -3288,7 +3320,7 @@ function phases(est,W){
 
  const e=Math.min(n-2,Math.max(4,est));
  const i0=arg(H,Math.max(1,e-W),Math.min(n-1,e+W),p=>p.y);
- const top=arg(H,Math.max(0,i0-Math.round(1.6*FPS)),Math.max(2,i0-Math.round(0.18*FPS)),p=>-p.y);
+ const top=arg(H,Math.max(0,i0-Math.round(Math.max(1.6,2.5*D)*FPS)),Math.max(2,i0-Math.round(0.12*FPS)),p=>-p.y);
  if(top<2)return null;
 
  // Pre-top hand baseline
@@ -3319,7 +3351,7 @@ function phases(est,W){
  // 4. True Impact (im):
  // In downswing, hands cross address height ~4 frames BEFORE ball contact due to shaft lean and lag unhinging.
  // Impact is at release near lowest hand depth + dynamic lag offset (+0.12s)
- const downEnd=Math.min(n-1,top+Math.round(0.55*FPS));
+ const downEnd=Math.min(n-1,top+Math.round(Math.max(0.55,1.5*D)*FPS));
  let im_cross=top+1,minDelta=1e9;
  for(let k=top+1;k<=downEnd;k++){
   const d=Math.abs(H[k].y-refY);
