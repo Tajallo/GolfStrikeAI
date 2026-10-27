@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file.
 
+## [5.9.2-beta.3] - 2026-10-27
+### Fixed & Core Stability Overhaul
+- **Eliminación del Menú de Puntos Suspensivos `...` en la Cabecera**:
+  - Sustitución del botón de desbordamiento de tres puntos (`#header-menu-btn`) por un acceso directo estilizado y minimalista `🌐 Web` (`landing.html`), eliminando elementos toscos y dejando una barra superior limpia y equilibrada.
+- **Supresión Total del Bocadillo de Sincronización en la Nube (`#auth-promo-strip`)**:
+  - Eliminación definitiva del segundo banner flotante que recargaba la zona superior entre el header y los 5 pilares, permitiendo que la navegación principal quede inmediatamente visible.
+- **Corrección Crítica de Sintaxis JavaScript y Deduplicación del Código**:
+  - Diagnóstico e identificación de una duplicación accidental que existía en el archivo, repitiendo scripts y nodos DOM con IDs duplicados.
+  - Subsanación de sentencias huérfanas fuera de función (`SyntaxError: Illegal return statement`) en la definición de palos balísticos.
+  - Validación automatizada en motor Chrome Headless certificando **cero errores de consola** y ejecución limpia de todos los hilos interactivos.
+- **Apertura Fluida de la Guía de Encuadre y Sincronización de Móviles**:
+  - Reubicación semántica de los modales (`#guide-modal` y `#two-phones-modal`) para garantizar disponibilidad inmediata en el ciclo de vida del DOM.
+  - Funcionamiento instantáneo de los botones interactivos `Guía de encuadre (DTL vs Frente)` y `¿Cómo sincronizar 2-3 móviles?` con apertura y cierre fluidos.
+- **Activación Inmediata de Subida de Vídeo y Gestor de Carga (`#upload-manager-box`)**:
+  - Al seleccionar cualquier archivo de vídeo o múltiples tomas, la interfaz responde en tiempo real: asignación automática de ángulos de cámara, cálculo de tamaño (MB), renderizado de la tarjeta gestora de subidas con opción de borrar o añadir más cámaras, precarga del reproductor (`v.src`) y activación inmediata del botón verde Volt Lime `⚡ Analizar swing con IA`.
+
 ## [5.9.1-beta.2] - 2026-10-27
 ### Fixed & Core Engine Upgrades
 - **Selector Desplegable de Palos Completo**:

@@ -4,12 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="GolfStrike AI">
 <meta name="theme-color" content="#F4F6F1">
 <title>GolfStrike AI Pro 5.8 · Launch Monitor 3D & Biomecánica</title>
-<script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5.1675469404/pose.js" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/mp4-muxer@latest/build/mp4-muxer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5.1675469404/pose.js" crossorigin="anonymous">
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mp4-muxer@latest/build/mp4-muxer.js">
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -1910,7 +1913,8 @@ input[type=range]::-webkit-slider-thumb:hover {
 }
 
 </style>
-  <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js" defer>
+</script>
 </head>
 <body>
 <main>
@@ -1957,63 +1961,13 @@ input[type=range]::-webkit-slider-thumb:hover {
         PGA Pro (50€)
       </button>
 
-      <!-- Quick Actions Overflow Menu -->
-      <div class="header-menu-container">
-        <button type="button" class="pill-btn menu-trigger-btn" id="header-menu-btn" onclick="toggleHeaderMenu()" title="Más opciones">
-          <span>⋯</span>
-        </button>
-        <div class="header-menu-dropdown" id="header-menu-dropdown" hidden>
-          <a href="landing.html" class="header-menu-item">
-            <svg class="icon-svg sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20M12 2a14.5 14.5 0 0 1 0 20M2 12h20"/></svg>
-            <div>
-              <b>Web de Presentación</b>
-              <small>Ver landing comercial y características</small>
-            </div>
-          </a>
-          <button type="button" class="header-menu-item highlight" onclick="toggleHeaderMenu();openProReviewModal()">
-            <span>⭐</span>
-            <div>
-              <b>Revisión PGA Pro (50€)</b>
-              <small>Análisis personalizado por entrenador PGA</small>
-            </div>
-          </button>
-          <button type="button" class="header-menu-item" onclick="toggleHeaderMenu();openFramingGuideModal()">
-            <svg class="icon-svg sm" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
-            <div>
-              <b>Guía de Encuadre</b>
-              <small>Ángulos DTL vs Frente y distancias</small>
-            </div>
-          </button>
-          <button type="button" class="header-menu-item" onclick="toggleHeaderMenu();openTwoPhonesHelpModal()">
-            <svg class="icon-svg sm" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
-            <div>
-              <b>Multi-Móvil Sync</b>
-              <small>Cómo sincronizar 2 o 3 teléfonos</small>
-            </div>
-          </button>
-        </div>
-      </div>
+      <!-- Direct Web Link -->
+      <a href="landing.html" class="pill-btn desktop-only" style="text-decoration:none;display:inline-flex;align-items:center;gap:5px" title="Ver web de presentación">
+        <svg class="icon-svg sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20M12 2a14.5 14.5 0 0 1 0 20M2 12h20"/></svg>
+        <span>Web</span>
+      </a>
     </div>
   </header>
-
-  <!-- Cloud Sync & Social Auth Promo Strip -->
-  <div id="auth-promo-strip" class="auth-promo-strip">
-    <div class="auth-promo-text">
-      <svg class="icon-svg md" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
-      <span><b>Sincroniza tus swings en la nube:</b> Inicia sesión con Apple ID o Google (+2 créditos gratis):</span>
-    </div>
-    <div class="auth-promo-actions">
-      <button type="button" class="auth-btn-quick apple" onclick="simulateLogin('apple')">
-        <svg width="13" height="13" viewBox="0 0 170 170" fill="currentColor"><path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.69-3.08-7.66-7.85-11.9-14.3-5.7-8.68-10.28-18.9-13.75-30.65-3.48-11.75-5.22-22.95-5.22-33.6 0-14.7 3.59-26.68 10.77-35.95 7.18-9.27 16.48-13.98 27.9-14.13 5.37 0 10.99 1.34 16.86 4.02 5.86 2.68 9.68 4.09 11.45 4.23 2.1.13 6.13-1.39 12.09-4.55 5.96-3.17 11.41-4.66 16.36-4.48 12.63.63 22.78 5.4 30.45 14.3-10.97 6.64-16.35 15.75-16.14 27.33.2 9.07 3.73 16.74 10.6 23.01 6.87 6.27 14.92 9.87 24.16 10.8-2.22 6.53-4.99 13.56-8.32 21.09zM119.22 33.15c0-7.05 2.61-13.79 7.83-20.22 5.22-6.43 11.66-10.74 19.32-12.93.43 1.05.65 2.21.65 3.48 0 7.05-2.67 13.84-8.01 20.37-5.34 6.53-11.83 10.72-19.46 12.57-.22-1.05-.33-2.14-.33-3.27z"/></svg>
-        <span>Apple ID</span>
-      </button>
-      <button type="button" class="auth-btn-quick google" onclick="simulateLogin('google')">
-        <svg width="13" height="13" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/></svg>
-        <span>Google</span>
-      </button>
-      <button type="button" class="auth-btn-quick dismiss" onclick="document.getElementById('auth-promo-strip').style.display='none'" title="Ocultar aviso"><svg class="icon-svg sm" viewBox="0 0 24 24" style="stroke:currentColor"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
-    </div>
-  </div>
 
   <!-- The 5 Pillars Quick Navigation with Scroll Buttons -->
   <div class="feature-nav-wrapper">
@@ -2148,32 +2102,30 @@ input[type=range]::-webkit-slider-thumb:hover {
       </button>
     </div>
 
-    <!-- Dual Videos Detected Preview Card -->
-    <div id="multi-selected-card" hidden style="background:#070b14;border:1px solid #1e293b;border-radius:12px;padding:12px;margin:10px 0;animation:fadeIn .25s ease">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-        <span id="multi-card-title" style="font-size:12px;color:var(--ok);font-weight:700">✓ VÍDEOS DETECTADOS</span>
-        <button type="button" onclick="cycleMultiFiles()" style="font-size:11px;background:#141c2c;border:1px solid #233148;color:#f8fafc;padding:5px 9px;border-radius:6px;cursor:pointer;font-weight:600">
-          ⇄ Rotar cámaras
-        </button>
+    <!-- Uploaded Videos Staging Manager -->
+    <div id="upload-manager-box" class="upload-manager-card" hidden>
+      <div class="upload-manager-header">
+        <span class="upload-manager-title" id="upload-manager-title">
+          <svg class="icon-svg sm ok" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          <span id="upload-manager-count-text">1 Vídeo cargado</span>
+        </span>
+        <button type="button" onclick="resetUpload()" style="font-size:11px;background:none;border:none;color:var(--mu);cursor:pointer;font-weight:700">✕ Quitar todo</button>
       </div>
-      <div id="multi-card-grid" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(130px, 1fr));gap:8px">
-        <div id="badge-wrap-face" style="background:#090e1a;padding:8px 10px;border-radius:8px;border-left:3.5px solid var(--ok)">
-          <small style="color:var(--ok);font-size:10px;font-weight:700;display:block"><svg class="icon-svg sm ok" viewBox="0 0 24 24" style="margin-right:3px"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>1. FRENTE (Face-on)</small>
-          <div id="dual-label-face" style="color:#f8fafc;font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">--</div>
-        </div>
-        <div id="badge-wrap-dtl" style="background:#090e1a;padding:8px 10px;border-radius:8px;border-left:3.5px solid var(--lead)">
-          <small style="color:var(--lead);font-size:10px;font-weight:700;display:block"><svg class="icon-svg sm" viewBox="0 0 24 24" style="margin-right:3px"><circle cx="12" cy="12" r="9"/><path d="m10 8 4 4-4 4"/></svg>2. ATRÁS (DTL)</small>
-          <div id="dual-label-dtl" style="color:#f8fafc;font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">--</div>
-        </div>
-        <div id="badge-wrap-impact" hidden style="background:#090e1a;padding:8px 10px;border-radius:8px;border-left:3.5px solid var(--lime)">
-          <small style="color:var(--lime);font-size:10px;font-weight:700;display:block"><svg class="icon-svg sm lime" viewBox="0 0 24 24" style="margin-right:3px"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3" fill="var(--lime)"/></svg>3. IMPACTO (Golfboy)</small>
-          <div id="dual-label-impact" style="color:#f8fafc;font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">--</div>
-        </div>
-      </div>
-      <div style="display:flex;justify-content:flex-end;margin-top:6px">
-        <button type="button" onclick="resetUpload()" style="background:none;border:none;color:var(--mu);font-size:11px;cursor:pointer;text-decoration:underline">✕ Cancelar y elegir otros vídeos</button>
+
+      <div id="upload-video-list"></div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:8px;border-top:1px dashed #E2E8DD">
+        <label style="font-size:12px;color:#0F1412;cursor:pointer;font-weight:700;display:inline-flex;align-items:center;gap:6px">
+          <svg class="icon-svg sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span>Añadir otra cámara (DTL / Frente / Impacto)</span>
+          <input type="file" accept="video/*" multiple hidden onchange="handleAppendUpload(this.files)">
+        </label>
+        <span style="font-size:11px;color:var(--mu)" id="upload-tip-text">Revisa el rol asignado a cada vídeo</span>
       </div>
     </div>
+
+    <!-- Hidden fallback container -->
+    <div id="multi-selected-card" hidden></div>
 
     <!-- Manual 1-by-1 upload hidden compatibility -->
     <details style="margin:8px 0;font-size:11px;color:var(--mu)">
@@ -2512,8 +2464,573 @@ input[type=range]::-webkit-slider-thumb:hover {
   </section>
 </main>
 
+
+<!-- Social Authentication Modal (Apple ID / Google) -->
+<div id="auth-modal" class="modal-backdrop" hidden>
+  <div class="modal-card" style="max-width:440px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <h3 style="font-size:18px;font-weight:800;color:var(--tx);display:flex;align-items:center;gap:8px">
+        <svg class="icon-svg md" viewBox="0 0 24 24" style="stroke:var(--lime);fill:var(--lime);margin-right:6px"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Iniciar Sesión en GolfStrike AI
+      </h3>
+      <button type="button" onclick="closeAuthModal()" style="padding:4px 8px;font-size:18px;background:none;border:none;color:var(--mu);cursor:pointer"><svg class="icon-svg sm" viewBox="0 0 24 24" style="stroke:currentColor"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    
+    <p style="font-size:13px;color:var(--mu);margin-bottom:18px;line-height:1.5">
+      Inicia sesión para sincronizar tus swings en la nube, registrar tu progreso y recibir <b>+2 créditos gratuitos de bienvenida</b>.
+    </p>
+
+    <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:18px">
+      <!-- Apple ID Button -->
+      <button type="button" class="auth-apple-btn" onclick="simulateLogin('apple')">
+        <svg width="18" height="18" viewBox="0 0 170 170" fill="currentColor">
+          <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.69-3.08-7.66-7.85-11.9-14.3-5.7-8.68-10.28-18.9-13.75-30.65-3.48-11.75-5.22-22.95-5.22-33.6 0-14.7 3.59-26.68 10.77-35.95 7.18-9.27 16.48-13.98 27.9-14.13 5.37 0 10.99 1.34 16.86 4.02 5.86 2.68 9.68 4.09 11.45 4.23 2.1.13 6.13-1.39 12.09-4.55 5.96-3.17 11.41-4.66 16.36-4.48 12.63.63 22.78 5.4 30.45 14.3-10.97 6.64-16.35 15.75-16.14 27.33.2 9.07 3.73 16.74 10.6 23.01 6.87 6.27 14.92 9.87 24.16 10.8-2.22 6.53-4.99 13.56-8.32 21.09zM119.22 33.15c0-7.05 2.61-13.79 7.83-20.22 5.22-6.43 11.66-10.74 19.32-12.93.43 1.05.65 2.21.65 3.48 0 7.05-2.67 13.84-8.01 20.37-5.34 6.53-11.83 10.72-19.46 12.57-.22-1.05-.33-2.14-.33-3.27z"/>
+        </svg>
+        <span>Continuar con Apple</span>
+      </button>
+
+      <!-- Google Button -->
+      <button type="button" class="auth-google-btn" onclick="simulateLogin('google')">
+        <svg width="18" height="18" viewBox="0 0 24 24">
+          <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"/>
+          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"/>
+          <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/>
+          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/>
+        </svg>
+        <span>Continuar con Google</span>
+      </button>
+    </div>
+
+    <div style="font-size:11px;color:#64748b;text-align:center;line-height:1.4">
+      Al identificarte aceptas los Términos de Servicio y la Política de Privacidad de GolfStrike AI.
+    </div>
+  </div>
+</div>
+
+<!-- User Account Profile Menu Modal -->
+<div id="user-menu-modal" class="modal-backdrop" hidden>
+  <div class="modal-card" style="max-width:400px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+      <h3 style="font-size:16px;font-weight:800;color:var(--tx)">Mi Perfil de Jugador</h3>
+      <button type="button" onclick="closeUserMenuModal()" style="background:none;border:none;color:var(--mu);font-size:18px;cursor:pointer"><svg class="icon-svg sm" viewBox="0 0 24 24" style="stroke:currentColor"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:12px;background:#0c1220;border:1px solid #1a253a;border-radius:12px;padding:14px;margin-bottom:14px">
+      <div class="user-avatar-circle" id="menu-avatar-initials" style="width:42px;height:42px;font-size:16px">RT</div>
+      <div>
+        <b style="font-size:15px;color:var(--tx);display:block" id="menu-user-name">Rodrigo T.</b>
+        <span style="font-size:12px;color:var(--mu)" id="menu-user-email">golfista@icloud.com</span>
+      </div>
+    </div>
+
+    <div style="background:#070a13;border:1px solid #182338;border-radius:10px;padding:12px;margin-bottom:16px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:12px;color:var(--mu)">Créditos disponibles:</span>
+        <b style="font-size:15px;color:var(--ok)" id="menu-user-credits">3 créditos</b>
+      </div>
+      <button type="button" onclick="closeUserMenuModal();openStoreModal()" class="pill-btn credits" style="width:100%;justify-content:center;margin-top:10px">
+        + Comprar más créditos
+      </button>
+    </div>
+
+    <!-- Account Switching options -->
+    <div style="margin-bottom:12px;display:flex;flex-direction:column;gap:8px">
+      <span style="font-size:11px;color:var(--mu);font-weight:700;text-transform:uppercase">Cambiar o Vincular Cuenta</span>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <button type="button" class="auth-btn-quick apple" style="justify-content:center;padding:8px" onclick="simulateLogin('apple')">
+          <svg width="13" height="13" viewBox="0 0 170 170" fill="currentColor"><path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.69-3.08-7.66-7.85-11.9-14.3-5.7-8.68-10.28-18.9-13.75-30.65-3.48-11.75-5.22-22.95-5.22-33.6 0-14.7 3.59-26.68 10.77-35.95 7.18-9.27 16.48-13.98 27.9-14.13 5.37 0 10.99 1.34 16.86 4.02 5.86 2.68 9.68 4.09 11.45 4.23 2.1.13 6.13-1.39 12.09-4.55 5.96-3.17 11.41-4.66 16.36-4.48 12.63.63 22.78 5.4 30.45 14.3-10.97 6.64-16.35 15.75-16.14 27.33.2 9.07 3.73 16.74 10.6 23.01 6.87 6.27 14.92 9.87 24.16 10.8-2.22 6.53-4.99 13.56-8.32 21.09zM119.22 33.15c0-7.05 2.61-13.79 7.83-20.22 5.22-6.43 11.66-10.74 19.32-12.93.43 1.05.65 2.21.65 3.48 0 7.05-2.67 13.84-8.01 20.37-5.34 6.53-11.83 10.72-19.46 12.57-.22-1.05-.33-2.14-.33-3.27z"/></svg>
+          Apple ID
+        </button>
+        <button type="button" class="auth-btn-quick google" style="justify-content:center;padding:8px" onclick="simulateLogin('google')">
+          <svg width="13" height="13" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/></svg>
+          Google
+        </button>
+      </div>
+    </div>
+
+    <button type="button" onclick="simulateLogout()" style="width:100%;background:#181014;border:1px solid rgba(239,68,68,0.3);color:var(--ba);padding:10px;border-radius:8px;font-weight:700;cursor:pointer">
+      Cerrar Sesión
+    </button>
+  </div>
+</div>
+
+<!-- 03. Photo Strip Sequence Modal -->
+<div id="photostrip-modal" class="modal-backdrop" hidden>
+  <div class="modal-card" style="max-width:540px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <h3 style="font-size:16px;font-weight:800;color:var(--tx);display:flex;align-items:center;gap:8px">
+        <svg class="icon-svg md" viewBox="0 0 24 24" style="margin-right:6px"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18M17 3v18M3 7.5h4M3 12h4M3 16.5h4M17 7.5h4M17 12h4M17 16.5h4"/></svg>Tira de Fotogramas Clave HD
+      </h3>
+      <button type="button" onclick="closePhotoStripModal()" style="background:none;border:none;color:var(--mu);font-size:18px;cursor:pointer"><svg class="icon-svg sm" viewBox="0 0 24 24" style="stroke:currentColor"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+
+    <p style="font-size:12px;color:var(--mu);margin-bottom:12px">
+      Las 4 fases maestras de tu swing congeladas en alta resolución con la línea del plano y articulaciones:
+    </p>
+
+    <div class="photostrip-grid">
+      <div class="photostrip-card">
+        <canvas id="strip-ad-cv" width="200" height="280"></canvas>
+        <span>01 · Address</span>
+      </div>
+      <div class="photostrip-card">
+        <canvas id="strip-top-cv" width="200" height="280"></canvas>
+        <span>02 · Top</span>
+      </div>
+      <div class="photostrip-card">
+        <canvas id="strip-im-cv" width="200" height="280"></canvas>
+        <span style="color:var(--lime)">03 · Impacto</span>
+      </div>
+      <div class="photostrip-card">
+        <canvas id="strip-fin-cv" width="200" height="280"></canvas>
+        <span>04 · Finish</span>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:10px;margin-top:14px">
+      <button type="button" class="main" onclick="downloadPhotoStrip()" style="margin-top:0">
+        <svg class="icon-svg sm" viewBox="0 0 24 24" style="margin-right:4px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Descargar Tira de Fotos
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- 04. Pro Tour Comparison Modal -->
+<div id="pro-compare-modal" class="modal-backdrop" hidden>
+  <div class="modal-card" style="max-width:560px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <h3 style="font-size:16px;font-weight:800;color:var(--tx);display:flex;align-items:center;gap:8px">
+        <svg class="icon-svg md" viewBox="0 0 24 24" style="margin-right:6px"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 3v18"/></svg>Comparador Pro Tour
+      </h3>
+      <button type="button" onclick="closeProCompareModal()" style="background:none;border:none;color:var(--mu);font-size:18px;cursor:pointer"><svg class="icon-svg sm" viewBox="0 0 24 24" style="stroke:currentColor"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+
+    <!-- Select Pro Golfer -->
+    <div style="margin-bottom:12px">
+      <span style="font-size:11px;color:var(--mu);display:block;margin-bottom:4px">SELECCIONA EL PROFESIONAL DE REFERENCIA:</span>
+      <select onchange="updateProReference(this.value)" style="background:#0b111d;border:1px solid #1e293b;color:#fff;padding:8px 12px;border-radius:8px;width:100%;font-size:13px;font-weight:700">
+        <option value="phil_mickelson" selected>⭐ Phil Mickelson (Zurdo PGA Legend)</option>
+        <option value="rory_mcilroy">⭐ Rory McIlroy (Número 1 en Driver)</option>
+        <option value="tiger_woods">⭐ Tiger Woods (Impacto Clásico)</option>
+        <option value="jon_rahm">⭐ Jon Rahm (Tempo Compacto)</option>
+      </select>
+    </div>
+
+    <!-- Side by Side Canvases -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
+      <div style="background:#070a13;border:1px solid var(--bd);border-radius:10px;padding:8px;text-align:center">
+        <span style="font-size:11px;color:var(--ok);font-weight:700;display:block;margin-bottom:4px">TU SWING (IMPACTO)</span>
+        <canvas id="user-compare-cv" width="220" height="260" style="width:100%;height:auto;background:#000;border-radius:6px"></canvas>
+      </div>
+      <div style="background:#070a13;border:1px solid var(--bd);border-radius:10px;padding:8px;text-align:center">
+        <span style="font-size:11px;color:var(--gold);font-weight:700;display:block;margin-bottom:4px" id="pro-compare-label">PRO: PHIL MICKELSON</span>
+        <canvas id="pro-compare-cv" width="220" height="260" style="width:100%;height:auto;background:#000;border-radius:6px"></canvas>
+      </div>
+    </div>
+
+    <div style="background:#070a13;border:1px solid #182338;border-radius:10px;padding:12px;margin-bottom:12px">
+      <b style="font-size:12px;color:#fff;display:block" id="pro-compare-metrics">Giro: 91° · Tempo: 3.0:1 (Ideal Lefty)</b>
+      <p style="font-size:11.5px;color:var(--mu);margin-top:4px;line-height:1.4" id="pro-tip-desc">
+        Phil Mickelson mantiene su brazo derecho guía extendido a 172° y una cadera compacta de 44°. Tu mecánica zurda es muy similar.
+      </p>
+    </div>
+
+    <button type="button" class="main" onclick="closeProCompareModal()" style="margin-top:0">
+      Entendido
+    </button>
+  </div>
+</div>
+
+<!-- 05. Social Share Shot Card Modal (Instagram Stories / WhatsApp) -->
+<div id="share-card-modal" class="modal-backdrop" hidden>
+  <div class="modal-card" style="max-width:440px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <h3 style="font-size:16px;font-weight:800;color:var(--tx);display:flex;align-items:center;gap:8px">
+        <svg class="icon-svg md" viewBox="0 0 24 24" style="margin-right:6px"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>Ficha para Instagram Stories
+      </h3>
+      <button type="button" onclick="closeShareShotCardModal()" style="background:none;border:none;color:var(--mu);font-size:18px;cursor:pointer"><svg class="icon-svg sm" viewBox="0 0 24 24" style="stroke:currentColor"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+
+    <!-- Preview Box in 9:16 vertical story format -->
+    <div style="background:linear-gradient(180deg,#0a1222 0%,#050811 100%);border:1.5px solid #1e2e4a;border-radius:16px;padding:16px;text-align:center;margin-bottom:14px;box-shadow:0 15px 35px rgba(0,0,0,0.8)">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <div style="display:flex;align-items:center;gap:6px">
+          <svg class="icon-svg sm" viewBox="0 0 24 24" style="stroke:var(--lime);fill:var(--lime)"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <b style="font-size:14px;color:#fff">GolfStrike AI</b>
+        </div>
+        <span style="font-size:10px;color:var(--lime);background:rgba(198,255,0,0.15);padding:2px 6px;border-radius:4px;font-weight:700">MODO ZURDO · 8I</span>
+      </div>
+
+      <div style="font-size:42px;font-weight:900;color:var(--lime);font-family:monospace;margin:6px 0" id="sc-total-val">
+        168 yd
+      </div>
+
+      <canvas id="share-card-canvas" width="340" height="160" style="width:100%;height:auto;border-radius:8px;background:#000;margin:6px 0"></canvas>
+
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#060912;padding:8px;border-radius:8px;border:1px solid #141c2c;margin-top:8px">
+        <div>
+          <span style="display:block;font-size:9px;color:var(--mu);text-transform:uppercase">Smash Factor</span>
+          <b style="font-size:14px;color:var(--ok)" id="sc-smash">1.39</b>
+        </div>
+        <div>
+          <span style="display:block;font-size:9px;color:var(--mu);text-transform:uppercase">Ball Speed</span>
+          <b style="font-size:14px;color:#fff" id="sc-ball-spd">101 mph</b>
+        </div>
+        <div>
+          <span style="display:block;font-size:9px;color:var(--mu);text-transform:uppercase">Launch</span>
+          <b style="font-size:14px;color:#fff" id="sc-launch">16.8°</b>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <button type="button" class="main" onclick="downloadShareCard()" style="margin-top:0">
+        <svg class="icon-svg sm" viewBox="0 0 24 24" style="margin-right:4px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Guardar Imagen
+      </button>
+      <button type="button" class="btn-action-tile demo" onclick="shareToWhatsApp()" style="margin-top:0;font-size:13px">
+        <svg class="icon-svg sm" viewBox="0 0 24 24" style="margin-right:4px"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Enviar WhatsApp
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<div id="exp-modal" class="modal-backdrop" hidden>
+ <div class="modal-card">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+   <h3 style="font-size:16px;font-weight:700;color:var(--tx);display:flex;align-items:center;gap:8px">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--ok)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    Exportar vídeo analizado
+   </h3>
+   <button type="button" onclick="closeExportModal()" style="padding:4px 8px;font-size:16px;background:none;border:none;color:var(--mu);cursor:pointer"><svg class="icon-svg sm" viewBox="0 0 24 24" style="stroke:currentColor"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+  </div>
+  <p style="font-size:12px;color:var(--mu);margin-bottom:12px">El vídeo se procesará fotograma a fotograma con todos los esqueletos, trayectoria y líneas en formato MP4 de alta calidad listo para compartir o enviar a tu profesor.</p>
+  <div class="row" style="margin:8px 0">
+   <label>Velocidad de reproducción
+    <select id="exp-spd">
+     <option value="0.25" selected>0.25x (Cámara lenta análisis - Recomendado)</option>
+     <option value="0.5">0.50x (Cámara lenta moderada)</option>
+     <option value="1.0">1.00x (Velocidad real 1x)</option>
+    </select>
+   </label>
+   <label>Resolución de salida
+    <select id="exp-res">
+     <option value="1080" selected>Full HD 1080p (Óptimo y compatible)</option>
+     <option value="orig">Original (Máxima resolución)</option>
+    </select>
+   </label>
+  </div>
+  <div style="margin:12px 0">
+   <span style="font-size:12px;color:var(--mu);display:block;margin-bottom:6px">Elementos visuales a incluir en el vídeo:</span>
+   <div class="chk-grid">
+    <label><input type="checkbox" id="exp-sk" checked> Esqueleto y articulaciones</label>
+    <label><input type="checkbox" id="exp-tr" checked> Trayectoria manos (A, T, I, F)</label>
+    <label><input type="checkbox" id="exp-gd" checked> Guías columna y caderas</label>
+    <label><input type="checkbox" id="exp-gh" checked> Swing ideal (Ghost + cara)</label>
+    <label><input type="checkbox" id="exp-hud" checked> Telemetría HUD (Fase y tempo)</label>
+    <label><input type="checkbox" id="exp-all-sw"> Exportar todos los swings</label>
+   </div>
+  </div>
+  <div id="exp-prog-wrap" hidden style="margin:14px 0;background:#0d121b;padding:12px;border-radius:10px;border:1px solid var(--bd)">
+   <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--tx);margin-bottom:4px">
+    <span id="exp-prog-lbl">Generando vídeo frame a frame...</span>
+    <span id="exp-prog-pct" style="font-weight:700;color:var(--ok)">0%</span>
+   </div>
+   <div class="pb" style="height:8px;margin-top:4px"><i id="exp-bar" style="width:0%"></i></div>
+   <small id="exp-prog-sub" style="color:var(--mu);font-size:11px;display:block;margin-top:6px">Codificando vídeo MP4 (H.264)...</small>
+  </div>
+  <div style="display:flex;gap:10px;margin-top:16px">
+   <button id="exp-cancel-btn" onclick="cancelOrCloseExport()" style="flex:1">Cancelar</button>
+   <button id="exp-go-btn" class="main" style="flex:2;padding:11px" onclick="runExport()">Generar y Descargar MP4</button>
+  </div>
+ </div>
+</div>
+
+<!-- Store Modal (1€ Analysis) -->
+<div id="store-modal" class="modal-backdrop" hidden>
+ <div class="modal-card">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+   <h3 style="font-size:16px;font-weight:700;color:var(--tx);display:flex;align-items:center;gap:8px">
+    <svg class="icon-svg md" viewBox="0 0 24 24" style="stroke:var(--lime);margin-right:6px"><circle cx="8" cy="8" r="6"/><path d="M18 10a6 6 0 1 1-6 6"/></svg>Comprar créditos de análisis IA
+   </h3>
+   <button type="button" onclick="closeStoreModal()" style="padding:4px 8px;font-size:16px;background:none;border:none;color:var(--mu);cursor:pointer"><svg class="icon-svg sm" viewBox="0 0 24 24" style="stroke:currentColor"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+  </div>
+  <p style="font-size:12px;color:var(--mu);margin-bottom:14px">Cada análisis instantáneo con IA utiliza 1 crédito. Incluye desglose biomecánico completo, detección de fases y exportación de vídeo en MP4.</p>
+  
+  <div class="price-card" onclick="buyCredits(1, '1.00')">
+   <div>
+    <b style="font-size:14px;color:var(--tx)">1 Análisis Instantáneo</b>
+    <span style="font-size:11px;color:var(--mu);display:block">Prueba suelta de 1 swing</span>
+   </div>
+   <div style="text-align:right">
+    <b style="font-size:18px;color:var(--ok)">1,00 €</b>
+    <span class="badge-chip" style="display:block;margin-top:2px">1€ / swing</span>
+   </div>
+  </div>
+
+  <div class="price-card" onclick="buyCredits(5, '3.99')">
+   <div>
+    <b style="font-size:14px;color:var(--tx)">Bono 5 Análisis</b>
+    <span style="font-size:11px;color:var(--mu);display:block">Para una sesión de prácticas completa</span>
+   </div>
+   <div style="text-align:right">
+    <b style="font-size:18px;color:var(--ok)">3,99 €</b>
+    <span class="badge-chip" style="display:block;margin-top:2px">0.80€ / swing · -20%</span>
+   </div>
+  </div>
+
+  <div class="price-card pop" onclick="buyCredits(10, '6.99')">
+   <div>
+    <div style="display:flex;align-items:center;gap:6px">
+     <b style="font-size:14px;color:var(--tx)">Bono 10 Análisis + HD</b>
+     <span class="badge-chip" style="background:var(--ok);color:#06120d">POPULAR</span>
+    </div>
+    <span style="font-size:11px;color:var(--mu);display:block">Análisis multi-cámara + histórico</span>
+   </div>
+   <div style="text-align:right">
+    <b style="font-size:18px;color:var(--ok)">6,99 €</b>
+    <span class="badge-chip" style="display:block;margin-top:2px">0.70€ / swing · -30%</span>
+   </div>
+  </div>
+
+  <div style="margin-top:16px;text-align:center">
+   <button onclick="closeStoreModal()" style="width:100%;padding:10px">Cerrar</button>
+  </div>
+ </div>
+</div>
+
+<!-- Pro Review Modal (50€ PGA Coach) -->
+<div id="pro-modal" class="modal-backdrop" hidden>
+ <div class="modal-card">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+   <h3 style="font-size:16px;font-weight:700;color:var(--tx);display:flex;align-items:center;gap:8px">
+    ⭐ Revisión con Profesor Titulado PGA
+   </h3>
+   <button type="button" onclick="closeProReviewModal()" style="padding:4px 8px;font-size:16px;background:none;border:none;color:var(--mu);cursor:pointer"><svg class="icon-svg sm" viewBox="0 0 24 24" style="stroke:currentColor"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+  </div>
+  
+  <div id="pro-form-wrap">
+   <div style="background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.3);border-radius:12px;padding:12px;margin-bottom:14px">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+     <span style="font-size:13px;font-weight:700;color:var(--wa)">Revisión en vídeo personalizada</span>
+     <b style="font-size:20px;color:var(--wa)">50,00 €</b>
+    </div>
+    <ul style="font-size:11px;color:#cbd5e1;margin-top:6px;padding-left:16px;line-height:1.5">
+     <li>Análisis biomecánico en vídeo con voz en off y líneas dibujadas por un pro PGA.</li>
+     <li>Diagnóstico del fallo raíz que provoca la dispersión.</li>
+     <li>2 ejercicios (drills) prácticos grabados en vídeo adaptados a tu swing.</li>
+     <li>Entrega en menos de 24 horas laborables en tu correo o WhatsApp.</li>
+    </ul>
+   </div>
+
+   <div class="row" style="margin:8px 0">
+    <label>Swing a revisar
+     <div style="padding:8px;background:#0d121b;border:1px solid var(--bd);border-radius:8px;font-size:13px;color:var(--ok)" id="pro-sw-info">Swing actual</div>
+    </label>
+    <label>Palo utilizado
+     <div style="padding:8px;background:#0d121b;border:1px solid var(--bd);border-radius:8px;font-size:13px;color:var(--tx)" id="pro-club-name">Hierro 7</div>
+    </label>
+   </div>
+
+   <div style="margin:10px 0">
+    <label style="font-size:12px;color:var(--mu);margin-bottom:4px">¿Qué fallo principal deseas corregir?
+     <select id="pro-fault" style="margin-top:4px">
+      <option value="slice">Slice / Fade descontrolado (se va a la derecha)</option>
+      <option value="hook">Hook / Pull (se va a la izquierda)</option>
+      <option value="distance">Pérdida de distancia y falta de compresión</option>
+      <option value="shank">Contacto en el talón (shank) o punta</option>
+      <option value="fat_thin">Golpes pesados (chuletas antes de bola) o filazos</option>
+      <option value="posture">Pérdida de postura / levantarme en el impacto</option>
+     </select>
+    </label>
+   </div>
+
+   <div style="margin:10px 0">
+    <label style="font-size:12px;color:var(--mu);margin-bottom:4px">Notas o sensaciones para el profesor (opcional):
+     <input type="text" id="pro-notes" placeholder="Ej: Me cuesta transferir el peso a la pierna izquierda..." style="margin-top:4px">
+    </label>
+   </div>
+
+   <div style="display:flex;gap:10px;margin-top:16px">
+    <button onclick="closeProReviewModal()" style="flex:1">Cancelar</button>
+    <button id="pro-pay-btn" class="main" style="flex:2;background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#1c1301;font-weight:700" onclick="submitProReview()">Solicitar y Pagar 50€</button>
+   </div>
+  </div>
+
+  <div id="pro-success-wrap" hidden style="text-align:center;padding:16px 8px">
+   <div style="display:flex;justify-content:center;margin-bottom:14px"><div style="width:52px;height:52px;border-radius:50%;background:rgba(210,255,40,0.15);border:1px solid var(--lime);display:flex;align-items:center;justify-content:center"><svg class="icon-svg lg" viewBox="0 0 24 24" style="stroke:#0F1412;stroke-width:2.2"><polyline points="20 6 9 17 4 12"/></svg></div></div>
+   <h4 style="font-size:17px;color:var(--ok);margin-bottom:6px">¡Solicitud recibida correctamente!</h4>
+   <p style="font-size:13px;color:var(--tx);margin-bottom:12px">Referencia: <b id="pro-order-id" style="color:var(--lead)">PGA-000000</b></p>
+   <p style="font-size:12px;color:var(--mu);line-height:1.45;margin-bottom:16px">Hemos asignado tu swing a nuestro profesor PGA titulado. Recibirás tu vídeo de análisis detallado y los ejercicios correctivos en menos de 24 horas.</p>
+   <button class="main" style="width:100%" onclick="closeProReviewModal()">Entendido</button>
+  </div>
+ </div>
+</div>
+
+<!-- Framing Guide Modal (Camera setup) -->
+<div id="guide-modal" class="modal-backdrop" hidden>
+ <div class="modal-card">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+   <h3 style="font-size:16px;font-weight:700;color:var(--tx);display:flex;align-items:center;gap:8px">
+    <svg class="icon-svg md" viewBox="0 0 24 24" style="margin-right:6px"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>Guía de Encuadre para Máxima Fiabilidad
+   </h3>
+   <button type="button" onclick="closeFramingGuideModal()" style="padding:4px 8px;font-size:16px;background:none;border:none;color:var(--mu);cursor:pointer"><svg class="icon-svg sm" viewBox="0 0 24 24" style="stroke:currentColor"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+  </div>
+  <p style="font-size:12px;color:var(--mu);margin-bottom:14px">Para que la IA y el profesor analicen tus ángulos al milímetro, coloca el móvil según la vista que vayas a grabar:</p>
+
+  <div class="guide-box" style="border-left:4px solid var(--ok)">
+   <b style="color:var(--ok);font-size:13px">1. Vista Desde Atrás (DTL / Down The Line)</b>
+   <p style="font-size:11px;color:#cbd5e1;margin-top:4px">
+    <b style="color:var(--tx)">Posición:</b> Detrás del jugador, en la prolongación de la línea de las manos o del palo hacia el objetivo.<br>
+    <b style="color:var(--warn)">Atención:</b> NO colocar la cámara delante de la red ni en ángulo diagonal de 45°.<br>
+    <b style="color:var(--tx)">Distancia y altura:</b> 3,5 a 4 metros por detrás, a la altura de las manos en el address (~1 metro del suelo).<br>
+    <b style="color:var(--lime)">Métricas clave:</b> Eje de columna, Early Extension (caderas hacia la bola), y plano del palo (Over the Top).
+   </p>
+  </div>
+
+  <div class="guide-box" style="border-left:4px solid var(--lead)">
+   <b style="color:var(--lead);font-size:13px">2. Vista De Frente (Face-On)</b>
+   <p style="font-size:11px;color:#cbd5e1;margin-top:4px">
+    <b style="color:var(--tx)">Posición:</b> Justo enfrente del esternón del jugador, formando 90° exactos con la línea del objetivo.<br>
+    <b style="color:var(--tx)">Distancia y altura:</b> 3 a 4 metros de distancia, a la altura del pecho o cintura.<br>
+    <b style="color:var(--tx)">Encuadre:</b> Asegúrate de que se vean los pies en el suelo y el arco completo del palo en el top.<br>
+    <b style="color:var(--lime)">Métricas clave:</b> Giro de hombros (90°), giro de caderas (45°), X-Factor, estabilidad de cabeza (Sway) y flexión de rodilla.
+   </p>
+  </div>
+
+  <button class="main" style="width:100%;margin-top:6px" onclick="closeFramingGuideModal()">Entendido, volver a la app</button>
+ </div>
+</div>
+
+<!-- Ball Spatial Calibration Modal -->
+<div id="calib-modal" class="modal-backdrop" hidden>
+ <div class="modal-card">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+   <h3 style="font-size:16px;font-weight:700;color:var(--tx);display:flex;align-items:center;gap:8px">
+    <svg class="icon-svg md" viewBox="0 0 24 24" style="margin-right:6px"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>Calibración Espacial de Bola y Escala
+   </h3>
+   <button type="button" onclick="closeBallCalibModal()" style="padding:4px 8px;font-size:16px;background:none;border:none;color:var(--mu);cursor:pointer"><svg class="icon-svg sm" viewBox="0 0 24 24" style="stroke:currentColor"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+  </div>
+  <p style="font-size:12px;color:var(--mu);margin-bottom:14px">
+   Para calcular la velocidad exacta en km/h y metros de vuelo, fijamos la escala píxel/metro usando el estándar reglamentario de golf:
+  </p>
+
+  <div class="guide-box" style="border-left:4px solid var(--ok);margin-bottom:14px">
+   <b style="color:var(--ok);font-size:13px">Bola Oficial Reglamentaria: 42,67 mm (1,68 pulg.)</b>
+   <p style="font-size:11px;color:#cbd5e1;margin-top:4px;line-height:1.45">
+    Al analizar, la IA busca la bola en el césped/tee en el momento del impacto. Si la bola mide ~20 píxeles, la app calcula exactamente la escala métrica real de tu cámara.
+   </p>
+  </div>
+
+  <div class="row">
+   <label>Tasa de cuadros de la grabación
+    <select id="calib-fps-select" onchange="updateCalibFps()">
+     <option value="240" selected>iPhone Cámara Lenta 240 fps (Recomendado)</option>
+     <option value="120">iPhone Cámara Lenta 120 fps</option>
+     <option value="60">Vídeo Normal 60 fps</option>
+     <option value="30">Vídeo Normal 30 fps</option>
+    </select>
+   </label>
+  </div>
+
+  <div class="row" style="margin-top:8px">
+   <label>Tipo de bola utilizada
+    <select id="calib-ball-type" onchange="calibConfig.ballType=this.value;recalcFlight()">
+     <option value="real" selected>Bola Real de Golf (Reglamentaria)</option>
+     <option value="foam">Bola de Red / Espuma (Compensar a vuelo real)</option>
+    </select>
+   </label>
+   <label>Superficie de tiro
+    <select id="calib-surface" onchange="calibConfig.surface=this.value;recalcFlight()">
+     <option value="mat" selected>Alfombrilla de Prácticas (Mat)</option>
+     <option value="grass">Césped Natural (Fairway / Tee)</option>
+    </select>
+   </label>
+  </div>
+
+  <div class="row" style="margin-top:8px">
+   <label>Altura del Tee
+    <select id="calib-tee" onchange="calibConfig.teeHeightMm=+this.value;recalcFlight()">
+     <option value="0" selected>0 mm (Al suelo - Hierros / Híbridos)</option>
+     <option value="25">25-35 mm (Tee bajo - Madera 3)</option>
+     <option value="50">45-55 mm (Tee alto - Driver)</option>
+    </select>
+   </label>
+   <label>Unidades por defecto
+    <select id="calib-units" onchange="toggleUnits(this.value)">
+     <option value="imperial" selected>Yardas & mph (Estilo Golfboy / PGA)</option>
+     <option value="metric">Metros & km/h (Métrico internacional)</option>
+    </select>
+   </label>
+  </div>
+
+  <div class="row" style="margin-top:8px">
+   <label>Altura del jugador / trípode (m)
+    <input type="number" id="calib-height-input" value="1.78" step="0.02" onchange="updateCalibHeight()">
+   </label>
+   <label>Viento simulado (km/h)
+    <input type="number" id="calib-wind-input" value="0" step="5" onchange="recalcFlight()">
+   </label>
+  </div>
+
+  <div style="display:flex;gap:10px;margin-top:16px">
+   <button onclick="closeBallCalibModal()" class="main" style="width:100%">Guardar y Aplicar</button>
+  </div>
+ </div>
+</div>
+
+
+<!-- Two Phones Recording Guide Modal -->
+<div id="two-phones-modal" class="modal-backdrop" hidden>
+ <div class="modal-card" style="max-width:480px">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+   <h3 style="font-size:16px;font-weight:700;color:var(--tx);display:flex;align-items:center;gap:8px">
+    <svg class="icon-svg md" viewBox="0 0 24 24" style="margin-right:6px"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>Grabar y Subir con 2 o 3 Móviles a la vez
+   </h3>
+   <button type="button" onclick="closeTwoPhonesHelpModal()" style="padding:4px 8px;font-size:16px;background:none;border:none;color:var(--mu);cursor:pointer"><svg class="icon-svg sm" viewBox="0 0 24 24" style="stroke:currentColor"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+  </div>
+  
+  <p style="font-size:12px;color:var(--mu);margin-bottom:14px">
+   Configuración profesional idéntica a TrackMan y Golfboy para máxima precisión:
+  </p>
+
+  <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px">
+   <div style="background:#0b111d;border:1px solid #1e293b;border-left:4px solid var(--ok);border-radius:8px;padding:10px 12px">
+    <b style="color:var(--ok);font-size:12px;display:block">1. Posición de las Cámaras (2 o 3 móviles)</b>
+    <span style="font-size:11px;color:#cbd5e1;line-height:1.45;display:block;margin-top:2px">
+     • <b>Móvil 1 (Frente):</b> A 3m enfrente de tu pecho (giro de hombros, caderas y X-Factor).<br>
+     • <b>Móvil 2 (Atrás DTL):</b> En la línea de las manos mirando al objetivo (plano de swing y cadera).<br>
+     • <b>Móvil 3 (Impacto Golfboy - Opcional):</b> En un mini-trípode a 1.5m en el suelo o alfombrilla apuntando a la bola en 45° (captura de estela estroboscópica, velocidad de salida y compresión).
+    </span>
+   </div>
+
+   <div style="background:#0b111d;border:1px solid #1e293b;border-left:4px solid var(--lead);border-radius:8px;padding:10px 12px">
+    <b style="color:var(--lead);font-size:12px;display:block">2. Enviar por AirDrop al móvil principal (2 segundos)</b>
+    <span style="font-size:11px;color:#cbd5e1;line-height:1.45;display:block;margin-top:2px">
+     En los móviles secundarios, entra a Fotos ➔ Compartir ➔ <b>AirDrop</b> hacia tu móvil principal. En 2 segundos tendrás los vídeos en el mismo carrete sin perder los 120/240 fps reales.
+    </span>
+   </div>
+
+   <div style="background:#0b111d;border:1px solid #1e293b;border-left:4px solid #c6ff00;border-radius:8px;padding:10px 12px">
+    <b style="color:#c6ff00;font-size:12px;display:block">3. Subida simultánea con 1 solo toque</b>
+    <span style="font-size:11px;color:#cbd5e1;line-height:1.45;display:block;margin-top:2px">
+     En el móvil principal abres la app web, tocas el recuadro verde superior y <b>marcas los 2 o 3 vídeos juntos</b> de tu fototeca. La IA clasifica automáticamente cada cámara y genera la telemetría Golfboy y 3D al instante.
+    </span>
+   </div>
+  </div>
+
+  <button class="main" style="width:100%" onclick="closeTwoPhonesHelpModal()">¡Perfecto, entendido!</button>
+ </div>
+</div>
+
+
+
+
 <script>
-const $=id=>document.getElementById(id)
+const $ = id => document.getElementById(id);
+const v = $('vid'), cv = $('cv'), cx = cv ? cv.getContext('2d') : null;
+let FPS = 60;
+const HEV = '⚠ El navegador no puede leer este vídeo (suele ser HEVC). En el iPhone: Ajustes → Cámara → Formatos → Más compatible; o abre la app en Safari; o convierte: ffmpeg -i entrada.mov -c:v libx264 -crf 18 salida.mp4';
+
 function syncCanvasToVideo() {
   if (!v || !cv) return;
   if (v.videoWidth && v.videoHeight) {
@@ -2525,9 +3042,8 @@ function syncCanvasToVideo() {
     }
   }
 }
-v.addEventListener('loadedmetadata', syncCanvasToVideo);
+if (v) v.addEventListener('loadedmetadata', syncCanvasToVideo);
 window.addEventListener('resize', syncCanvasToVideo);
-,v=$('vid'),cv=$('cv'),cx=cv.getContext('2d'); let FPS=60;const HEV='⚠ El navegador no puede leer este vídeo (suele ser HEVC). En el iPhone: Ajustes → Cámara → Formatos → Más compatible; o abre la app en Safari; o convierte: ffmpeg -i entrada.mov -c:v libx264 -crf 18 salida.mp4';
 let F=[],PH=null,M=[],miss=0,pose,last=null,lastWorld=null,opts={sk:1,tr:1,gd:1,gh:1,bt:1,strobe:1},SW=[],OFF=0,VIEW='dtl';
 let credits=parseInt(localStorage.getItem('swingCredits')||'3');
 const updateCreditsUI=()=>{const el=$('credit-count');if(el)el.textContent=credits;localStorage.setItem('swingCredits',credits)};
@@ -3091,9 +3607,6 @@ function clubSpec() {
  };
  return map[raw] || { len: 1.90, loft: 38.0, nm: 'Hierro 8' };
 };
- if(t==='1'||t==='D')return{len:2.3,loft:10.5,nm:'Driver'};if(/^\d+W$/.test(t))return{len:2.2,loft:15,nm:t};
- if(n>=2&&n<=9)return{len:2.05-.02*(n-2),loft:[18,21,24,27,30,34,38,42][n-2],nm:n+'I'};
- if(n>=40&&n<=64)return{len:1.85,loft:n,nm:n+'°'};return W[t]?{len:1.85,loft:W[t],nm:t}:{len:1.95,loft:33,nm:'7I'}}
 function ghostDims(){const S=sides(),f=F[PH.ad],B=F.slice(0,PH.tk+1),d=(a,b)=>med(B.map(g=>dist(g[a],g[b]))),L=S.lead,T=S.trail;
  return{tdir:Math.sign(f[L.s].x-f[T.s].x)||1,dirB:Math.sign(mid(f,15,16).x-mid(f,23,24).x)||1,P:mid(f,23,24),TL:PH.TL,shW:Math.max(...B.map(g=>dist(g[11],g[12]))),hpW:Math.max(...B.map(g=>dist(g[23],g[24]))),shF:.8*PH.TL,hpF:.55*PH.TL,
   ua:d(L.s,L.e),fa:d(L.e,L.w),ta:d(T.s,T.e),tf:d(T.e,T.w),th:d(L.h,L.k),sn:d(L.k,L.a),neck:dist(f[0],mid(f,11,12)),A:[{x:f[L.a].x,y:f[L.a].y},{x:f[T.a].x,y:f[T.a].y}]}}
@@ -3445,6 +3958,24 @@ function submitProReview(){
   btn.textContent='Solicitar y Pagar 50€';
  },1000);
 }
+
+window.openFramingGuideModal = function() {
+  const m = $('guide-modal');
+  if (m) m.hidden = false;
+};
+window.closeFramingGuideModal = function() {
+  const m = $('guide-modal');
+  if (m) m.hidden = true;
+};
+window.openTwoPhonesHelpModal = function() {
+  const m = $('two-phones-modal');
+  if (m) m.hidden = false;
+};
+window.closeTwoPhonesHelpModal = function() {
+  const m = $('two-phones-modal');
+  if (m) m.hidden = true;
+};
+
 function openFramingGuideModal(){$('guide-modal').hidden=false}
 function closeFramingGuideModal(){$('guide-modal').hidden=true}
 
@@ -4806,568 +5337,8 @@ function setViewPreset(val) {
   $('view').value = val;
 }
 
+
 </script>
-
-
-<!-- Social Authentication Modal (Apple ID / Google) -->
-<div id="auth-modal" class="modal-backdrop" hidden>
-  <div class="modal-card" style="max-width:440px">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
-      <h3 style="font-size:18px;font-weight:800;color:var(--tx);display:flex;align-items:center;gap:8px">
-        <svg class="icon-svg md" viewBox="0 0 24 24" style="stroke:var(--lime);fill:var(--lime);margin-right:6px"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Iniciar Sesión en GolfStrike AI
-      </h3>
-      <button type="button" onclick="closeAuthModal()" style="padding:4px 8px;font-size:18px;background:none;border:none;color:var(--mu);cursor:pointer"><svg class="icon-svg sm" viewBox="0 0 24 24" style="stroke:currentColor"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
-    </div>
-    
-    <p style="font-size:13px;color:var(--mu);margin-bottom:18px;line-height:1.5">
-      Inicia sesión para sincronizar tus swings en la nube, registrar tu progreso y recibir <b>+2 créditos gratuitos de bienvenida</b>.
-    </p>
-
-    <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:18px">
-      <!-- Apple ID Button -->
-      <button type="button" class="auth-apple-btn" onclick="simulateLogin('apple')">
-        <svg width="18" height="18" viewBox="0 0 170 170" fill="currentColor">
-          <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.69-3.08-7.66-7.85-11.9-14.3-5.7-8.68-10.28-18.9-13.75-30.65-3.48-11.75-5.22-22.95-5.22-33.6 0-14.7 3.59-26.68 10.77-35.95 7.18-9.27 16.48-13.98 27.9-14.13 5.37 0 10.99 1.34 16.86 4.02 5.86 2.68 9.68 4.09 11.45 4.23 2.1.13 6.13-1.39 12.09-4.55 5.96-3.17 11.41-4.66 16.36-4.48 12.63.63 22.78 5.4 30.45 14.3-10.97 6.64-16.35 15.75-16.14 27.33.2 9.07 3.73 16.74 10.6 23.01 6.87 6.27 14.92 9.87 24.16 10.8-2.22 6.53-4.99 13.56-8.32 21.09zM119.22 33.15c0-7.05 2.61-13.79 7.83-20.22 5.22-6.43 11.66-10.74 19.32-12.93.43 1.05.65 2.21.65 3.48 0 7.05-2.67 13.84-8.01 20.37-5.34 6.53-11.83 10.72-19.46 12.57-.22-1.05-.33-2.14-.33-3.27z"/>
-        </svg>
-        <span>Continuar con Apple</span>
-      </button>
-
-      <!-- Google Button -->
-      <button type="button" class="auth-google-btn" onclick="simulateLogin('google')">
-        <svg width="18" height="18" viewBox="0 0 24 24">
-          <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"/>
-          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"/>
-          <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/>
-          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/>
-        </svg>
-        <span>Continuar con Google</span>
-      </button>
-    </div>
-
-    <div style="font-size:11px;color:#64748b;text-align:center;line-height:1.4">
-      Al identificarte aceptas los Términos de Servicio y la Política de Privacidad de GolfStrike AI.
-    </div>
-  </div>
-</div>
-
-<!-- User Account Profile Menu Modal -->
-<div id="user-menu-modal" class="modal-backdrop" hidden>
-  <div class="modal-card" style="max-width:400px">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
-      <h3 style="font-size:16px;font-weight:800;color:var(--tx)">Mi Perfil de Jugador</h3>
-      <button type="button" onclick="closeUserMenuModal()" style="background:none;border:none;color:var(--mu);font-size:18px;cursor:pointer"><svg class="icon-svg sm" viewBox="0 0 24 24" style="stroke:currentColor"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
-    </div>
-
-    <div style="display:flex;align-items:center;gap:12px;background:#0c1220;border:1px solid #1a253a;border-radius:12px;padding:14px;margin-bottom:14px">
-      <div class="user-avatar-circle" id="menu-avatar-initials" style="width:42px;height:42px;font-size:16px">RT</div>
-      <div>
-        <b style="font-size:15px;color:var(--tx);display:block" id="menu-user-name">Rodrigo T.</b>
-        <span style="font-size:12px;color:var(--mu)" id="menu-user-email">golfista@icloud.com</span>
-      </div>
-    </div>
-
-    <div style="background:#070a13;border:1px solid #182338;border-radius:10px;padding:12px;margin-bottom:16px">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <span style="font-size:12px;color:var(--mu)">Créditos disponibles:</span>
-        <b style="font-size:15px;color:var(--ok)" id="menu-user-credits">3 créditos</b>
-      </div>
-      <button type="button" onclick="closeUserMenuModal();openStoreModal()" class="pill-btn credits" style="width:100%;justify-content:center;margin-top:10px">
-        + Comprar más créditos
-      </button>
-    </div>
-
-    <!-- Account Switching options -->
-    <div style="margin-bottom:12px;display:flex;flex-direction:column;gap:8px">
-      <span style="font-size:11px;color:var(--mu);font-weight:700;text-transform:uppercase">Cambiar o Vincular Cuenta</span>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-        <button type="button" class="auth-btn-quick apple" style="justify-content:center;padding:8px" onclick="simulateLogin('apple')">
-          <svg width="13" height="13" viewBox="0 0 170 170" fill="currentColor"><path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.69-3.08-7.66-7.85-11.9-14.3-5.7-8.68-10.28-18.9-13.75-30.65-3.48-11.75-5.22-22.95-5.22-33.6 0-14.7 3.59-26.68 10.77-35.95 7.18-9.27 16.48-13.98 27.9-14.13 5.37 0 10.99 1.34 16.86 4.02 5.86 2.68 9.68 4.09 11.45 4.23 2.1.13 6.13-1.39 12.09-4.55 5.96-3.17 11.41-4.66 16.36-4.48 12.63.63 22.78 5.4 30.45 14.3-10.97 6.64-16.35 15.75-16.14 27.33.2 9.07 3.73 16.74 10.6 23.01 6.87 6.27 14.92 9.87 24.16 10.8-2.22 6.53-4.99 13.56-8.32 21.09zM119.22 33.15c0-7.05 2.61-13.79 7.83-20.22 5.22-6.43 11.66-10.74 19.32-12.93.43 1.05.65 2.21.65 3.48 0 7.05-2.67 13.84-8.01 20.37-5.34 6.53-11.83 10.72-19.46 12.57-.22-1.05-.33-2.14-.33-3.27z"/></svg>
-          Apple ID
-        </button>
-        <button type="button" class="auth-btn-quick google" style="justify-content:center;padding:8px" onclick="simulateLogin('google')">
-          <svg width="13" height="13" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/></svg>
-          Google
-        </button>
-      </div>
-    </div>
-
-    <button type="button" onclick="simulateLogout()" style="width:100%;background:#181014;border:1px solid rgba(239,68,68,0.3);color:var(--ba);padding:10px;border-radius:8px;font-weight:700;cursor:pointer">
-      Cerrar Sesión
-    </button>
-  </div>
-</div>
-
-<!-- 03. Photo Strip Sequence Modal -->
-<div id="photostrip-modal" class="modal-backdrop" hidden>
-  <div class="modal-card" style="max-width:540px">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
-      <h3 style="font-size:16px;font-weight:800;color:var(--tx);display:flex;align-items:center;gap:8px">
-        <svg class="icon-svg md" viewBox="0 0 24 24" style="margin-right:6px"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18M17 3v18M3 7.5h4M3 12h4M3 16.5h4M17 7.5h4M17 12h4M17 16.5h4"/></svg>Tira de Fotogramas Clave HD
-      </h3>
-      <button type="button" onclick="closePhotoStripModal()" style="background:none;border:none;color:var(--mu);font-size:18px;cursor:pointer"><svg class="icon-svg sm" viewBox="0 0 24 24" style="stroke:currentColor"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
-    </div>
-
-    <p style="font-size:12px;color:var(--mu);margin-bottom:12px">
-      Las 4 fases maestras de tu swing congeladas en alta resolución con la línea del plano y articulaciones:
-    </p>
-
-    <div class="photostrip-grid">
-      <div class="photostrip-card">
-        <canvas id="strip-ad-cv" width="200" height="280"></canvas>
-        <span>01 · Address</span>
-      </div>
-      <div class="photostrip-card">
-        <canvas id="strip-top-cv" width="200" height="280"></canvas>
-        <span>02 · Top</span>
-      </div>
-      <div class="photostrip-card">
-        <canvas id="strip-im-cv" width="200" height="280"></canvas>
-        <span style="color:var(--lime)">03 · Impacto</span>
-      </div>
-      <div class="photostrip-card">
-        <canvas id="strip-fin-cv" width="200" height="280"></canvas>
-        <span>04 · Finish</span>
-      </div>
-    </div>
-
-    <div style="display:flex;gap:10px;margin-top:14px">
-      <button type="button" class="main" onclick="downloadPhotoStrip()" style="margin-top:0">
-        <svg class="icon-svg sm" viewBox="0 0 24 24" style="margin-right:4px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Descargar Tira de Fotos
-      </button>
-    </div>
-  </div>
-</div>
-
-<!-- 04. Pro Tour Comparison Modal -->
-<div id="pro-compare-modal" class="modal-backdrop" hidden>
-  <div class="modal-card" style="max-width:560px">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
-      <h3 style="font-size:16px;font-weight:800;color:var(--tx);display:flex;align-items:center;gap:8px">
-        <svg class="icon-svg md" viewBox="0 0 24 24" style="margin-right:6px"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 3v18"/></svg>Comparador Pro Tour
-      </h3>
-      <button type="button" onclick="closeProCompareModal()" style="background:none;border:none;color:var(--mu);font-size:18px;cursor:pointer"><svg class="icon-svg sm" viewBox="0 0 24 24" style="stroke:currentColor"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
-    </div>
-
-    <!-- Select Pro Golfer -->
-    <div style="margin-bottom:12px">
-      <span style="font-size:11px;color:var(--mu);display:block;margin-bottom:4px">SELECCIONA EL PROFESIONAL DE REFERENCIA:</span>
-      <select onchange="updateProReference(this.value)" style="background:#0b111d;border:1px solid #1e293b;color:#fff;padding:8px 12px;border-radius:8px;width:100%;font-size:13px;font-weight:700">
-        <option value="phil_mickelson" selected>⭐ Phil Mickelson (Zurdo PGA Legend)</option>
-        <option value="rory_mcilroy">⭐ Rory McIlroy (Número 1 en Driver)</option>
-        <option value="tiger_woods">⭐ Tiger Woods (Impacto Clásico)</option>
-        <option value="jon_rahm">⭐ Jon Rahm (Tempo Compacto)</option>
-      </select>
-    </div>
-
-    <!-- Side by Side Canvases -->
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
-      <div style="background:#070a13;border:1px solid var(--bd);border-radius:10px;padding:8px;text-align:center">
-        <span style="font-size:11px;color:var(--ok);font-weight:700;display:block;margin-bottom:4px">TU SWING (IMPACTO)</span>
-        <canvas id="user-compare-cv" width="220" height="260" style="width:100%;height:auto;background:#000;border-radius:6px"></canvas>
-      </div>
-      <div style="background:#070a13;border:1px solid var(--bd);border-radius:10px;padding:8px;text-align:center">
-        <span style="font-size:11px;color:var(--gold);font-weight:700;display:block;margin-bottom:4px" id="pro-compare-label">PRO: PHIL MICKELSON</span>
-        <canvas id="pro-compare-cv" width="220" height="260" style="width:100%;height:auto;background:#000;border-radius:6px"></canvas>
-      </div>
-    </div>
-
-    <div style="background:#070a13;border:1px solid #182338;border-radius:10px;padding:12px;margin-bottom:12px">
-      <b style="font-size:12px;color:#fff;display:block" id="pro-compare-metrics">Giro: 91° · Tempo: 3.0:1 (Ideal Lefty)</b>
-      <p style="font-size:11.5px;color:var(--mu);margin-top:4px;line-height:1.4" id="pro-tip-desc">
-        Phil Mickelson mantiene su brazo derecho guía extendido a 172° y una cadera compacta de 44°. Tu mecánica zurda es muy similar.
-      </p>
-    </div>
-
-    <button type="button" class="main" onclick="closeProCompareModal()" style="margin-top:0">
-      Entendido
-    </button>
-  </div>
-</div>
-
-<!-- 05. Social Share Shot Card Modal (Instagram Stories / WhatsApp) -->
-<div id="share-card-modal" class="modal-backdrop" hidden>
-  <div class="modal-card" style="max-width:440px">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
-      <h3 style="font-size:16px;font-weight:800;color:var(--tx);display:flex;align-items:center;gap:8px">
-        <svg class="icon-svg md" viewBox="0 0 24 24" style="margin-right:6px"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>Ficha para Instagram Stories
-      </h3>
-      <button type="button" onclick="closeShareShotCardModal()" style="background:none;border:none;color:var(--mu);font-size:18px;cursor:pointer"><svg class="icon-svg sm" viewBox="0 0 24 24" style="stroke:currentColor"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
-    </div>
-
-    <!-- Preview Box in 9:16 vertical story format -->
-    <div style="background:linear-gradient(180deg,#0a1222 0%,#050811 100%);border:1.5px solid #1e2e4a;border-radius:16px;padding:16px;text-align:center;margin-bottom:14px;box-shadow:0 15px 35px rgba(0,0,0,0.8)">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-        <div style="display:flex;align-items:center;gap:6px">
-          <svg class="icon-svg sm" viewBox="0 0 24 24" style="stroke:var(--lime);fill:var(--lime)"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-          <b style="font-size:14px;color:#fff">GolfStrike AI</b>
-        </div>
-        <span style="font-size:10px;color:var(--lime);background:rgba(198,255,0,0.15);padding:2px 6px;border-radius:4px;font-weight:700">MODO ZURDO · 8I</span>
-      </div>
-
-      <div style="font-size:42px;font-weight:900;color:var(--lime);font-family:monospace;margin:6px 0" id="sc-total-val">
-        168 yd
-      </div>
-
-      <canvas id="share-card-canvas" width="340" height="160" style="width:100%;height:auto;border-radius:8px;background:#000;margin:6px 0"></canvas>
-
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#060912;padding:8px;border-radius:8px;border:1px solid #141c2c;margin-top:8px">
-        <div>
-          <span style="display:block;font-size:9px;color:var(--mu);text-transform:uppercase">Smash Factor</span>
-          <b style="font-size:14px;color:var(--ok)" id="sc-smash">1.39</b>
-        </div>
-        <div>
-          <span style="display:block;font-size:9px;color:var(--mu);text-transform:uppercase">Ball Speed</span>
-          <b style="font-size:14px;color:#fff" id="sc-ball-spd">101 mph</b>
-        </div>
-        <div>
-          <span style="display:block;font-size:9px;color:var(--mu);text-transform:uppercase">Launch</span>
-          <b style="font-size:14px;color:#fff" id="sc-launch">16.8°</b>
-        </div>
-      </div>
-    </div>
-
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-      <button type="button" class="main" onclick="downloadShareCard()" style="margin-top:0">
-        <svg class="icon-svg sm" viewBox="0 0 24 24" style="margin-right:4px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Guardar Imagen
-      </button>
-      <button type="button" class="btn-action-tile demo" onclick="shareToWhatsApp()" style="margin-top:0;font-size:13px">
-        <svg class="icon-svg sm" viewBox="0 0 24 24" style="margin-right:4px"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Enviar WhatsApp
-      </button>
-    </div>
-  </div>
-</div>
-
-
-<div id="exp-modal" class="modal-backdrop" hidden>
- <div class="modal-card">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-   <h3 style="font-size:16px;font-weight:700;color:var(--tx);display:flex;align-items:center;gap:8px">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--ok)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-    Exportar vídeo analizado
-   </h3>
-   <button type="button" onclick="closeExportModal()" style="padding:4px 8px;font-size:16px;background:none;border:none;color:var(--mu);cursor:pointer"><svg class="icon-svg sm" viewBox="0 0 24 24" style="stroke:currentColor"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
-  </div>
-  <p style="font-size:12px;color:var(--mu);margin-bottom:12px">El vídeo se procesará fotograma a fotograma con todos los esqueletos, trayectoria y líneas en formato MP4 de alta calidad listo para compartir o enviar a tu profesor.</p>
-  <div class="row" style="margin:8px 0">
-   <label>Velocidad de reproducción
-    <select id="exp-spd">
-     <option value="0.25" selected>0.25x (Cámara lenta análisis - Recomendado)</option>
-     <option value="0.5">0.50x (Cámara lenta moderada)</option>
-     <option value="1.0">1.00x (Velocidad real 1x)</option>
-    </select>
-   </label>
-   <label>Resolución de salida
-    <select id="exp-res">
-     <option value="1080" selected>Full HD 1080p (Óptimo y compatible)</option>
-     <option value="orig">Original (Máxima resolución)</option>
-    </select>
-   </label>
-  </div>
-  <div style="margin:12px 0">
-   <span style="font-size:12px;color:var(--mu);display:block;margin-bottom:6px">Elementos visuales a incluir en el vídeo:</span>
-   <div class="chk-grid">
-    <label><input type="checkbox" id="exp-sk" checked> Esqueleto y articulaciones</label>
-    <label><input type="checkbox" id="exp-tr" checked> Trayectoria manos (A, T, I, F)</label>
-    <label><input type="checkbox" id="exp-gd" checked> Guías columna y caderas</label>
-    <label><input type="checkbox" id="exp-gh" checked> Swing ideal (Ghost + cara)</label>
-    <label><input type="checkbox" id="exp-hud" checked> Telemetría HUD (Fase y tempo)</label>
-    <label><input type="checkbox" id="exp-all-sw"> Exportar todos los swings</label>
-   </div>
-  </div>
-  <div id="exp-prog-wrap" hidden style="margin:14px 0;background:#0d121b;padding:12px;border-radius:10px;border:1px solid var(--bd)">
-   <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--tx);margin-bottom:4px">
-    <span id="exp-prog-lbl">Generando vídeo frame a frame...</span>
-    <span id="exp-prog-pct" style="font-weight:700;color:var(--ok)">0%</span>
-   </div>
-   <div class="pb" style="height:8px;margin-top:4px"><i id="exp-bar" style="width:0%"></i></div>
-   <small id="exp-prog-sub" style="color:var(--mu);font-size:11px;display:block;margin-top:6px">Codificando vídeo MP4 (H.264)...</small>
-  </div>
-  <div style="display:flex;gap:10px;margin-top:16px">
-   <button id="exp-cancel-btn" onclick="cancelOrCloseExport()" style="flex:1">Cancelar</button>
-   <button id="exp-go-btn" class="main" style="flex:2;padding:11px" onclick="runExport()">Generar y Descargar MP4</button>
-  </div>
- </div>
-</div>
-
-<!-- Store Modal (1€ Analysis) -->
-<div id="store-modal" class="modal-backdrop" hidden>
- <div class="modal-card">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-   <h3 style="font-size:16px;font-weight:700;color:var(--tx);display:flex;align-items:center;gap:8px">
-    <svg class="icon-svg md" viewBox="0 0 24 24" style="stroke:var(--lime);margin-right:6px"><circle cx="8" cy="8" r="6"/><path d="M18 10a6 6 0 1 1-6 6"/></svg>Comprar créditos de análisis IA
-   </h3>
-   <button type="button" onclick="closeStoreModal()" style="padding:4px 8px;font-size:16px;background:none;border:none;color:var(--mu);cursor:pointer"><svg class="icon-svg sm" viewBox="0 0 24 24" style="stroke:currentColor"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
-  </div>
-  <p style="font-size:12px;color:var(--mu);margin-bottom:14px">Cada análisis instantáneo con IA utiliza 1 crédito. Incluye desglose biomecánico completo, detección de fases y exportación de vídeo en MP4.</p>
-  
-  <div class="price-card" onclick="buyCredits(1, '1.00')">
-   <div>
-    <b style="font-size:14px;color:var(--tx)">1 Análisis Instantáneo</b>
-    <span style="font-size:11px;color:var(--mu);display:block">Prueba suelta de 1 swing</span>
-   </div>
-   <div style="text-align:right">
-    <b style="font-size:18px;color:var(--ok)">1,00 €</b>
-    <span class="badge-chip" style="display:block;margin-top:2px">1€ / swing</span>
-   </div>
-  </div>
-
-  <div class="price-card" onclick="buyCredits(5, '3.99')">
-   <div>
-    <b style="font-size:14px;color:var(--tx)">Bono 5 Análisis</b>
-    <span style="font-size:11px;color:var(--mu);display:block">Para una sesión de prácticas completa</span>
-   </div>
-   <div style="text-align:right">
-    <b style="font-size:18px;color:var(--ok)">3,99 €</b>
-    <span class="badge-chip" style="display:block;margin-top:2px">0.80€ / swing · -20%</span>
-   </div>
-  </div>
-
-  <div class="price-card pop" onclick="buyCredits(10, '6.99')">
-   <div>
-    <div style="display:flex;align-items:center;gap:6px">
-     <b style="font-size:14px;color:var(--tx)">Bono 10 Análisis + HD</b>
-     <span class="badge-chip" style="background:var(--ok);color:#06120d">POPULAR</span>
-    </div>
-    <span style="font-size:11px;color:var(--mu);display:block">Análisis multi-cámara + histórico</span>
-   </div>
-   <div style="text-align:right">
-    <b style="font-size:18px;color:var(--ok)">6,99 €</b>
-    <span class="badge-chip" style="display:block;margin-top:2px">0.70€ / swing · -30%</span>
-   </div>
-  </div>
-
-  <div style="margin-top:16px;text-align:center">
-   <button onclick="closeStoreModal()" style="width:100%;padding:10px">Cerrar</button>
-  </div>
- </div>
-</div>
-
-<!-- Pro Review Modal (50€ PGA Coach) -->
-<div id="pro-modal" class="modal-backdrop" hidden>
- <div class="modal-card">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-   <h3 style="font-size:16px;font-weight:700;color:var(--tx);display:flex;align-items:center;gap:8px">
-    ⭐ Revisión con Profesor Titulado PGA
-   </h3>
-   <button type="button" onclick="closeProReviewModal()" style="padding:4px 8px;font-size:16px;background:none;border:none;color:var(--mu);cursor:pointer"><svg class="icon-svg sm" viewBox="0 0 24 24" style="stroke:currentColor"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
-  </div>
-  
-  <div id="pro-form-wrap">
-   <div style="background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.3);border-radius:12px;padding:12px;margin-bottom:14px">
-    <div style="display:flex;justify-content:space-between;align-items:center">
-     <span style="font-size:13px;font-weight:700;color:var(--wa)">Revisión en vídeo personalizada</span>
-     <b style="font-size:20px;color:var(--wa)">50,00 €</b>
-    </div>
-    <ul style="font-size:11px;color:#cbd5e1;margin-top:6px;padding-left:16px;line-height:1.5">
-     <li>Análisis biomecánico en vídeo con voz en off y líneas dibujadas por un pro PGA.</li>
-     <li>Diagnóstico del fallo raíz que provoca la dispersión.</li>
-     <li>2 ejercicios (drills) prácticos grabados en vídeo adaptados a tu swing.</li>
-     <li>Entrega en menos de 24 horas laborables en tu correo o WhatsApp.</li>
-    </ul>
-   </div>
-
-   <div class="row" style="margin:8px 0">
-    <label>Swing a revisar
-     <div style="padding:8px;background:#0d121b;border:1px solid var(--bd);border-radius:8px;font-size:13px;color:var(--ok)" id="pro-sw-info">Swing actual</div>
-    </label>
-    <label>Palo utilizado
-     <div style="padding:8px;background:#0d121b;border:1px solid var(--bd);border-radius:8px;font-size:13px;color:var(--tx)" id="pro-club-name">Hierro 7</div>
-    </label>
-   </div>
-
-   <div style="margin:10px 0">
-    <label style="font-size:12px;color:var(--mu);margin-bottom:4px">¿Qué fallo principal deseas corregir?
-     <select id="pro-fault" style="margin-top:4px">
-      <option value="slice">Slice / Fade descontrolado (se va a la derecha)</option>
-      <option value="hook">Hook / Pull (se va a la izquierda)</option>
-      <option value="distance">Pérdida de distancia y falta de compresión</option>
-      <option value="shank">Contacto en el talón (shank) o punta</option>
-      <option value="fat_thin">Golpes pesados (chuletas antes de bola) o filazos</option>
-      <option value="posture">Pérdida de postura / levantarme en el impacto</option>
-     </select>
-    </label>
-   </div>
-
-   <div style="margin:10px 0">
-    <label style="font-size:12px;color:var(--mu);margin-bottom:4px">Notas o sensaciones para el profesor (opcional):
-     <input type="text" id="pro-notes" placeholder="Ej: Me cuesta transferir el peso a la pierna izquierda..." style="margin-top:4px">
-    </label>
-   </div>
-
-   <div style="display:flex;gap:10px;margin-top:16px">
-    <button onclick="closeProReviewModal()" style="flex:1">Cancelar</button>
-    <button id="pro-pay-btn" class="main" style="flex:2;background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#1c1301;font-weight:700" onclick="submitProReview()">Solicitar y Pagar 50€</button>
-   </div>
-  </div>
-
-  <div id="pro-success-wrap" hidden style="text-align:center;padding:16px 8px">
-   <div style="display:flex;justify-content:center;margin-bottom:14px"><div style="width:52px;height:52px;border-radius:50%;background:rgba(210,255,40,0.15);border:1px solid var(--lime);display:flex;align-items:center;justify-content:center"><svg class="icon-svg lg" viewBox="0 0 24 24" style="stroke:#0F1412;stroke-width:2.2"><polyline points="20 6 9 17 4 12"/></svg></div></div>
-   <h4 style="font-size:17px;color:var(--ok);margin-bottom:6px">¡Solicitud recibida correctamente!</h4>
-   <p style="font-size:13px;color:var(--tx);margin-bottom:12px">Referencia: <b id="pro-order-id" style="color:var(--lead)">PGA-000000</b></p>
-   <p style="font-size:12px;color:var(--mu);line-height:1.45;margin-bottom:16px">Hemos asignado tu swing a nuestro profesor PGA titulado. Recibirás tu vídeo de análisis detallado y los ejercicios correctivos en menos de 24 horas.</p>
-   <button class="main" style="width:100%" onclick="closeProReviewModal()">Entendido</button>
-  </div>
- </div>
-</div>
-
-<!-- Framing Guide Modal (Camera setup) -->
-<div id="guide-modal" class="modal-backdrop" hidden>
- <div class="modal-card">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-   <h3 style="font-size:16px;font-weight:700;color:var(--tx);display:flex;align-items:center;gap:8px">
-    <svg class="icon-svg md" viewBox="0 0 24 24" style="margin-right:6px"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>Guía de Encuadre para Máxima Fiabilidad
-   </h3>
-   <button type="button" onclick="closeFramingGuideModal()" style="padding:4px 8px;font-size:16px;background:none;border:none;color:var(--mu);cursor:pointer"><svg class="icon-svg sm" viewBox="0 0 24 24" style="stroke:currentColor"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
-  </div>
-  <p style="font-size:12px;color:var(--mu);margin-bottom:14px">Para que la IA y el profesor analicen tus ángulos al milímetro, coloca el móvil según la vista que vayas a grabar:</p>
-
-  <div class="guide-box" style="border-left:4px solid var(--ok)">
-   <b style="color:var(--ok);font-size:13px">1. Vista Desde Atrás (DTL / Down The Line)</b>
-   <p style="font-size:11px;color:#cbd5e1;margin-top:4px">
-    <b style="color:var(--tx)">Posición:</b> Detrás del jugador, en la prolongación de la línea de las manos o del palo hacia el objetivo.<br>
-    <b style="color:var(--warn)">Atención:</b> NO colocar la cámara delante de la red ni en ángulo diagonal de 45°.<br>
-    <b style="color:var(--tx)">Distancia y altura:</b> 3,5 a 4 metros por detrás, a la altura de las manos en el address (~1 metro del suelo).<br>
-    <b style="color:var(--lime)">Métricas clave:</b> Eje de columna, Early Extension (caderas hacia la bola), y plano del palo (Over the Top).
-   </p>
-  </div>
-
-  <div class="guide-box" style="border-left:4px solid var(--lead)">
-   <b style="color:var(--lead);font-size:13px">2. Vista De Frente (Face-On)</b>
-   <p style="font-size:11px;color:#cbd5e1;margin-top:4px">
-    <b style="color:var(--tx)">Posición:</b> Justo enfrente del esternón del jugador, formando 90° exactos con la línea del objetivo.<br>
-    <b style="color:var(--tx)">Distancia y altura:</b> 3 a 4 metros de distancia, a la altura del pecho o cintura.<br>
-    <b style="color:var(--tx)">Encuadre:</b> Asegúrate de que se vean los pies en el suelo y el arco completo del palo en el top.<br>
-    <b style="color:var(--lime)">Métricas clave:</b> Giro de hombros (90°), giro de caderas (45°), X-Factor, estabilidad de cabeza (Sway) y flexión de rodilla.
-   </p>
-  </div>
-
-  <button class="main" style="width:100%;margin-top:6px" onclick="closeFramingGuideModal()">Entendido, volver a la app</button>
- </div>
-</div>
-
-<!-- Ball Spatial Calibration Modal -->
-<div id="calib-modal" class="modal-backdrop" hidden>
- <div class="modal-card">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-   <h3 style="font-size:16px;font-weight:700;color:var(--tx);display:flex;align-items:center;gap:8px">
-    <svg class="icon-svg md" viewBox="0 0 24 24" style="margin-right:6px"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>Calibración Espacial de Bola y Escala
-   </h3>
-   <button type="button" onclick="closeBallCalibModal()" style="padding:4px 8px;font-size:16px;background:none;border:none;color:var(--mu);cursor:pointer"><svg class="icon-svg sm" viewBox="0 0 24 24" style="stroke:currentColor"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
-  </div>
-  <p style="font-size:12px;color:var(--mu);margin-bottom:14px">
-   Para calcular la velocidad exacta en km/h y metros de vuelo, fijamos la escala píxel/metro usando el estándar reglamentario de golf:
-  </p>
-
-  <div class="guide-box" style="border-left:4px solid var(--ok);margin-bottom:14px">
-   <b style="color:var(--ok);font-size:13px">Bola Oficial Reglamentaria: 42,67 mm (1,68 pulg.)</b>
-   <p style="font-size:11px;color:#cbd5e1;margin-top:4px;line-height:1.45">
-    Al analizar, la IA busca la bola en el césped/tee en el momento del impacto. Si la bola mide ~20 píxeles, la app calcula exactamente la escala métrica real de tu cámara.
-   </p>
-  </div>
-
-  <div class="row">
-   <label>Tasa de cuadros de la grabación
-    <select id="calib-fps-select" onchange="updateCalibFps()">
-     <option value="240" selected>iPhone Cámara Lenta 240 fps (Recomendado)</option>
-     <option value="120">iPhone Cámara Lenta 120 fps</option>
-     <option value="60">Vídeo Normal 60 fps</option>
-     <option value="30">Vídeo Normal 30 fps</option>
-    </select>
-   </label>
-  </div>
-
-  <div class="row" style="margin-top:8px">
-   <label>Tipo de bola utilizada
-    <select id="calib-ball-type" onchange="calibConfig.ballType=this.value;recalcFlight()">
-     <option value="real" selected>Bola Real de Golf (Reglamentaria)</option>
-     <option value="foam">Bola de Red / Espuma (Compensar a vuelo real)</option>
-    </select>
-   </label>
-   <label>Superficie de tiro
-    <select id="calib-surface" onchange="calibConfig.surface=this.value;recalcFlight()">
-     <option value="mat" selected>Alfombrilla de Prácticas (Mat)</option>
-     <option value="grass">Césped Natural (Fairway / Tee)</option>
-    </select>
-   </label>
-  </div>
-
-  <div class="row" style="margin-top:8px">
-   <label>Altura del Tee
-    <select id="calib-tee" onchange="calibConfig.teeHeightMm=+this.value;recalcFlight()">
-     <option value="0" selected>0 mm (Al suelo - Hierros / Híbridos)</option>
-     <option value="25">25-35 mm (Tee bajo - Madera 3)</option>
-     <option value="50">45-55 mm (Tee alto - Driver)</option>
-    </select>
-   </label>
-   <label>Unidades por defecto
-    <select id="calib-units" onchange="toggleUnits(this.value)">
-     <option value="imperial" selected>Yardas & mph (Estilo Golfboy / PGA)</option>
-     <option value="metric">Metros & km/h (Métrico internacional)</option>
-    </select>
-   </label>
-  </div>
-
-  <div class="row" style="margin-top:8px">
-   <label>Altura del jugador / trípode (m)
-    <input type="number" id="calib-height-input" value="1.78" step="0.02" onchange="updateCalibHeight()">
-   </label>
-   <label>Viento simulado (km/h)
-    <input type="number" id="calib-wind-input" value="0" step="5" onchange="recalcFlight()">
-   </label>
-  </div>
-
-  <div style="display:flex;gap:10px;margin-top:16px">
-   <button onclick="closeBallCalibModal()" class="main" style="width:100%">Guardar y Aplicar</button>
-  </div>
- </div>
-</div>
-
-
-<!-- Two Phones Recording Guide Modal -->
-<div id="two-phones-modal" class="modal-backdrop" hidden>
- <div class="modal-card" style="max-width:480px">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-   <h3 style="font-size:16px;font-weight:700;color:var(--tx);display:flex;align-items:center;gap:8px">
-    <svg class="icon-svg md" viewBox="0 0 24 24" style="margin-right:6px"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>Grabar y Subir con 2 o 3 Móviles a la vez
-   </h3>
-   <button type="button" onclick="closeTwoPhonesHelpModal()" style="padding:4px 8px;font-size:16px;background:none;border:none;color:var(--mu);cursor:pointer"><svg class="icon-svg sm" viewBox="0 0 24 24" style="stroke:currentColor"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
-  </div>
-  
-  <p style="font-size:12px;color:var(--mu);margin-bottom:14px">
-   Configuración profesional idéntica a TrackMan y Golfboy para máxima precisión:
-  </p>
-
-  <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px">
-   <div style="background:#0b111d;border:1px solid #1e293b;border-left:4px solid var(--ok);border-radius:8px;padding:10px 12px">
-    <b style="color:var(--ok);font-size:12px;display:block">1. Posición de las Cámaras (2 o 3 móviles)</b>
-    <span style="font-size:11px;color:#cbd5e1;line-height:1.45;display:block;margin-top:2px">
-     • <b>Móvil 1 (Frente):</b> A 3m enfrente de tu pecho (giro de hombros, caderas y X-Factor).<br>
-     • <b>Móvil 2 (Atrás DTL):</b> En la línea de las manos mirando al objetivo (plano de swing y cadera).<br>
-     • <b>Móvil 3 (Impacto Golfboy - Opcional):</b> En un mini-trípode a 1.5m en el suelo o alfombrilla apuntando a la bola en 45° (captura de estela estroboscópica, velocidad de salida y compresión).
-    </span>
-   </div>
-
-   <div style="background:#0b111d;border:1px solid #1e293b;border-left:4px solid var(--lead);border-radius:8px;padding:10px 12px">
-    <b style="color:var(--lead);font-size:12px;display:block">2. Enviar por AirDrop al móvil principal (2 segundos)</b>
-    <span style="font-size:11px;color:#cbd5e1;line-height:1.45;display:block;margin-top:2px">
-     En los móviles secundarios, entra a Fotos ➔ Compartir ➔ <b>AirDrop</b> hacia tu móvil principal. En 2 segundos tendrás los vídeos en el mismo carrete sin perder los 120/240 fps reales.
-    </span>
-   </div>
-
-   <div style="background:#0b111d;border:1px solid #1e293b;border-left:4px solid #c6ff00;border-radius:8px;padding:10px 12px">
-    <b style="color:#c6ff00;font-size:12px;display:block">3. Subida simultánea con 1 solo toque</b>
-    <span style="font-size:11px;color:#cbd5e1;line-height:1.45;display:block;margin-top:2px">
-     En el móvil principal abres la app web, tocas el recuadro verde superior y <b>marcas los 2 o 3 vídeos juntos</b> de tu fototeca. La IA clasifica automáticamente cada cámara y genera la telemetría Golfboy y 3D al instante.
-    </span>
-   </div>
-  </div>
-
-  <button class="main" style="width:100%" onclick="closeTwoPhonesHelpModal()">¡Perfecto, entendido!</button>
- </div>
-</div>
-
-
-
 
 
 </body>
