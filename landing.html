@@ -721,7 +721,7 @@
     <a href="landing.html" class="logo">
       <div class="logo-icon">⚡</div>
       <span class="logo-text">GolfStrike AI</span>
-      <span class="logo-badge">PRO TOUR 5.7</span>
+      <span class="logo-badge">PRO TOUR 5.8</span>
     </a>
 
     <div class="nav-links">
@@ -758,7 +758,7 @@
   <!-- Hero Section -->
   <header class="hero-section">
     <div class="pill-badge">
-      <span>🏌️</span> Radar de Golpe 3D & Biomecánica en tu Bolsillo
+      <span>🏌️</span> Radar de Golpe 3D & Biomecánica en tu Bolsillo · v5.8
     </div>
 
     <h1 class="hero-title">
@@ -766,7 +766,7 @@
     </h1>
 
     <p class="hero-subtitle">
-      GolfStrike AI convierte la cámara de tu móvil en un <b>Launch Monitor profesional a 240 fps</b>. Mide velocidad de bola, ángulo de salida, Smash Factor, estela estroboscópica y multi-cámara sincronizada sin hardware externo.
+      GolfStrike AI convierte la cámara de tu móvil en un <b>Launch Monitor profesional a 240 fps con consola de análisis de swing frame a frame</b>. Mide velocidad de bola, ángulo de salida, Smash Factor, delta de impacto en milisegundos, biomecánica con benchmarking PGA Tour y multi-cámara sincronizada sin hardware externo.
     </p>
 
     <div class="hero-cta-group">
@@ -792,6 +792,7 @@
           <button type="button" class="mockup-mode-btn active" id="btn-demo-radar" onclick="setDemoMode('radar')">🚀 Radar 3D</button>
           <button type="button" class="mockup-mode-btn" id="btn-demo-strobe" onclick="setDemoMode('strobe')">⚡ Impacto 240fps</button>
           <button type="button" class="mockup-mode-btn" id="btn-demo-biomech" onclick="setDemoMode('biomech')">🦴 Biomecánica</button>
+          <button type="button" class="mockup-mode-btn" id="btn-demo-deck" onclick="setDemoMode('deck')">🎛️ Consola Pro v5.8</button>
         </div>
       </div>
 
@@ -813,14 +814,31 @@
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid #1a253a;padding-top:12px">
             <div>
-              <span style="display:block;font-size:10.5px;color:var(--tx-muted);text-transform:uppercase">Carry Directo</span>
+              <span style="display:block;font-size:10.5px;color:var(--tx-muted);text-transform:uppercase" id="demo-metric1-lbl">Carry Directo</span>
               <b style="font-size:20px;color:#ffffff;font-family:monospace" id="demo-carry-val">141 <small style="font-size:11px;color:var(--tx-muted)">yd</small></b>
             </div>
             <div>
-              <span style="display:block;font-size:10.5px;color:var(--tx-muted);text-transform:uppercase">Altura / Apex</span>
+              <span style="display:block;font-size:10.5px;color:var(--tx-muted);text-transform:uppercase" id="demo-metric2-lbl">Altura / Apex</span>
               <b style="font-size:20px;color:#ffffff;font-family:monospace" id="demo-apex-val">62 <small style="font-size:11px;color:var(--tx-muted)">ft</small></b>
             </div>
           </div>
+        </div>
+      </div>
+
+      <!-- v5.8 Player Control Deck Telemetry Ribbon -->
+      <div class="mockup-player-deck" style="background:#070c17;border-top:1px solid #162237;padding:10px 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font-size:12px">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <span style="font-family:monospace;font-weight:800;color:#cbd5e1" id="demo-deck-frame">Frame 48 / 96 · 0.80s</span>
+          <span style="font-size:11px;font-weight:800;background:rgba(244,63,94,0.18);color:#fb7185;border:1px solid rgba(244,63,94,0.4);padding:3px 9px;border-radius:12px" id="demo-deck-impact">⚡ IMPACTO (0.00s)</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px">
+          <span id="demo-phase-addr" style="font-size:11px;font-weight:800;padding:3px 8px;border-radius:6px;background:#0d1627;border:1px solid #1e2c44;color:#94a3b8">🟢 Address</span>
+          <span id="demo-phase-top" style="font-size:11px;font-weight:800;padding:3px 8px;border-radius:6px;background:#0d1627;border:1px solid #1e2c44;color:#94a3b8">🔵 Top</span>
+          <span id="demo-phase-imp" style="font-size:11px;font-weight:800;padding:3px 8px;border-radius:6px;background:rgba(244,63,94,0.25);border:1px solid rgba(244,63,94,0.6);color:#fb7185">🔴 Impacto</span>
+          <span id="demo-phase-fin" style="font-size:11px;font-weight:800;padding:3px 8px;border-radius:6px;background:#0d1627;border:1px solid #1e2c44;color:#94a3b8">🟣 Finish</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="font-size:11px;font-weight:800;color:var(--emerald);background:rgba(0,230,164,0.12);padding:3px 8px;border-radius:6px;border:1px solid rgba(0,230,164,0.3)" id="demo-deck-tour">✓ En Rango Tour</span>
         </div>
       </div>
 
@@ -895,25 +913,25 @@
       <!-- Pillar 3 -->
       <div class="pillar-card">
         <span class="pillar-num">03</span>
-        <div class="pillar-icon" style="color:var(--lime)">🎞️</div>
-        <h3 class="pillar-title">Tira de Fotogramas Clave HD</h3>
-        <p class="pillar-text">Genera al instante una tira fotográfica de alta resolución con las 4 posiciones maestras: Address, Top, Impacto y Finish con la medición en grados de hombros, caderas y columna.</p>
+        <div class="pillar-icon" style="color:var(--lime)">🎛️</div>
+        <h3 class="pillar-title">Player Control Deck & Fases</h3>
+        <p class="pillar-text">Consola de reproducción con telemetría frame a frame, delta reactivo a impacto (⏱ -0.18s), saltos de precisión de ±1f y ±5f, y calibración de fotogramas clave en 1 tap con confirmación táctil.</p>
       </div>
 
       <!-- Pillar 4 -->
       <div class="pillar-card">
         <span class="pillar-num">04</span>
         <div class="pillar-icon" style="color:var(--gold)">🏆</div>
-        <h3 class="pillar-title">Comparador Pro Tour</h3>
-        <p class="pillar-text">Superpón tu swing lado a lado con Phil Mickelson (Zurdo), Rory McIlroy, Tiger Woods o Jon Rahm. Analiza el retraso de muñecas (lag), X-Factor y tempo en milisegundos reales.</p>
+        <h3 class="pillar-title">Benchmarking Tour & Drills</h3>
+        <p class="pillar-text">Superpón tu swing con Pros del PGA Tour (Mickelson, Rory, Rahm) y recibe validación instantánea con insignias de rango Tour (✓ En Rango, ⚠ Ajustar, ✕ Desviación) y drills guiados.</p>
       </div>
 
       <!-- Pillar 5 -->
       <div class="pillar-card">
         <span class="pillar-num">05</span>
         <div class="pillar-icon" style="color:var(--purple)">📤</div>
-        <h3 class="pillar-title">Ficha Social y Progreso</h3>
-        <p class="pillar-text">Registra tus sesiones, compara tu evolución semanal y exporta vídeos con telemetría HUD OLED listos para compartir con tu profesor o en Instagram Stories.</p>
+        <h3 class="pillar-title">Estudio Colapsable & Ficha Social</h3>
+        <p class="pillar-text">Zona de ingesta colapsable con auto-scroll a resultados, comparador lado a lado, y exportación de vídeos MP4 con telemetría HUD OLED listos para compartir con tu coach o en redes.</p>
       </div>
 
       <!-- Extra Pillar: Web App Instantánea -->
@@ -1053,6 +1071,18 @@
             <td><span class="check-ok">✓ SÍ</span></td>
           </tr>
           <tr>
+            <td><b>Consola Frame a Frame & Delta de Impacto (v5.8)</b></td>
+            <td class="highlight-col"><span class="check-ok">✓ SÍ (Micro-saltos ±1f/±5f, tiempo a impacto y calibrador)</span></td>
+            <td><span class="check-no">✕ Solo scrubbing básico</span></td>
+            <td>Solo en software PC de escritorio</td>
+          </tr>
+          <tr>
+            <td><b>Benchmarking PGA Tour & Drills de Corrección</b></td>
+            <td class="highlight-col"><span class="check-ok">✓ SÍ (Insignias de Rango Tour + drills guiados)</span></td>
+            <td><span class="check-no">✕ Sin rangos ni drills</span></td>
+            <td><span class="check-ok">✓ SÍ (Con suscripción Pro)</span></td>
+          </tr>
+          <tr>
             <td><b>Acceso Instantáneo sin Instalación</b></td>
             <td class="highlight-col"><span class="check-ok">✓ SÍ (Web App PWA ultrarrápida)</span></td>
             <td><span class="check-no">✕ Solo descarga App Store</span></td>
@@ -1145,6 +1175,10 @@
         <h4 class="faq-q">¿Cómo conecto 2 o 3 móviles a la vez?</h4>
         <p class="faq-a">Coloca un móvil de frente, otro detrás y un tercero a ras de suelo apuntando a la bola. Al terminar el golpe, pasas los vídeos al móvil principal por AirDrop en 2 segundos y seleccionas los tres a la vez en la app.</p>
       </div>
+      <div class="faq-card">
+        <h4 class="faq-q">¿Qué incluye la nueva versión Pro Tour 5.8?</h4>
+        <p class="faq-a">La v5.8 incorpora el <b>Player Control Deck</b> con telemetría frame a frame, cálculo reactivo de tiempo a impacto (±0.00s), micro-saltos de ±1f y ±5f, calibrador háptico de fases en 1 tap y tarjetas biomecánicas con insignias de rango Tour (✓ En Rango Tour, ⚠ Ajustar, ✕ Desviación) y drills guiados.</p>
+      </div>
     </div>
   </section>
 
@@ -1162,7 +1196,7 @@
     <div style="display:flex;align-items:center;gap:8px">
       <div class="logo-icon" style="width:28px;height:28px;font-size:14px">⚡</div>
       <b style="font-size:17px">GolfStrike AI</b>
-      <span style="font-size:12px;color:var(--lime);background:rgba(198,255,0,0.1);padding:2px 6px;border-radius:4px;font-weight:700">v5.7</span>
+      <span style="font-size:12px;color:var(--lime);background:rgba(198,255,0,0.1);padding:2px 6px;border-radius:4px;font-weight:700">v5.8</span>
     </div>
     <div class="footer-text">
       © 2026 GolfStrike AI · Todos los derechos reservados. Diseñado para golfistas exigentes.
@@ -1186,6 +1220,7 @@
       if (mode === 'radar') document.getElementById('btn-demo-radar').classList.add('active');
       if (mode === 'strobe') document.getElementById('btn-demo-strobe').classList.add('active');
       if (mode === 'biomech') document.getElementById('btn-demo-biomech').classList.add('active');
+      if (mode === 'deck') document.getElementById('btn-demo-deck').classList.add('active');
 
       const label = document.getElementById('demo-canvas-label');
       const tag = document.getElementById('demo-mode-tag');
@@ -1197,6 +1232,11 @@
       const bsVal = document.getElementById('demo-bs-val');
       const csVal = document.getElementById('demo-cs-val');
       const smashVal = document.getElementById('demo-smash-val');
+      const lbl1 = document.getElementById('demo-metric1-lbl');
+      const lbl2 = document.getElementById('demo-metric2-lbl');
+
+      if (lbl1) lbl1.innerText = 'Carry Directo';
+      if (lbl2) lbl2.innerText = 'Altura / Apex';
 
       if (mode === 'radar') {
         label.innerText = 'Simulación Balística 3D (Efecto Magnus)';
@@ -1231,6 +1271,19 @@
         bsVal.innerText = 'Top frame 42';
         csVal.innerText = 'Imp frame 56';
         smashVal.innerText = 'Óptimo';
+      } else if (mode === 'deck') {
+        label.innerText = 'Player Control Deck v5.8 (Telemetría & Micro-Saltos ±1f)';
+        tag.innerText = 'CALIBRACIÓN FASE PGA · LIVE';
+        totalVal.innerHTML = '0.00<small style="font-size:22px;color:var(--tx-muted);font-weight:600;margin-left:4px">s</small>';
+        carryVal.innerHTML = '48 / 96 <small style="font-size:11px;color:var(--tx-muted)">frame</small>';
+        apexVal.innerHTML = '1.0x <small style="font-size:11px;color:var(--tx-muted)">vel</small>';
+        if (lbl1) lbl1.innerText = 'Fotograma';
+        if (lbl2) lbl2.innerText = 'Velocidad';
+        launchVal.innerText = '±1f / ±5f';
+        dirVal.innerText = 'Fases Activas';
+        bsVal.innerText = 'Top 0.52s';
+        csVal.innerText = 'Fin 1.20s';
+        smashVal.innerText = 'Tour Range';
       }
     }
 
@@ -1411,6 +1464,122 @@
           [[lShoulderX, shoulderY], [rShoulderX, shoulderY], [lHipX, hipY], [rHipX, hipY], [handX, handY]].forEach(([jx, jy]) => {
             ctx.beginPath(); ctx.arc(jx, jy, 4, 0, Math.PI * 2); ctx.fill();
           });
+
+        } else if (currentDemoMode === 'deck') {
+          // High-Tech Player Control Deck Visualizer
+          ctx.fillStyle = '#060a14';
+          ctx.fillRect(0, 0, w, h);
+
+          // Timeline Bar Track
+          const tlY = h - 34;
+          ctx.fillStyle = '#0f172a';
+          ctx.fillRect(20, tlY, w - 40, 8);
+          ctx.strokeStyle = '#1e293b';
+          ctx.strokeRect(20, tlY, w - 40, 8);
+
+          // Phase keyframe markers
+          const totalF = 96;
+          const kf = [
+            { f: 12, col: '#10b981', name: 'ADDR' },
+            { f: 40, col: '#38bdf8', name: 'TOP' },
+            { f: 58, col: '#f43f5e', name: 'IMP' },
+            { f: 88, col: '#a855f7', name: 'FIN' }
+          ];
+
+          kf.forEach(k => {
+            const kx = 20 + (k.f / totalF) * (w - 40);
+            ctx.fillStyle = k.col;
+            ctx.beginPath();
+            ctx.arc(kx, tlY + 4, 4, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.font = 'bold 8.5px monospace';
+            ctx.fillText(k.name, kx - 10, tlY - 4);
+          });
+
+          // Playhead scrubber calculation
+          const scrubT = (Math.sin(animT * 1.4) + 1) / 2; // 0 to 1
+          const curFrame = Math.floor(scrubT * totalF);
+          const scrubX = 20 + (curFrame / totalF) * (w - 40);
+
+          // Scrubber head glow & pin
+          ctx.fillStyle = '#c6ff00';
+          ctx.beginPath();
+          ctx.arc(scrubX, tlY + 4, 6.5, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Delta calculation relative to impact (frame 58)
+          const impactFrame = 58;
+          const deltaSec = ((curFrame - impactFrame) / 60.0);
+
+          // Draw Golfer Skeleton at curFrame
+          const phase = scrubT;
+          const headX = w * 0.5, headY = 46;
+          const spineBaseX = w * 0.5 - (phase - 0.5) * 12, spineBaseY = 120;
+          const armAngle = -1.5 + phase * 3.0;
+          const handX = spineBaseX + Math.cos(armAngle) * 52;
+          const handY = 70 + Math.sin(armAngle) * 52;
+
+          ctx.strokeStyle = '#00e6a4';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.moveTo(headX, 70); ctx.lineTo(spineBaseX, 128); ctx.stroke();
+          ctx.strokeStyle = '#00d1ff';
+          ctx.beginPath(); ctx.moveTo(headX + 20, 70); ctx.lineTo(handX, handY); ctx.stroke();
+          ctx.fillStyle = '#f8fafc';
+          ctx.beginPath(); ctx.arc(headX, headY, 10, 0, Math.PI * 2); ctx.fill();
+
+          // Club Shaft
+          const clubHeadX = handX + Math.cos(armAngle + 0.6) * 60;
+          const clubHeadY = handY + Math.sin(armAngle + 0.6) * 60;
+          ctx.strokeStyle = '#c6ff00';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.moveTo(handX, handY); ctx.lineTo(clubHeadX, clubHeadY); ctx.stroke();
+
+          // HUD overlay box on canvas
+          ctx.fillStyle = 'rgba(8, 14, 26, 0.88)';
+          ctx.fillRect(16, 14, 185, 46);
+          ctx.strokeStyle = '#1e2c45';
+          ctx.strokeRect(16, 14, 185, 46);
+
+          ctx.fillStyle = '#cbd5e1';
+          ctx.font = 'bold 11px monospace';
+          ctx.fillText(`FRAME ${curFrame} / 96 · ${(curFrame/60).toFixed(2)}s`, 24, 30);
+
+          const isImpact = Math.abs(curFrame - impactFrame) <= 2;
+          ctx.fillStyle = isImpact ? '#fb7185' : (curFrame < impactFrame ? '#38bdf8' : '#c084fc');
+          ctx.font = 'bold 10px sans-serif';
+          const badgeText = isImpact 
+            ? '⚡ IMPACTO (0.00s)' 
+            : (deltaSec < 0 ? `⏱ ${deltaSec.toFixed(2)}s a impacto` : `⏱ +${deltaSec.toFixed(2)}s follow`);
+          ctx.fillText(badgeText, 24, 48);
+
+          // Update Mockup Ribbon elements dynamically
+          const deckFrame = document.getElementById('demo-deck-frame');
+          const deckImpact = document.getElementById('demo-deck-impact');
+          const pAddr = document.getElementById('demo-phase-addr');
+          const pTop = document.getElementById('demo-phase-top');
+          const pImp = document.getElementById('demo-phase-imp');
+          const pFin = document.getElementById('demo-phase-fin');
+
+          if (deckFrame) deckFrame.innerText = `Frame ${curFrame} / 96 · ${(curFrame/60).toFixed(2)}s`;
+          if (deckImpact) {
+            deckImpact.innerText = badgeText;
+            if (isImpact) {
+              deckImpact.style.background = 'rgba(244,63,94,0.3)';
+              deckImpact.style.color = '#fb7185';
+              deckImpact.style.borderColor = 'rgba(244,63,94,0.6)';
+            } else {
+              deckImpact.style.background = 'rgba(56,189,248,0.15)';
+              deckImpact.style.color = '#38bdf8';
+              deckImpact.style.borderColor = 'rgba(56,189,248,0.4)';
+            }
+          }
+
+          // Active phase highlight
+          [pAddr, pTop, pImp, pFin].forEach(p => { if (p) { p.style.borderColor = '#1e2c44'; p.style.boxShadow = 'none'; } });
+          if (curFrame < 26 && pAddr) { pAddr.style.borderColor = '#10b981'; pAddr.style.boxShadow = '0 0 8px rgba(16,185,129,0.5)'; }
+          else if (curFrame >= 26 && curFrame < 50 && pTop) { pTop.style.borderColor = '#38bdf8'; pTop.style.boxShadow = '0 0 8px rgba(56,189,248,0.5)'; }
+          else if (curFrame >= 50 && curFrame < 70 && pImp) { pImp.style.borderColor = '#f43f5e'; pImp.style.boxShadow = '0 0 8px rgba(244,63,94,0.5)'; }
+          else if (curFrame >= 70 && pFin) { pFin.style.borderColor = '#a855f7'; pFin.style.boxShadow = '0 0 8px rgba(168,85,247,0.5)'; }
         }
 
         animFrameId = requestAnimationFrame(renderDemo);

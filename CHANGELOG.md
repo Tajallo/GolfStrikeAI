@@ -22,6 +22,13 @@ All notable changes to this project will be documented in this file.
 - **Cabecera Optimizada y Menú Desplegable (`⋯`)**:
   - Menú de desbordamiento para móvil y escritorio que agrupa enlaces secundarios (`⭐ Revisión PGA Pro`, `🌐 Web de Presentación`, `📷 Guía de Encuadre`, `📱 Multi-Móvil Sync`).
   - Enlace directo de login social (`Entrar`) en la barra de navegación de `landing.html`.
+- **Sincronización Total de la Landing Page (`landing.html`) con v5.8.0**:
+  - Actualizados los distintivos de versión en cabecera y pie a `PRO TOUR 5.8` / `v5.8`.
+  - Incorporado al simulador interactivo del Hero el 4º modo: `🎛️ Consola Pro v5.8` con animación de línea de tiempo frame a frame, cálculo en vivo de delta a impacto y marcado visual de fotogramas clave.
+  - Integrada la cinta de telemetría del Player Control Deck en la maqueta interactiva (fases activas sincronizadas y badge de rango Tour).
+  - Actualizados los Pilares 03 (Player Control Deck & Fases), 04 (Benchmarking Tour & Drills) y 05 (Estudio Colapsable & Ficha Social).
+  - Añadidas a la tabla comparativa (`#comparativa`) las filas de análisis frame a frame con delta de impacto y benchmarking PGA Tour.
+  - Añadida sección en el FAQ con las novedades de la versión Pro Tour 5.8.
 - **Correcciones Estructurales y de Estabilidad**:
   - Eliminado el tag de cierre duplicado `</main>` en `index.html`.
   - Resueltas funciones globales no definidas (`togglePlay`, `fixPhase`, `stepFrame`, `loadDemoVideo`).
