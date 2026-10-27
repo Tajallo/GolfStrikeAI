@@ -3,13 +3,13 @@
 All notable changes to this project will be documented in this file.
 
 ## [5.9.5-beta.6] - 2026-10-27
-### Fixed & Resilient Swing Detection Engine
-- **Motor de Detección de Swings Multicapa y Soporte Slo-Mo (Cámara Lenta)**:
-  - **Nivel 1 (Estándar)**: Detección rápida de swing completo a velocidad 1x con dos picos de manos (Top y Finish).
-  - **Nivel 2 (Fallback Tolerante / Slo-Mo)**: Soporte para vídeos grabados en cámara lenta (iPhone/Android a 120/240 fps exportados a 30 fps), ampliando la ventana temporal permitida de 3.2s a 12.0s y flexibilizando los umbrales de velocidad y altura de manos para swings compactos o planos.
-  - **Nivel 3 (Fallback Clips Truncados)**: Detección adaptativa de impacto y swing en vídeos que finalizan inmediatamente tras impactar la bola (sin subida completa al Finish).
-  - **Escalado Dinámico en Cálculo de Fases (`phases`)**: Adaptación de los rangos de búsqueda de Top e Impacto en función del tiempo de bajada `D`.
-  - **Diagnóstico Claro de Error**: Reemplazo del mensaje genérico por un desglose asistido con las 3 causas y soluciones concretas.
+### Fixed & First-Class Slow-Motion (Slo-Mo) Engine
+- **Soporte Nativo de Primera Clase para Vídeos en Cámara Lenta (120/240 fps)**:
+  - **Selector Rápido de Modo de Vídeo / FPS (`#calib-fps-quick`)**: Integración directa en la cuadrícula de configuración del estudio (`studio-setup-grid`) con opciones `🎥 Slo-Mo 240 fps`, `120 fps`, `60 fps` y `30 fps` sincronizadas bidireccionalmente con el Launch Monitor.
+  - **Detección Unificada Primaria de Swings**: Búsqueda ampliada a ventanas de hasta 16.0s en el paso primario (y hasta 20.0s en fallback) con umbrales cinemáticos adaptados a la velocidad reducida de manos en cámara lenta.
+  - **Cinemática de Fases Adaptativa Proporcional (`phases`)**: Escalado temporal dinámico de la ventana de Takeaway (hasta $4.5 \times D$), búsqueda del Address y compensación de deshinge/lag (+0.12s escalado) según el tiempo de bajada real $D$.
+  - **Badge y Telemetría Dual en Reproductor (`render`)**: Muestra en tiempo real el badge `🎥 Slo-Mo 240fps (8x)` y la conversión instantánea de tiempos de vídeo a segundos reales (`2.80s (≈0.70s real)`).
+  - **Diagnóstico Claro de Error**: Desglose pedagógico en pantalla ante encuadres cortados o clips truncados sin subida al finish.
 
 ## [5.9.4-beta.5] - 2026-10-27
 ### Added & Computer Vision Ball Detection
