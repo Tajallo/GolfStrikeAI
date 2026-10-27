@@ -2,6 +2,30 @@
 
 All notable changes to this project will be documented in this file.
 
+## [5.8.0] - 2026-10-27
+### Added & UX/UI Overhaul
+- **Consola Unificada del Reproductor ("Player Control Deck")**:
+  - Telemetría en vivo sobre el scrubber con contador exacto de fotogramas y tiempo (`Frame X / Total · 0.00s`).
+  - Insignia dinámica y reactiva de tiempo a impacto: `⏱ -0.18s a impacto` (azul cian), `⚡ IMPACTO (0.00s)` (rojo/coral pulsante) y `⏱ +0.24s follow-through` (violeta).
+  - Indicadores activos en tiempo real para las 4 fases de swing (`Address`, `Top`, `Impacto`, `Finish`) que se iluminan automáticamente según el avance del vídeo o el arrastre de la barra.
+  - Controles de transporte de precisión con saltos de `±5 frames`, paso fino de `±1 frame`, botón central play/pause e incremento de velocidades de reproducción con `1.50x` y `2.00x`.
+  - Muelle de calibración manual de fases (`📍 Fijar Top aquí` y `⚡ Fijar Impacto aquí`) con notificaciones flotantes tipo toast inmediatas (`showToast`).
+- **Tarjeta de Ingesta Plegable & Auto-Scroll Inteligente**:
+  - Al completar el análisis de un swing individual o multi-cámara, la tarjeta de subida se contrae en una barra de estado estilizada (`✓ VÍDEO ACTIVO`) para evitar saturación visual.
+  - Botón `✏️ Cambiar vídeo / opciones` para alternar y reabrir el formulario de configuración cuando se desee.
+  - Desplazamiento suave automático (`smooth scroll`) hacia el visor de vídeo y telemetría de resultados.
+- **Rediseño Profesional de Fichas Biomecánicas y Diagnóstico**:
+  - Nuevas insignias de veredicto oficial estilo Tour en cada métrica: `✓ En Rango Tour`, `⚠ Ajustar`, `✕ Desviación` e `ℹ Informativo`.
+  - Chip con rango objetivo Tour (`🎯 Tour: min a max`) y caja de drills/consejos del entrenador siempre legible con icono `💡`.
+  - Alertas de diagnóstico actualizadas con iconografía clara (`🚨`, `⚠️`, `✅`).
+  - Tarjetas de sesión y comparativa estilizadas con consistencia de tempo (`±0.08`) y estado de checkpoints.
+- **Cabecera Optimizada y Menú Desplegable (`⋯`)**:
+  - Menú de desbordamiento para móvil y escritorio que agrupa enlaces secundarios (`⭐ Revisión PGA Pro`, `🌐 Web de Presentación`, `📷 Guía de Encuadre`, `📱 Multi-Móvil Sync`).
+  - Enlace directo de login social (`Entrar`) en la barra de navegación de `landing.html`.
+- **Correcciones Estructurales y de Estabilidad**:
+  - Eliminado el tag de cierre duplicado `</main>` en `index.html`.
+  - Resueltas funciones globales no definidas (`togglePlay`, `fixPhase`, `stepFrame`, `loadDemoVideo`).
+
 ## [5.7.0] - 2026-10-26
 ### Changed & UI/UX Revolution
 - **Rediseño Completo de UI/UX en App Shell Moderno (`index.html`)**:

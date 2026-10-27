@@ -30,9 +30,66 @@
   --lime: #c6ff00;
   --purple: #a855f7;
   --gold: #fbbf24;
+  --ad: #00e6a4;
+  --top: #00d1ff;
+  --im: #ef4444;
+  --fin: #a855f7;
   --radius-lg: 18px;
   --radius-md: 12px;
   --radius-sm: 8px;
+}
+
+/* Micro-animations & Motion System */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes modalScale {
+  from { opacity: 0; transform: scale(0.95) translateY(12px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 10px rgba(0, 230, 164, 0.25); }
+  50% { box-shadow: 0 0 22px rgba(0, 230, 164, 0.55); }
+}
+@keyframes impactPulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 10px rgba(239, 68, 68, 0.4); }
+  50% { transform: scale(1.03); box-shadow: 0 0 24px rgba(239, 68, 68, 0.85); }
+}
+@keyframes activePhasePulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.88; transform: scale(0.98); }
+}
+
+/* Subtle Floating Toast Notification */
+.toast-notification {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-35px);
+  background: rgba(13, 21, 38, 0.95);
+  border: 1px solid var(--ok);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 30px;
+  font-size: 12.5px;
+  font-weight: 700;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.7), 0 0 16px rgba(0,230,164,0.3);
+  z-index: 10000;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.toast-notification.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 [hidden] { display: none !important; }
@@ -154,15 +211,278 @@ h1, h2, h3, h4, .font-heading { font-family: 'Outfit', sans-serif; }
   font-weight: 800;
 }
 
+/* Header Overflow Menu & Responsive Chrome */
+.header-menu-container {
+  position: relative;
+}
+.menu-trigger-btn {
+  font-size: 15px;
+  font-weight: 900;
+  padding: 6px 11px;
+  letter-spacing: 1px;
+}
+.header-menu-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 250px;
+  background: #090e1a;
+  border: 1px solid #1e2c44;
+  border-radius: var(--radius-md);
+  box-shadow: 0 14px 35px rgba(0,0,0,0.85);
+  padding: 6px;
+  z-index: 1000;
+  animation: slideUp 0.18s ease-out;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.header-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  color: #e2e8f0;
+  text-decoration: none;
+  background: transparent;
+  border: none;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+  width: 100%;
+  transition: all 0.16s;
+}
+.header-menu-item:hover {
+  background: #131c2e;
+  color: #fff;
+}
+.header-menu-item span {
+  font-size: 16px;
+  flex-shrink: 0;
+}
+.header-menu-item div b {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+}
+.header-menu-item div small {
+  display: block;
+  font-size: 10px;
+  color: var(--mu);
+}
+.header-menu-item.highlight {
+  background: rgba(251, 191, 36, 0.08);
+  border: 1px solid rgba(251, 191, 36, 0.25);
+}
+.header-menu-item.highlight:hover {
+  background: rgba(251, 191, 36, 0.16);
+}
+@media (max-width: 580px) {
+  .desktop-only { display: none !important; }
+}
+
+/* Studio Collapsed Summary Bar */
+.studio-collapsed-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 4px 2px;
+  animation: fadeIn 0.25s ease-out;
+}
+.summary-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.summary-badge {
+  background: rgba(0, 230, 164, 0.15);
+  border: 1px solid rgba(0, 230, 164, 0.4);
+  color: var(--ok);
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 6px;
+  letter-spacing: 0.5px;
+}
+.summary-title {
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.summary-tags {
+  font-size: 11.5px;
+  color: var(--mu);
+}
+.btn-change-video {
+  background: #141c2c;
+  border: 1px solid #233148;
+  color: #f8fafc;
+  padding: 7px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn-change-video:hover {
+  background: #1c273e;
+  border-color: var(--ok);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
 /* Feature Shortcuts Bar */
+/* Feature Shortcuts Bar & Horizontal Scroll System */
+.feature-nav-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin: 6px 0 10px;
+  width: 100%;
+}
 .feature-nav-bar {
   display: flex;
-  gap: 6px;
+  gap: 8px;
   overflow-x: auto;
-  padding: 2px 0 6px;
-  scrollbar-width: none;
+  scroll-behavior: smooth;
+  padding: 4px 6px 10px;
+  width: 100%;
+  cursor: grab;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
+  user-select: none;
 }
-.feature-nav-bar::-webkit-scrollbar { display: none; }
+.feature-nav-bar.grabbing {
+  cursor: grabbing;
+}
+.feature-nav-bar::-webkit-scrollbar {
+  height: 5px;
+}
+.feature-nav-bar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 4px;
+}
+.feature-nav-bar::-webkit-scrollbar-thumb {
+  background: rgba(0, 230, 164, 0.4);
+  border-radius: 4px;
+}
+.feature-nav-bar::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 230, 164, 0.8);
+}
+.nav-scroll-btn {
+  background: #0d1527;
+  border: 1px solid rgba(0, 230, 164, 0.4);
+  color: var(--ok);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 800;
+  flex-shrink: 0;
+  transition: all 0.2s;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.5);
+  z-index: 5;
+}
+.nav-scroll-btn:hover {
+  background: var(--ok);
+  color: #04100b;
+  transform: scale(1.12);
+  box-shadow: 0 0 14px rgba(0, 230, 164, 0.7);
+}
+.nav-scroll-btn.left { margin-right: 6px; }
+.nav-scroll-btn.right { margin-left: 6px; }
+
+/* Quick Social Auth Banner & Header Buttons */
+.auth-pill-btn {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.9));
+  border: 1px solid rgba(0, 209, 255, 0.4);
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 0 10px rgba(0, 209, 255, 0.15);
+}
+.auth-pill-btn:hover {
+  border-color: var(--ok);
+  box-shadow: 0 0 15px rgba(0, 230, 164, 0.35);
+  color: #fff;
+}
+.auth-promo-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(90deg, rgba(12, 19, 35, 0.95), rgba(8, 14, 26, 0.98));
+  border: 1px solid rgba(0, 230, 164, 0.3);
+  border-left: 4px solid var(--ok);
+  border-radius: 12px;
+  padding: 8px 14px;
+  margin-bottom: 10px;
+  gap: 12px;
+  flex-wrap: wrap;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+.auth-promo-text {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #e2e8f0;
+}
+.auth-promo-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.auth-btn-quick {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .2s;
+  border: none;
+}
+.auth-btn-quick.apple {
+  background: #000;
+  color: #fff;
+  border: 1px solid #334155;
+}
+.auth-btn-quick.apple:hover {
+  background: #1e293b;
+  border-color: #94a3b8;
+  transform: translateY(-1px);
+}
+.auth-btn-quick.google {
+  background: #fff;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+}
+.auth-btn-quick.google:hover {
+  background: #f8fafc;
+  transform: translateY(-1px);
+}
+.auth-btn-quick.dismiss {
+  background: transparent;
+  color: var(--mu);
+  font-size: 14px;
+  padding: 4px 8px;
+}
+.auth-btn-quick.dismiss:hover {
+  color: #fff;
+}
 .feature-nav-btn {
   display: flex;
   align-items: center;
@@ -414,15 +734,87 @@ button.main:disabled { opacity: 0.35; cursor: not-allowed; }
   border: 1px solid rgba(0,230,164,0.4);
 }
 
-/* Modern Range Scrubber */
+/* Unified Player Control Deck */
+.player-control-deck {
+  background: #070b14;
+  border: 1px solid #162032;
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+}
+
+/* Scrubber Telemetry Header */
+.scrubber-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.telemetry-time-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #e2e8f0;
+  font-family: monospace;
+  background: #0f172a;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid #1e293b;
+}
+.telemetry-pulse {
+  color: var(--ok);
+  font-size: 9px;
+  animation: pulseGlow 1.8s infinite;
+}
+.telemetry-divider {
+  color: var(--mu);
+}
+.telemetry-impact-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 800;
+  transition: all 0.2s;
+  letter-spacing: 0.3px;
+}
+.telemetry-impact-badge.impact {
+  background: rgba(239, 68, 68, 0.2);
+  border: 1px solid var(--im);
+  color: #ff6b6b;
+  animation: impactPulse 0.8s infinite;
+}
+.telemetry-impact-badge.pre {
+  background: rgba(0, 209, 255, 0.12);
+  border: 1px solid rgba(0, 209, 255, 0.35);
+  color: var(--lead);
+}
+.telemetry-impact-badge.post {
+  background: rgba(168, 85, 247, 0.12);
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  color: #c084fc;
+}
+
+/* Tactile Range Scrubber */
+.scrubber-track-wrap {
+  width: 100%;
+}
 input[type=range] {
   -webkit-appearance: none;
   width: 100%;
   height: 8px;
-  background: #111827;
+  background: linear-gradient(90deg, #0e1726 0%, #1e293b 100%);
   border-radius: 6px;
   outline: none;
-  margin: 10px 0;
+  margin: 4px 0;
+  cursor: pointer;
 }
 input[type=range]::-webkit-slider-thumb {
   -webkit-appearance: none;
@@ -432,33 +824,74 @@ input[type=range]::-webkit-slider-thumb {
   border-radius: 50%;
   background: linear-gradient(135deg, var(--ok), var(--lead));
   cursor: pointer;
-  box-shadow: 0 0 12px rgba(0,230,164,0.6);
+  box-shadow: 0 0 14px rgba(0,230,164,0.7);
   border: 2px solid #060a12;
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+input[type=range]::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+  box-shadow: 0 0 18px rgba(0,230,164,0.9);
 }
 
-/* Phase Jump Keys Row */
+/* Phase Jump Keys */
 .phase-jump-row {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 6px;
-  margin-bottom: 8px;
 }
 .phase-btn {
-  background: #0d1320;
-  border: 1px solid #1a2538;
+  background: #0a101d;
+  border: 1px solid #1b263b;
   color: #cbd5e1;
   padding: 8px 6px;
   border-radius: 8px;
   font-size: 11.5px;
   font-weight: 800;
   cursor: pointer;
-  transition: all .18s;
-  text-align: center;
+  transition: all .2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
 }
+.phase-btn .phase-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.phase-btn.ad .phase-dot { background: var(--ad); }
+.phase-btn.top .phase-dot { background: var(--top); }
+.phase-btn.im .phase-dot { background: var(--im); }
+.phase-btn.fin .phase-dot { background: var(--fin); }
+
 .phase-btn:hover {
-  background: #18243c;
-  border-color: var(--ok);
+  background: #131c2e;
   color: #fff;
+}
+.phase-btn.ad.active {
+  background: rgba(0, 230, 164, 0.18);
+  border-color: var(--ad);
+  color: #fff;
+  box-shadow: 0 0 12px rgba(0, 230, 164, 0.4);
+}
+.phase-btn.top.active {
+  background: rgba(0, 209, 255, 0.18);
+  border-color: var(--top);
+  color: #fff;
+  box-shadow: 0 0 12px rgba(0, 209, 255, 0.4);
+}
+.phase-btn.im.active {
+  background: rgba(239, 68, 68, 0.22);
+  border-color: var(--im);
+  color: #fff;
+  box-shadow: 0 0 14px rgba(239, 68, 68, 0.5);
+}
+.phase-btn.fin.active {
+  background: rgba(168, 85, 247, 0.18);
+  border-color: var(--fin);
+  color: #fff;
+  box-shadow: 0 0 12px rgba(168, 85, 247, 0.4);
 }
 
 /* Transport Controls Row */
@@ -468,37 +901,120 @@ input[type=range]::-webkit-slider-thumb {
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
-  background: #070a13;
+  background: #080d18;
   padding: 8px 12px;
   border-radius: 10px;
-  border: 1px solid #141d2e;
+  border: 1px solid #141f32;
 }
-.transport-controls-center {
+.transport-group-left, .transport-group-right {
   display: flex;
   align-items: center;
   gap: 6px;
 }
-.btn-transport {
-  background: #141c2c;
-  border: 1px solid #223048;
+.transport-label {
+  font-size: 11px;
+  color: var(--mu);
+  font-weight: 700;
+}
+.transport-select {
+  background: #111a2a;
+  border: 1px solid #202d44;
   color: #fff;
-  padding: 7px 12px;
-  border-radius: 8px;
-  font-size: 13px;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 11.5px;
   font-weight: 700;
   cursor: pointer;
+  outline: none;
+}
+.transport-select:focus {
+  border-color: var(--ok);
+}
+.transport-controls-center {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.btn-transport {
+  background: #131c2c;
+  border: 1px solid #202e46;
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+.btn-transport:hover {
+  background: #1d2a42;
+  border-color: #3b5073;
 }
 .btn-transport.play {
-  background: var(--ok);
+  background: linear-gradient(135deg, var(--ok), #00c78d);
   color: #04100b;
   border: none;
-  width: 38px;
+  min-width: 44px;
   height: 34px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 16px;
+  font-size: 15px;
+  border-radius: 8px;
+  box-shadow: 0 0 12px rgba(0, 230, 164, 0.35);
 }
+.btn-transport.play:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 18px rgba(0, 230, 164, 0.6);
+}
+
+/* Keyframe Alignment Dock */
+.ctl-fix-dock {
+  background: #090e1a;
+  border: 1px solid #162032;
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.fix-dock-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: var(--mu);
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.fix-dock-header small {
+  color: #64748b;
+  font-size: 10px;
+}
+.fix-dock-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.btn-fix-keyframe {
+  background: #0d1524;
+  border: 1px solid #1c2a42;
+  color: #e2e8f0;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 7px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.18s;
+  text-align: center;
+}
+.btn-fix-keyframe:hover {
+  background: #17243c;
+  color: #fff;
+  border-color: var(--ok);
+}
+.btn-fix-keyframe.top:hover { border-color: var(--top); }
+.btn-fix-keyframe.im:hover { border-color: var(--im); }
 
 /* Multi-Camera Angle Switcher */
 .cam-switcher {
@@ -646,42 +1162,313 @@ input[type=range]::-webkit-slider-thumb {
   font-family: monospace;
 }
 
-/* Biomechanics Metrics Grid */
+/* Biomechanics Metrics Grid & Card Design */
 .g {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  gap: 10px;
 }
-@media (max-width: 480px) {
+@media (max-width: 520px) {
   .g { grid-template-columns: 1fr; }
 }
 .m {
-  background: #090e1a;
-  border: 1px solid var(--bd);
-  border-radius: 10px;
-  padding: 10px 12px;
-  border-left: 4px solid var(--mu);
+  background: #080d18;
+  border: 1px solid #162236;
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  position: relative;
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.35);
 }
-.m.ok { border-left-color: var(--ok); }
-.m.warn { border-left-color: var(--wa); }
-.m.bad { border-left-color: var(--ba); }
-.m b { font-size: 20px; font-weight: 800; }
-.m span { display: block; font-size: 11px; color: var(--mu); }
-.m p { font-size: 11.5px; color: #cbd5e1; margin-top: 4px; line-height: 1.35; }
+.m:hover {
+  background: #0c1424;
+  border-color: #243552;
+  transform: translateY(-1px);
+}
+.m.ok { border-left: 4px solid var(--ok); }
+.m.warn { border-left: 4px solid var(--wa); }
+.m.bad { border-left: 4px solid var(--ba); }
+.m.info { border-left: 4px solid var(--lead); }
+
+.m-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+.m-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #f1f5f9;
+  line-height: 1.3;
+}
+.m-status-pill {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 6px;
+  white-space: nowrap;
+  letter-spacing: 0.3px;
+  flex-shrink: 0;
+}
+.m-status-pill.ok {
+  background: rgba(0, 230, 164, 0.15);
+  color: var(--ok);
+  border: 1px solid rgba(0, 230, 164, 0.35);
+}
+.m-status-pill.warn {
+  background: rgba(251, 191, 36, 0.15);
+  color: var(--wa);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+}
+.m-status-pill.bad {
+  background: rgba(239, 68, 68, 0.18);
+  color: #ff6b6b;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+}
+.m-status-pill.info {
+  background: rgba(0, 209, 255, 0.12);
+  color: var(--lead);
+  border: 1px solid rgba(0, 209, 255, 0.35);
+}
+
+.m-body {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 8px;
+  margin: 2px 0;
+}
+.m-val-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+.m-val {
+  font-size: 24px;
+  font-weight: 900;
+  color: #ffffff;
+  font-family: 'Outfit', sans-serif;
+  letter-spacing: -0.5px;
+}
+.m.ok .m-val { color: #52f7c3; }
+.m.warn .m-val { color: #fde047; }
+.m.bad .m-val { color: #ff8585; }
+.m-unit {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--mu);
+}
+.m-target-chip {
+  font-size: 10.5px;
+  color: #94a3b8;
+  background: #0f172a;
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid #1e293b;
+  white-space: nowrap;
+}
+.m-target-chip b {
+  color: #e2e8f0;
+}
+.m-tip-box {
+  background: #0b111e;
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  border: 1px solid #162032;
+  margin-top: 2px;
+}
+.m-tip-icon {
+  font-size: 13px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.m-tip-text {
+  font-size: 11.5px;
+  color: #cbd5e1;
+  line-height: 1.4;
+  margin: 0;
+}
+.mh-chip {
+  background: #0e1626;
+  border: 1px solid #1c2b42;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  color: #cbd5e1;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.mh-chip.highlight {
+  border-color: rgba(0, 230, 164, 0.4);
+  color: var(--ok);
+}
 
 /* Diagnostic Alert Cards */
 .dg {
   padding: 12px 14px;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   background: #090e1a;
   border: 1px solid var(--bd);
   font-size: 13px;
   line-height: 1.5;
   margin-bottom: 8px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  animation: slideUp 0.2s ease-out;
 }
-.dg.bad { border-color: var(--ba); background: rgba(239,68,68,0.06); }
-.dg.warn { border-color: var(--wa); background: rgba(251,191,36,0.06); }
-.dg.ok { border-color: var(--ok); background: rgba(0,230,164,0.06); }
+.dg-icon {
+  font-size: 18px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.dg-text {
+  flex: 1;
+}
+.dg.bad { border-color: rgba(239,68,68,0.5); background: rgba(239,68,68,0.08); color: #fecaca; }
+.dg.warn { border-color: rgba(251,191,36,0.5); background: rgba(251,191,36,0.08); color: #fef08a; }
+.dg.ok { border-color: rgba(0,230,164,0.5); background: rgba(0,230,164,0.08); color: #d1fae5; }
+
+/* Session Comparison Swings & History Lists */
+.h {
+  background: #090e1a;
+  border: 1px solid #162030;
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: #cbd5e1;
+  transition: all 0.16s;
+}
+.h:hover {
+  background: #0e1526;
+  border-color: #243550;
+}
+.session-swing-item {
+  background: #080d18;
+  border: 1px solid #162032;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 7px;
+  cursor: pointer;
+  transition: all 0.18s;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.session-swing-item:hover {
+  background: #111a2c;
+  border-color: #2a3c5a;
+  transform: translateY(-1px);
+}
+.session-swing-item.active {
+  border-color: var(--ok);
+  background: rgba(0, 230, 164, 0.08);
+  box-shadow: 0 0 12px rgba(0, 230, 164, 0.2);
+}
+.swing-item-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.swing-num {
+  font-weight: 800;
+  color: #fff;
+  font-size: 13px;
+}
+.swing-time {
+  color: var(--mu);
+  font-size: 11px;
+}
+.swing-tempo {
+  font-size: 12px;
+  color: #cbd5e1;
+}
+.swing-tempo b {
+  color: var(--ok);
+}
+.swing-score {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 5px;
+}
+.swing-score.perfect { background: rgba(0,230,164,0.2); color: var(--ok); }
+.swing-score.good { background: rgba(0,209,255,0.2); color: var(--lead); }
+.swing-score.warn { background: rgba(251,191,36,0.2); color: var(--wa); }
+
+.swing-item-sub {
+  font-size: 11px;
+  color: var(--mu);
+}
+.session-tempo-summary {
+  background: #060a12;
+  border: 1px solid #162032;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 12px;
+  color: #cbd5e1;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.history-item-card {
+  background: #080d18;
+  border: 1px solid #162032;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.hist-card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #fff;
+}
+.hist-club-badge, .hist-view-badge {
+  background: #131c2d;
+  border: 1px solid #1f2c42;
+  color: var(--ok);
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+.hist-card-body {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: var(--mu);
+}
+.hist-card-body b {
+  color: #fff;
+}
+.history-empty-card {
+  background: #080d18;
+  border: 1px dashed #1e293b;
+  border-radius: 8px;
+  padding: 16px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--mu);
+}
 
 /* Modals System */
 .modal-backdrop {
@@ -764,9 +1551,12 @@ input[type=range]::-webkit-slider-thumb {
 
       <!-- Auth Profile Slot -->
       <div id="auth-header-slot">
-        <button type="button" id="login-open-btn" class="pill-btn" onclick="openAuthModal()">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-          Entrar
+        <button type="button" id="login-open-btn" class="pill-btn auth-pill-btn" onclick="openAuthModal()" title="Iniciar sesión con Apple ID o Google">
+          <span style="display:inline-flex;align-items:center;gap:5px">
+            <svg width="13" height="13" viewBox="0 0 170 170" fill="currentColor"><path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.69-3.08-7.66-7.85-11.9-14.3-5.7-8.68-10.28-18.9-13.75-30.65-3.48-11.75-5.22-22.95-5.22-33.6 0-14.7 3.59-26.68 10.77-35.95 7.18-9.27 16.48-13.98 27.9-14.13 5.37 0 10.99 1.34 16.86 4.02 5.86 2.68 9.68 4.09 11.45 4.23 2.1.13 6.13-1.39 12.09-4.55 5.96-3.17 11.41-4.66 16.36-4.48 12.63.63 22.78 5.4 30.45 14.3-10.97 6.64-16.35 15.75-16.14 27.33.2 9.07 3.73 16.74 10.6 23.01 6.87 6.27 14.92 9.87 24.16 10.8-2.22 6.53-4.99 13.56-8.32 21.09zM119.22 33.15c0-7.05 2.61-13.79 7.83-20.22 5.22-6.43 11.66-10.74 19.32-12.93.43 1.05.65 2.21.65 3.48 0 7.05-2.67 13.84-8.01 20.37-5.34 6.53-11.83 10.72-19.46 12.57-.22-1.05-.33-2.14-.33-3.27z"/></svg>
+            <svg width="13" height="13" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/></svg>
+          </span>
+          <span>Entrar (Apple / Google)</span>
         </button>
         <div id="user-profile-badge" hidden onclick="openUserMenuModal()" class="user-badge-btn">
           <div class="user-avatar-circle" id="user-avatar-initials">RT</div>
@@ -774,40 +1564,110 @@ input[type=range]::-webkit-slider-thumb {
         </div>
       </div>
 
-      <!-- Landing Web -->
-      <a href="landing.html" class="pill-btn" title="Ir a la web de presentación">
-        🌐 Web
-      </a>
-      <!-- Pro Review -->
-      <button type="button" class="pill-btn pro" onclick="openProReviewModal()">
+      <!-- Landing Web (hidden in menu) & Pro Review (desktop only) -->
+      <button type="button" class="pill-btn pro desktop-only" onclick="openProReviewModal()" title="Solicitar análisis PGA Pro">
         PGA Pro (50€)
       </button>
+
+      <!-- Quick Actions Overflow Menu -->
+      <div class="header-menu-container">
+        <button type="button" class="pill-btn menu-trigger-btn" id="header-menu-btn" onclick="toggleHeaderMenu()" title="Más opciones">
+          <span>⋯</span>
+        </button>
+        <div class="header-menu-dropdown" id="header-menu-dropdown" hidden>
+          <a href="landing.html" class="header-menu-item">
+            <span>🌐</span>
+            <div>
+              <b>Web de Presentación</b>
+              <small>Ver landing comercial y características</small>
+            </div>
+          </a>
+          <button type="button" class="header-menu-item highlight" onclick="toggleHeaderMenu();openProReviewModal()">
+            <span>⭐</span>
+            <div>
+              <b>Revisión PGA Pro (50€)</b>
+              <small>Análisis personalizado por entrenador PGA</small>
+            </div>
+          </button>
+          <button type="button" class="header-menu-item" onclick="toggleHeaderMenu();openFramingGuideModal()">
+            <span>📷</span>
+            <div>
+              <b>Guía de Encuadre</b>
+              <small>Ángulos DTL vs Frente y distancias</small>
+            </div>
+          </button>
+          <button type="button" class="header-menu-item" onclick="toggleHeaderMenu();openTwoPhonesHelpModal()">
+            <span>📱</span>
+            <div>
+              <b>Multi-Móvil Sync</b>
+              <small>Cómo sincronizar 2 o 3 teléfonos</small>
+            </div>
+          </button>
+        </div>
+      </div>
     </div>
   </header>
 
-  <!-- The 5 Pillars Quick Navigation -->
-  <div class="feature-nav-bar">
-    <button type="button" class="feature-nav-btn" onclick="openPillarModal(1)">
-      <span>🟢</span> 01. Auto-Record
-    </button>
-    <button type="button" class="feature-nav-btn" onclick="openBallCalibModal()">
-      <span>⚙️</span> 02. Calibración 240fps
-    </button>
-    <button type="button" class="feature-nav-btn" onclick="openPhotoStripModal()">
-      <span>🎞️</span> 03. Tira de Fotos
-    </button>
-    <button type="button" class="feature-nav-btn" onclick="openProCompareModal()">
-      <span>🏆</span> 04. Comparar con Pros
-    </button>
-    <button type="button" class="feature-nav-btn" onclick="openShareShotCardModal()">
-      <span>📤</span> 05. Compartir Ficha
-    </button>
+  <!-- Cloud Sync & Social Auth Promo Strip -->
+  <div id="auth-promo-strip" class="auth-promo-strip">
+    <div class="auth-promo-text">
+      <span style="font-size:16px">☁️</span>
+      <span><b>Sincroniza tus swings en la nube:</b> Inicia sesión con Apple ID o Google (+2 créditos gratis):</span>
+    </div>
+    <div class="auth-promo-actions">
+      <button type="button" class="auth-btn-quick apple" onclick="simulateLogin('apple')">
+        <svg width="13" height="13" viewBox="0 0 170 170" fill="currentColor"><path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.69-3.08-7.66-7.85-11.9-14.3-5.7-8.68-10.28-18.9-13.75-30.65-3.48-11.75-5.22-22.95-5.22-33.6 0-14.7 3.59-26.68 10.77-35.95 7.18-9.27 16.48-13.98 27.9-14.13 5.37 0 10.99 1.34 16.86 4.02 5.86 2.68 9.68 4.09 11.45 4.23 2.1.13 6.13-1.39 12.09-4.55 5.96-3.17 11.41-4.66 16.36-4.48 12.63.63 22.78 5.4 30.45 14.3-10.97 6.64-16.35 15.75-16.14 27.33.2 9.07 3.73 16.74 10.6 23.01 6.87 6.27 14.92 9.87 24.16 10.8-2.22 6.53-4.99 13.56-8.32 21.09zM119.22 33.15c0-7.05 2.61-13.79 7.83-20.22 5.22-6.43 11.66-10.74 19.32-12.93.43 1.05.65 2.21.65 3.48 0 7.05-2.67 13.84-8.01 20.37-5.34 6.53-11.83 10.72-19.46 12.57-.22-1.05-.33-2.14-.33-3.27z"/></svg>
+        <span>Apple ID</span>
+      </button>
+      <button type="button" class="auth-btn-quick google" onclick="simulateLogin('google')">
+        <svg width="13" height="13" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/></svg>
+        <span>Google</span>
+      </button>
+      <button type="button" class="auth-btn-quick dismiss" onclick="document.getElementById('auth-promo-strip').style.display='none'" title="Ocultar aviso">✕</button>
+    </div>
+  </div>
+
+  <!-- The 5 Pillars Quick Navigation with Scroll Buttons -->
+  <div class="feature-nav-wrapper">
+    <button type="button" class="nav-scroll-btn left" id="nav-scroll-left" onclick="scrollFeatureNav(-220)" aria-label="Desplazar a la izquierda" title="Desplazar opciones anteriores">‹</button>
+    <div class="feature-nav-bar" id="feature-nav-bar">
+      <button type="button" class="feature-nav-btn" onclick="openPillarModal(1)">
+        <span>🟢</span> 01. Auto-Record
+      </button>
+      <button type="button" class="feature-nav-btn" onclick="openBallCalibModal()">
+        <span>⚙️</span> 02. Calibración 240fps
+      </button>
+      <button type="button" class="feature-nav-btn" onclick="openPhotoStripModal()">
+        <span>🎞️</span> 03. Tira de Fotos
+      </button>
+      <button type="button" class="feature-nav-btn" onclick="openProCompareModal()">
+        <span>🏆</span> 04. Comparar con Pros
+      </button>
+      <button type="button" class="feature-nav-btn" onclick="openShareShotCardModal()">
+        <span>📤</span> 05. Compartir Ficha
+      </button>
+    </div>
+    <button type="button" class="nav-scroll-btn right" id="nav-scroll-right" onclick="scrollFeatureNav(220)" aria-label="Desplazar a la derecha" title="Ver más opciones a la derecha">›</button>
   </div>
 
   <!-- Ingestion Studio Card -->
   <section class="card" id="studio-ingest-card">
-    <!-- Setup Controls (Mano, Cámara, Palo) -->
-    <div class="studio-setup-grid">
+    <!-- Collapsed summary banner (shown when results active) -->
+    <div id="studio-collapsed-summary" class="studio-collapsed-summary" hidden>
+      <div class="summary-left">
+        <span class="summary-badge">✓ VÍDEO ACTIVO</span>
+        <b id="summary-video-name" class="summary-title">Vídeo cargado</b>
+        <span id="summary-setup-tags" class="summary-tags">🏌️ Zurdo · Palo: 8I</span>
+      </div>
+      <button type="button" class="btn-change-video" onclick="toggleStudioCollapse()" title="Volver a seleccionar vídeo o ajustar configuración">
+        ✏️ Cambiar vídeo / opciones
+      </button>
+    </div>
+
+    <!-- Full Setup & Ingest Body -->
+    <div id="studio-full-body">
+      <!-- Setup Controls (Mano, Cámara, Palo) -->
+      <div class="studio-setup-grid">
       <!-- Handedness Switch (Zurdo default) -->
       <div>
         <span style="font-size:11px;color:var(--mu);display:block;margin-bottom:4px;font-weight:600">MANO DEL JUGADOR</span>
@@ -938,6 +1798,7 @@ input[type=range]::-webkit-slider-thumb {
     <!-- Status & Progress -->
     <div class="pb"><i id="bar"></i></div>
     <p id="st"></p>
+    </div><!-- /#studio-full-body -->
   </section>
 
   <!-- Player & Analysis Viewport (Shown when ready/analyzing) -->
@@ -967,45 +1828,89 @@ input[type=range]::-webkit-slider-thumb {
       </div>
     </div>
 
-    <!-- Tactile Timeline Scrubber -->
-    <input id="sc" type="range" min="0" max="0" value="0">
-
-    <!-- Phase Jump Buttons -->
-    <div class="phase-jump-row" id="ctl" hidden>
-      <button type="button" class="phase-btn" onclick="jump('ad')">🟢 Address</button>
-      <button type="button" class="phase-btn" onclick="jump('top')">🔵 Top</button>
-      <button type="button" class="phase-btn" onclick="jump('im')">🔴 Impacto</button>
-      <button type="button" class="phase-btn" onclick="jump('fin')">🟣 Finish</button>
-    </div>
-
-    <!-- Transport Controls Bar -->
-    <div class="transport-row" id="ctl2" hidden>
-      <div style="display:flex;align-items:center;gap:6px">
-        <span style="font-size:11px;color:var(--mu)">Swing:</span>
-        <select id="sw" onchange="pick(+this.value)" style="background:#131c2b;border:1px solid #233148;color:#fff;border-radius:6px;padding:4px 8px;font-size:11.5px;font-weight:700"></select>
+    <!-- Unified Player Control Deck -->
+    <div class="player-control-deck" id="player-control-deck">
+      <!-- Live Telemetry Scrubber Bar -->
+      <div class="scrubber-header-row">
+        <div class="telemetry-time-badge" id="telemetry-time-badge">
+          <span class="telemetry-pulse">●</span>
+          <span id="player-frame-label">Frame 0 / 0</span>
+          <span class="telemetry-divider">·</span>
+          <span id="player-time-label">0.00s</span>
+        </div>
+        <div class="telemetry-impact-badge pre" id="telemetry-impact-badge">
+          <span id="impact-delta-label">⏱ 0.00s</span>
+        </div>
       </div>
 
-      <div class="transport-controls-center">
-        <button type="button" class="btn-transport" onclick="step(-1)">◀</button>
-        <button type="button" class="btn-transport play" id="pl" onclick="togglePlay()">▶</button>
-        <button type="button" class="btn-transport" onclick="step(1)">▶</button>
+      <!-- Tactile Timeline Scrubber -->
+      <div class="scrubber-track-wrap">
+        <input id="sc" type="range" min="0" max="0" value="0">
       </div>
 
-      <div style="display:flex;align-items:center;gap:6px">
-        <span style="font-size:11px;color:var(--mu)">Vel:</span>
-        <select id="spd" onchange="v.playbackRate=+this.value" style="background:#131c2b;border:1px solid #233148;color:#fff;border-radius:6px;padding:4px 8px;font-size:11.5px;font-weight:700">
-          <option value="0.1">0.10x</option>
-          <option value="0.25" selected>0.25x</option>
-          <option value="0.5">0.50x</option>
-          <option value="1">1.00x</option>
-        </select>
+      <!-- Phase Jump Keys -->
+      <div class="phase-jump-row" id="ctl" hidden>
+        <button type="button" class="phase-btn ad" id="btn-phase-ad" onclick="jump('ad')" title="Saltar a Posición Inicial">
+          <span class="phase-dot"></span>
+          <span>Address</span>
+        </button>
+        <button type="button" class="phase-btn top" id="btn-phase-top" onclick="jump('top')" title="Saltar a Cima del Backswing">
+          <span class="phase-dot"></span>
+          <span>Top</span>
+        </button>
+        <button type="button" class="phase-btn im" id="btn-phase-im" onclick="jump('im')" title="Saltar a Impacto con la Bola">
+          <span class="phase-dot"></span>
+          <span>Impacto</span>
+        </button>
+        <button type="button" class="phase-btn fin" id="btn-phase-fin" onclick="jump('fin')" title="Saltar a Posición Final">
+          <span class="phase-dot"></span>
+          <span>Finish</span>
+        </button>
       </div>
-    </div>
 
-    <!-- Manual Fix Keyframe Overrides -->
-    <div style="display:flex;gap:8px;margin-top:8px" id="ctl-fix">
-      <button type="button" onclick="fixPhase('top')" style="flex:1;background:#0d1422;border:1px solid #1a253a;color:var(--mu);font-size:11px;padding:6px;border-radius:8px">Fijar Top aquí</button>
-      <button type="button" onclick="fixPhase('im')" style="flex:1;background:#0d1422;border:1px solid #1a253a;color:var(--mu);font-size:11px;padding:6px;border-radius:8px">Fijar Impacto aquí</button>
+      <!-- Transport Controls Bar -->
+      <div class="transport-row" id="ctl2" hidden>
+        <div class="transport-group-left">
+          <span class="transport-label">Swing:</span>
+          <select id="sw" onchange="pick(+this.value)" class="transport-select"></select>
+        </div>
+
+        <div class="transport-controls-center">
+          <button type="button" class="btn-transport" onclick="step(-5)" title="Retroceder 5 frames">◀◀</button>
+          <button type="button" class="btn-transport" onclick="step(-1)" title="Paso anterior (1 frame)">◀ 1f</button>
+          <button type="button" class="btn-transport play" id="pl" onclick="togglePlay()" title="Reproducir / Pausar">▶</button>
+          <button type="button" class="btn-transport" onclick="step(1)" title="Paso siguiente (1 frame)">1f ▶</button>
+          <button type="button" class="btn-transport" onclick="step(5)" title="Avanzar 5 frames">▶▶</button>
+        </div>
+
+        <div class="transport-group-right">
+          <span class="transport-label">Vel:</span>
+          <select id="spd" onchange="v.playbackRate=+this.value" class="transport-select">
+            <option value="0.1">0.10x</option>
+            <option value="0.25" selected>0.25x</option>
+            <option value="0.5">0.50x</option>
+            <option value="1">1.00x</option>
+            <option value="1.5">1.50x</option>
+            <option value="2">2.00x</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Manual Keyframe Calibration Dock -->
+      <div class="ctl-fix-dock" id="ctl-fix">
+        <div class="fix-dock-header">
+          <span>🎯 Calibración de Puntos Clave:</span>
+          <small>Pausa en el frame deseado y fija la fase</small>
+        </div>
+        <div class="fix-dock-actions">
+          <button type="button" class="btn-fix-keyframe top" onclick="fixPhase('top')" title="Establecer el frame actual como la cima del backswing">
+            <span>📍 Fijar Top aquí</span>
+          </button>
+          <button type="button" class="btn-fix-keyframe im" onclick="fixPhase('im')" title="Establecer el frame actual como el impacto">
+            <span>⚡ Fijar Impacto aquí</span>
+          </button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1193,8 +2098,6 @@ input[type=range]::-webkit-slider-thumb {
   </section>
 </main>
 
-</main>
-
 <script>
 const $=id=>document.getElementById(id),v=$('vid'),cv=$('cv'),cx=cv.getContext('2d'); let FPS=60;const HEV='⚠ El navegador no puede leer este vídeo (suele ser HEVC). En el iPhone: Ajustes → Cámara → Formatos → Más compatible; o abre la app en Safari; o convierte: ffmpeg -i entrada.mov -c:v libx264 -crf 18 salida.mp4';
 let F=[],PH=null,M=[],miss=0,pose,last=null,lastWorld=null,opts={sk:1,tr:1,gd:1,gh:1,bt:1,strobe:1},SW=[],OFF=0,VIEW='dtl';
@@ -1245,6 +2148,63 @@ async function grab(t0,t1){
  const first=raw.find(Boolean);return first?smooth(raw.map(p=>p||first)):null;
 }
 
+/* Studio Card Collapse, Header Dropdown & Toast Notification Helpers */
+function collapseStudioCard(collapse) {
+  const card = $('studio-ingest-card');
+  const summary = $('studio-collapsed-summary');
+  const fullBody = $('studio-full-body');
+  if (!card || !summary || !fullBody) return;
+
+  if (collapse) {
+    summary.hidden = false;
+    fullBody.hidden = true;
+    card.classList.add('collapsed');
+    const vidName = (typeof multiFiles !== 'undefined' && multiFiles.face ? multiFiles.face.name : (typeof multiFiles !== 'undefined' && multiFiles.dtl ? multiFiles.dtl.name : ($('file')?.files[0]?.name || 'Vídeo analizado')));
+    const summaryNameEl = $('summary-video-name');
+    const summaryTagsEl = $('summary-setup-tags');
+    if (summaryNameEl) summaryNameEl.textContent = vidName;
+    if (summaryTagsEl) summaryTagsEl.textContent = `${lefty() ? '🏌️ Zurdo' : '🏌️‍♂️ Diestro'} · Palo: ${$('club').value || '7'} · ${view().toUpperCase()}`;
+  } else {
+    summary.hidden = true;
+    fullBody.hidden = false;
+    card.classList.remove('collapsed');
+  }
+}
+
+function toggleStudioCollapse() {
+  const fullBody = $('studio-full-body');
+  if (fullBody) collapseStudioCard(!fullBody.hidden);
+}
+
+function toggleHeaderMenu() {
+  const dd = $('header-menu-dropdown');
+  if (dd) dd.hidden = !dd.hidden;
+}
+
+window.addEventListener('click', e => {
+  const dd = $('header-menu-dropdown');
+  const btn = $('header-menu-btn');
+  if (dd && !dd.hidden && !dd.contains(e.target) && !btn?.contains(e.target)) {
+    dd.hidden = true;
+  }
+});
+
+function showToast(msg) {
+  let toast = $('app-toast');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.id = 'app-toast';
+    toast.className = 'toast-notification';
+    document.body.appendChild(toast);
+  }
+  toast.innerHTML = msg;
+  toast.classList.add('show');
+  clearTimeout(toast._timer);
+  toast._timer = setTimeout(() => {
+    toast.classList.remove('show');
+  }, 2500);
+}
+
 async function analyze(){
  if(credits<=0){openStoreModal();$('st').textContent='⚠️ Sin créditos disponibles. Adquiere créditos para analizar nuevos swings.';return}
  await analyzeInternal(true);
@@ -1277,16 +2237,41 @@ async function analyzeInternal(deductCredit=true){
    const f=await grab(t0,t1);if(!f)continue;if(!vset&&$('view').value==='auto'){VIEW=autoView(f);vset=1}F=f;PH=phases(Math.round((tp-t0)*FPS),Math.round(Math.max(.2,.6*D)*FPS));if(!PH)continue;PH.slow=D>.6;PH.view=view();PH.G=ghostDims();OFF=t0;M=metrics();const curLM=computeLaunchMonitor(F,PH);PH.LM=curLM;SW.push({F,PH,M,LM:curLM,off:t0,miss})}
   if(!SW.length)throw Error('No pude medir ningún swing completo.');
   $('sw').innerHTML=SW.map((_,i)=>`<option value="${i}">Swing ${i+1}</option>`).join('');
-  $('bar').style.width='100%';$('ctl').hidden=$('ctl2').hidden=$('ctl-export').hidden=$('ph').hidden=false;$('out').hidden=false;pick(0);DATA[view()]=SW.slice();renderDual();
+  $('bar').style.width='100%';$('ctl').hidden=$('ctl2').hidden=$('ctl-export').hidden=$('ph').hidden=false;$('out').hidden=false;
+  collapseStudioCard(true);
+  pick(0);DATA[view()]=SW.slice();renderDual();
   if(deductCredit&&credits>0){credits--;updateCreditsUI()}
   $('st').textContent=`${SW.length} swing(s) medidos a ${FPS} fps (vídeo ≈${Math.round(src)} fps). Revisa las fases y corrige Top/Impacto si hace falta.`;
+  setTimeout(()=>{
+    const target = $('res');
+    if (target) target.scrollIntoView({behavior:'smooth', block:'start'});
+  }, 150);
  }catch(e){$('st').textContent='Error: '+e.message}
  $('go').disabled=false;
 }
 function pick(i){const s=SW[i];F=s.F;PH=s.PH;M=s.M;LM=s.LM;OFF=s.off;miss=s.miss;$('sw').value=i;$('sc').max=F.length-1;render();renderLaunchMonitor();renderCmp();jump('im')}
 function renderCmp(){const c=+$('sw').value,tv=s=>(s.M.find(x=>x.id==='tempo')||{val:0}).val,tm=SW.reduce((a,s)=>a+tv(s),0)/SW.length;
  $('cmp').innerHTML=SW.map((s,i)=>{const ok=s.M.filter(x=>x.st==='ok').length,t=s.M.filter(x=>x.st!=='info').length,b=s.M.filter(x=>x.st==='bad').map(x=>x.l.split(' (')[0]).slice(0,2).join(', ');
-  return`<div class="h" style="cursor:pointer;${i===c?'color:var(--ok)':''}" onclick="pick(${i})">Swing ${i+1} · ${(s.off+s.PH.im/FPS).toFixed(0)}s · tempo ${tv(s).toFixed(2)}:1 · ${ok}/${t} OK · ${b||'sin alertas'}</div>`}).join('')+`<div class="h">Tempo medio ${tm.toFixed(2)}:1 · variación ±${Math.sqrt(SW.reduce((a,s)=>a+(tv(s)-tm)**2,0)/SW.length).toFixed(2)} (menor = más repetible)</div>`}
+  const isSelected = i === c;
+  return `
+    <div class="session-swing-item ${isSelected?'active':''}" onclick="pick(${i})">
+      <div class="swing-item-main">
+        <span class="swing-num">Swing #${i+1}</span>
+        <span class="swing-time">⏱ ${(s.off+s.PH.im/FPS).toFixed(1)}s</span>
+        <span class="swing-tempo">Tempo: <b>${tv(s).toFixed(2)}:1</b></span>
+        <span class="swing-score ${ok===t?'perfect':ok>=t-2?'good':'warn'}">${ok}/${t} OK</span>
+      </div>
+      <div class="swing-item-sub">
+        <span class="swing-alerts">${b ? '⚠️ ' + b : '✅ Checkpoints en rango Tour'}</span>
+      </div>
+    </div>
+  `;
+ }).join('')+`
+   <div class="session-tempo-summary">
+     <span>📊 <b>Tempo promedio de la sesión:</b> ${tm.toFixed(2)}:1</span>
+     <span>Variación: ±${Math.sqrt(SW.reduce((a,s)=>a+(tv(s)-tm)**2,0)/SW.length).toFixed(2)} (menor = más repetible)</span>
+   </div>
+ `;}
 
 function phases(est,W){W=W||Math.round(.2*FPS);
  const n=F.length,TL=med(F.map(f=>dist(mid(f,11,12),mid(f,23,24)))),H=F.map(f=>mid(f,15,16));
@@ -1351,16 +2336,138 @@ function diag(){
 }
 
 function render(){
- const{tk,top,im}=PH;$('mh').textContent=`Métricas · atrás ${((top-tk)/FPS).toFixed(2)}s · bajada ${((im-top)/FPS).toFixed(2)}s`;
- $('mt').innerHTML=M.map(x=>`<div class="m ${x.st}"><span>${x.l}</span><b>${x.val.toFixed(x.d)}</b> ${x.u}<span>${x.ok?'rango '+x.ok[0]+' a '+x.ok[1]:'informativo'}</span>${x.st==='warn'||x.st==='bad'?`<p>${x.tip}</p>`:''}</div>`).join('');
- $('dg').innerHTML=diag().map(([c,t])=>`<div class="dg ${c}">${t}</div>`).join('');
+ const{tk,top,im}=PH;
+ $('mh').innerHTML=`<span class="mh-chip">⏱ Backswing: <b>${((top-tk)/FPS).toFixed(2)}s</b></span> <span class="mh-chip">⚡ Bajada: <b>${((im-top)/FPS).toFixed(2)}s</b></span> <span class="mh-chip highlight">🎯 Ratio: <b>${((top-tk)/(im-top)).toFixed(1)}:1</b></span>`;
+ 
+ const getVerdict = st => {
+   if (st === 'ok') return '<span class="m-status-pill ok">✓ En Rango Tour</span>';
+   if (st === 'warn') return '<span class="m-status-pill warn">⚠ Ajustar</span>';
+   if (st === 'bad') return '<span class="m-status-pill bad">✕ Desviación</span>';
+   return '<span class="m-status-pill info">ℹ Informativo</span>';
+ };
+
+ $('mt').innerHTML=M.map(x=>`
+   <div class="m ${x.st}">
+     <div class="m-head">
+       <span class="m-title">${x.l}</span>
+       ${getVerdict(x.st)}
+     </div>
+     <div class="m-body">
+       <div class="m-val-wrap">
+         <span class="m-val">${x.val.toFixed(x.d)}</span>
+         <span class="m-unit">${x.u}</span>
+       </div>
+       ${x.ok ? `<div class="m-target-chip">🎯 Tour: <b>${x.ok[0]} a ${x.ok[1]} ${x.u}</b></div>` : '<div class="m-target-chip info">Informativo</div>'}
+     </div>
+     ${x.tip ? `<div class="m-tip-box"><span class="m-tip-icon">💡</span><p class="m-tip-text">${x.tip}</p></div>` : ''}
+   </div>
+ `).join('');
+
+ $('dg').innerHTML=diag().map(([c,t])=>`
+   <div class="dg ${c}">
+     <span class="dg-icon">${c==='bad'?'🚨':c==='warn'?'⚠️':'✅'}</span>
+     <div class="dg-text">${t}</div>
+   </div>
+ `).join('');
 }
 
-function jump(k){v.pause();$('pl').textContent='▶';v.currentTime=OFF+PH[k]/FPS}
-function step(d){v.pause();$('pl').textContent='▶';v.currentTime=Math.min(v.duration,Math.max(0,OFF+(frame()+d)/FPS))}
-function toggle(){if(v.paused){v.playbackRate=+$('spd').value;v.play();$('pl').textContent='❚❚'}else{v.pause();$('pl').textContent='▶'}}
-function fix(k){const o=PH[k];PH[k]=frame();if(k==='im')learn((PH.im-o)/FPS);if(PH.top>=PH.im)return;M=metrics();SW[+$('sw').value].M=M;render();renderCmp()}
-$('sc').oninput=e=>{v.pause();v.currentTime=OFF+e.target.value/FPS};
+function updateScrubberTelemetry(i) {
+  if (!PH || !F.length) return;
+  const frameEl = $('player-frame-label');
+  const timeEl = $('player-time-label');
+  const deltaBadge = $('telemetry-impact-badge');
+  const deltaLabel = $('impact-delta-label');
+  
+  if (frameEl) frameEl.textContent = `Frame ${i} / ${F.length - 1}`;
+  if (timeEl) timeEl.textContent = `${(i / FPS).toFixed(2)}s`;
+  
+  const im = PH.im;
+  const deltaFrames = i - im;
+  const deltaSec = deltaFrames / FPS;
+  
+  if (deltaBadge && deltaLabel) {
+    if (Math.abs(deltaFrames) <= 1) {
+      deltaBadge.className = 'telemetry-impact-badge impact';
+      deltaLabel.textContent = '⚡ IMPACTO (0.00s)';
+    } else if (deltaFrames < 0) {
+      deltaBadge.className = 'telemetry-impact-badge pre';
+      deltaLabel.textContent = `⏱ ${(deltaSec).toFixed(2)}s a impacto`;
+    } else {
+      deltaBadge.className = 'telemetry-impact-badge post';
+      deltaLabel.textContent = `⏱ +${(deltaSec).toFixed(2)}s follow-through`;
+    }
+  }
+
+  // Active Phase Jump Button Highlight
+  const btnAd = $('btn-phase-ad');
+  const btnTop = $('btn-phase-top');
+  const btnIm = $('btn-phase-im');
+  const btnFin = $('btn-phase-fin');
+
+  if (btnAd && btnTop && btnIm && btnFin) {
+    btnAd.classList.remove('active');
+    btnTop.classList.remove('active');
+    btnIm.classList.remove('active');
+    btnFin.classList.remove('active');
+
+    if (i <= PH.tk) {
+      btnAd.classList.add('active');
+    } else if (i < Math.round((PH.top + PH.im) / 2)) {
+      btnTop.classList.add('active');
+    } else if (i <= PH.im + Math.round(0.08 * FPS)) {
+      btnIm.classList.add('active');
+    } else {
+      btnFin.classList.add('active');
+    }
+  }
+}
+
+function jump(k){
+  v.pause();
+  $('pl').textContent='▶';
+  v.currentTime=OFF+PH[k]/FPS;
+  updateScrubberTelemetry(PH[k]);
+}
+function step(d){
+  v.pause();
+  $('pl').textContent='▶';
+  const curF = frame();
+  const nextF = Math.min(F.length - 1, Math.max(0, curF + d));
+  v.currentTime = Math.min(v.duration, Math.max(0, OFF + nextF / FPS));
+  updateScrubberTelemetry(nextF);
+}
+function toggle(){
+  if(v.paused){
+    v.playbackRate=+$('spd').value;
+    v.play();
+    $('pl').textContent='❚❚';
+  } else {
+    v.pause();
+    $('pl').textContent='▶';
+  }
+}
+window.togglePlay = toggle;
+window.step = step;
+function fix(k){
+  const o=PH[k];
+  PH[k]=frame();
+  if(k==='im')learn((PH.im-o)/FPS);
+  if(PH.top>=PH.im)return;
+  M=metrics();
+  SW[+$('sw').value].M=M;
+  render();
+  renderCmp();
+}
+window.fixPhase = function(k){
+  fix(k);
+  showToast(k==='top'?`📍 Top fijado en frame ${frame()}`:`⚡ Impacto fijado en frame ${frame()}`);
+};
+$('sc').oninput=e=>{
+  v.pause();
+  $('pl').textContent='▶';
+  v.currentTime=OFF+e.target.value/FPS;
+  updateScrubberTelemetry(+e.target.value);
+};
 
 const BONES=[[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],[23,25],[25,27],[24,26],[26,28]];
 function line(a,b,c,w,dash,targetCtx=cx){targetCtx.beginPath();targetCtx.setLineDash(dash||[]);targetCtx.strokeStyle=c;targetCtx.lineWidth=w;targetCtx.moveTo(a.x,a.y);targetCtx.lineTo(b.x,b.y);targetCtx.stroke();targetCtx.setLineDash([])}
@@ -1484,6 +2591,7 @@ function roundRect(ctx,x,y,w,h,r){if(w<2*r)r=w/2;if(h<2*r)r=h/2;ctx.moveTo(x+r,y
 function draw(){
  requestAnimationFrame(draw);cx.clearRect(0,0,cv.width,cv.height);if(!F.length||!PH)return;
  const i=frame();$('sc').value=i;
+ updateScrubberTelemetry(i);
  const nm=i<PH.tk?'Address':i<PH.top?'Backswing':i<PH.im?'Bajada':i<PH.fin?'Impacto→Finish':'Finish';$('ph').textContent=`${nm} · frame ${i}`;
  renderOverlays(cx,cv.width,cv.height,i,F,PH,opts,null);
 }
@@ -1554,12 +2662,36 @@ function renderDual(){
 
 draw();
 
-function save(){try{const h=JSON.parse(localStorage.getItem('swingHist')||'[]');
- h.unshift({d:new Date().toLocaleString(),club:clubName(),view:view(),m:M.map(x=>[x.id,+x.val.toFixed(2),x.st])});
- localStorage.setItem('swingHist',JSON.stringify(h.slice(0,30)))}catch(e){}renderHist()}
-function renderHist(){let h=[];try{h=JSON.parse(localStorage.getItem('swingHist')||'[]')}catch(e){}
- $('hist').innerHTML=h.length?h.map(s=>{const g=id=>(s.m.find(x=>x[0]===id)||[])[1];const ok=s.m.filter(x=>x[2]==='ok').length,tot=s.m.filter(x=>x[2]!=='info').length;
-  return`<div class="h">${s.d} · ${s.club} · ${s.view.toUpperCase()} · tempo ${g('tempo')??'-'}:1 · ${ok}/${tot} OK</div>`}).join(''):'<div class="h">Sin sesiones guardadas.</div>'}
+function save(){
+  try{
+    const h=JSON.parse(localStorage.getItem('swingHist')||'[]');
+    h.unshift({d:new Date().toLocaleString(),club:clubName(),view:view(),m:M.map(x=>[x.id,+x.val.toFixed(2),x.st])});
+    localStorage.setItem('swingHist',JSON.stringify(h.slice(0,30)));
+    showToast('💾 Sesión guardada con éxito en el historial');
+  }catch(e){}
+  renderHist();
+}
+function renderHist(){
+  let h=[];
+  try{h=JSON.parse(localStorage.getItem('swingHist')||'[]')}catch(e){}
+  $('hist').innerHTML=h.length?h.map(s=>{
+    const g=id=>(s.m.find(x=>x[0]===id)||[])[1];
+    const ok=s.m.filter(x=>x[2]==='ok').length,tot=s.m.filter(x=>x[2]!=='info').length;
+    return `
+      <div class="history-item-card">
+        <div class="hist-card-header">
+          <b>📅 ${s.d}</b>
+          <span class="hist-club-badge">${s.club}</span>
+          <span class="hist-view-badge">${s.view.toUpperCase()}</span>
+        </div>
+        <div class="hist-card-body">
+          <span>Tempo: <b>${g('tempo')??'-'}:1</b></span>
+          <span class="hist-score">${ok}/${tot} Métricas Óptimas</span>
+        </div>
+      </div>
+    `;
+  }).join(''):'<div class="history-empty-card">⛳ Aún no has guardado sesiones. Haz clic en "Guardar Sesión" para archivar tus métricas.</div>';
+}
 renderHist();
 
 /* --- VIDEO EXPORT ENGINE (MP4 / WebCodecs + Muxer + MediaRecorder fallback) --- */
@@ -2236,6 +3368,7 @@ function closeTwoPhonesHelpModal() { $('two-phones-modal').hidden = true; }
 function resetUpload() {
  multiFiles = { face: null, dtl: null, impact: null };
  multiBlobs = { face: null, dtl: null, impact: null };
+ collapseStudioCard(false);
  $('multi-selected-card').hidden = true;
  $('go-dual').hidden = true;
  $('go').hidden = false;
@@ -2418,9 +3551,14 @@ async function analyzeDual() {
   $('tab-cam-dtl').hidden = !DATA.dtl;
   $('tab-cam-impact').hidden = !DATA.impact;
   switchActiveCamera(camsToAnalyze[0].id);
+  collapseStudioCard(true);
 
   $('st').textContent = `🎉 ¡Análisis ${camsToAnalyze.length === 3 ? 'Triple' : 'Dual'} completado con éxito! Todas las cámaras sincronizadas.`;
   $('bar').style.width = '100%';
+  setTimeout(()=>{
+    const target = $('res');
+    if (target) target.scrollIntoView({behavior:'smooth', block:'start'});
+  }, 150);
 
   if (credits >= requiredCredits) {
    credits -= requiredCredits;
@@ -2475,6 +3613,8 @@ function simulateLogout() {
  currentUser = null;
  localStorage.removeItem('golfStrikeUser');
  $('login-open-btn').hidden = false;
+ const promo = $('auth-promo-strip');
+ if (promo) promo.style.display = 'flex';
  $('user-profile-badge').hidden = true;
  $('user-status-text').textContent = '· Modo Libre';
  closeUserMenuModal();
@@ -2484,6 +3624,8 @@ function simulateLogout() {
 function applyUserSessionUI() {
  if (!currentUser) return;
  $('login-open-btn').hidden = true;
+ const promo = $('auth-promo-strip');
+ if (promo) promo.style.display = 'none';
  $('user-profile-badge').hidden = false;
  $('user-profile-name').textContent = currentUser.name;
  $('user-status-text').textContent = '· ' + currentUser.tier + ' Member';
@@ -2665,7 +3807,87 @@ function openPillarModal(num) {
 }
 
 // Hook session init
+
+/* --- Horizontal Navigation Bar Scroll & Drag Physics --- */
+function scrollFeatureNav(delta) {
+  const bar = document.getElementById('feature-nav-bar');
+  if (bar) {
+    bar.scrollBy({ left: delta, behavior: 'smooth' });
+    setTimeout(updateNavScrollArrows, 250);
+  }
+}
+
+function updateNavScrollArrows() {
+  const bar = document.getElementById('feature-nav-bar');
+  const btnLeft = document.getElementById('nav-scroll-left');
+  const btnRight = document.getElementById('nav-scroll-right');
+  if (!bar || !btnLeft || !btnRight) return;
+  
+  const tolerance = 4;
+  btnLeft.disabled = bar.scrollLeft <= tolerance;
+  btnRight.disabled = bar.scrollLeft + bar.clientWidth >= bar.scrollWidth - tolerance;
+}
+
+function initFeatureNavInteractions() {
+  const bar = document.getElementById('feature-nav-bar');
+  if (!bar) return;
+
+  // 1. Mouse wheel translation (vertical wheel scrolls horizontally)
+  bar.addEventListener('wheel', (e) => {
+    if (e.deltaY !== 0) {
+      e.preventDefault();
+      bar.scrollLeft += (e.deltaY * 1.2);
+      updateNavScrollArrows();
+    }
+  }, { passive: false });
+
+  // 2. Mouse Drag-to-Scroll physics
+  let isDown = false;
+  let startX = 0;
+  let scrollStart = 0;
+
+  bar.addEventListener('mousedown', (e) => {
+    isDown = true;
+    bar.classList.add('grabbing');
+    startX = e.pageX - bar.offsetLeft;
+    scrollStart = bar.scrollLeft;
+  });
+
+  window.addEventListener('mouseup', () => {
+    if (isDown) {
+      isDown = false;
+      bar.classList.remove('grabbing');
+      updateNavScrollArrows();
+    }
+  });
+
+  bar.addEventListener('mousemove', (e) => {
+    if (!isDown) return;
+    e.preventDefault();
+    const x = e.pageX - bar.offsetLeft;
+    const walk = (x - startX) * 1.5;
+    bar.scrollLeft = scrollStart - walk;
+    updateNavScrollArrows();
+  });
+
+  bar.addEventListener('scroll', updateNavScrollArrows);
+  window.addEventListener('resize', updateNavScrollArrows);
+  setTimeout(updateNavScrollArrows, 300);
+
+  // Check URL param ?auth=true
+  if (window.location.search.includes('auth=true')) {
+    setTimeout(openAuthModal, 400);
+  }
+}
+
+function dismissAuthPromo() {
+  const el = document.getElementById('auth-promo-strip');
+  if (el) el.style.display = 'none';
+}
+
 setTimeout(initUserSession, 300);
+setTimeout(initFeatureNavInteractions, 200);
+
 
 
 
@@ -2689,6 +3911,7 @@ async function loadDemoSwing() {
     if (statusEl) statusEl.textContent = 'Aviso: Selecciona tu propio vídeo con el botón "Elegir archivo".';
   }
 }
+window.loadDemoVideo = loadDemoSwing;
 
 function switchAnalysisTab(tabName) {
   document.querySelectorAll('.analysis-tab-btn').forEach(b => b.classList.remove('active'));
@@ -2785,6 +4008,21 @@ function setViewPreset(val) {
       <button type="button" onclick="closeUserMenuModal();openStoreModal()" class="pill-btn credits" style="width:100%;justify-content:center;margin-top:10px">
         + Comprar más créditos
       </button>
+    </div>
+
+    <!-- Account Switching options -->
+    <div style="margin-bottom:12px;display:flex;flex-direction:column;gap:8px">
+      <span style="font-size:11px;color:var(--mu);font-weight:700;text-transform:uppercase">Cambiar o Vincular Cuenta</span>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <button type="button" class="auth-btn-quick apple" style="justify-content:center;padding:8px" onclick="simulateLogin('apple')">
+          <svg width="13" height="13" viewBox="0 0 170 170" fill="currentColor"><path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.69-3.08-7.66-7.85-11.9-14.3-5.7-8.68-10.28-18.9-13.75-30.65-3.48-11.75-5.22-22.95-5.22-33.6 0-14.7 3.59-26.68 10.77-35.95 7.18-9.27 16.48-13.98 27.9-14.13 5.37 0 10.99 1.34 16.86 4.02 5.86 2.68 9.68 4.09 11.45 4.23 2.1.13 6.13-1.39 12.09-4.55 5.96-3.17 11.41-4.66 16.36-4.48 12.63.63 22.78 5.4 30.45 14.3-10.97 6.64-16.35 15.75-16.14 27.33.2 9.07 3.73 16.74 10.6 23.01 6.87 6.27 14.92 9.87 24.16 10.8-2.22 6.53-4.99 13.56-8.32 21.09zM119.22 33.15c0-7.05 2.61-13.79 7.83-20.22 5.22-6.43 11.66-10.74 19.32-12.93.43 1.05.65 2.21.65 3.48 0 7.05-2.67 13.84-8.01 20.37-5.34 6.53-11.83 10.72-19.46 12.57-.22-1.05-.33-2.14-.33-3.27z"/></svg>
+          Apple ID
+        </button>
+        <button type="button" class="auth-btn-quick google" style="justify-content:center;padding:8px" onclick="simulateLogin('google')">
+          <svg width="13" height="13" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/></svg>
+          Google
+        </button>
+      </div>
     </div>
 
     <button type="button" onclick="simulateLogout()" style="width:100%;background:#181014;border:1px solid rgba(239,68,68,0.3);color:var(--ba);padding:10px;border-radius:8px;font-weight:700;cursor:pointer">
