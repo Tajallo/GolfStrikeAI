@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file.
 
+## [5.9.4-beta.5] - 2026-10-27
+### Added & Computer Vision Ball Detection
+- **Corrección de Compatibilidad CSS en Scrubber**:
+  - Declaración explícita de la propiedad estándar `appearance: none;` junto a `-webkit-appearance: none;` en `input[type=range]`, eliminando la advertencia del analizador de código y asegurando total fidelidad cross-browser.
+- **Detección Óptica Real de la Bola en el Vídeo (`detectBallInVideo`)**:
+  - Implementación de un motor de visión por computador por componentes conexos que analiza el fotograma de Address a alta resolución.
+  - Búsqueda en la región de interés (ROI) a nivel de césped/alfombrilla entre los pies y la proyección de manos.
+  - Detección precisa de bolas blancas estándar y bolas fluorescentes amarillas (`yellow`), calculando el centroide exacto, radio efectivo y nivel de confianza.
+  - Recalibración métrica asistida: uso del diámetro reglamentario de 42,67 mm para refinar los píxeles por metro (`ppm`) de la toma y elevar la precisión balística del Launch Monitor 3D.
+- **Retícula Óptica de Apuntamiento Estilo TrackMan / FlightScope**:
+  - Al activar el botón de telemetría `Bola` (`curOpts.bt`), la aplicación dibuja una retícula óptica iluminada sobre la bola en reposo durante el Address, Backswing y Downswing.
+  - Anillo interior sobre el contorno de la bola, anillo exterior de fijación, cruceta central de precisión (`+`), corchetes de mira e indicador con badge `● BOLA (42.7mm · ÓPTICA / AMARILLA)`.
+  - Destello reactivo de compresión en el momento exacto del impacto (`im`).
+  - Proyección de la trayectoria balística 3D con inicio milimétrico en las coordenadas reales de la bola detectada.
+
 ## [5.9.3-beta.4] - 2026-10-27
 ### Fixed & Swing Phase Kinematics Calibration
 - **Precisión en la Detección del Address (Colocación Limpia)**:

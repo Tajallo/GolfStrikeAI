@@ -838,6 +838,7 @@ button.main:disabled {
 .scrubber-track-wrap { width: 100%; }
 input[type=range] {
   -webkit-appearance: none;
+  appearance: none;
   width: 100%;
   height: 8px;
   background: #E2E8DD;
@@ -3180,6 +3181,20 @@ async function capturePhaseFrames() {
     ctx.drawImage(v, 0, 0, c.width, c.height);
     PH.frameImages[ph] = c;
   }
+  // Run real optical ball detection on high-resolution Address frame
+  if (PH.frameImages['ad'] && F[PH.ad]) {
+    const ball = detectBallInVideo(PH.frameImages['ad'], F[PH.ad], PH);
+    if (ball && ball.detected) {
+      PH.detectedBall = ball;
+      if (PH.LM) {
+        PH.LM.ballOrigin = { ...ball };
+        const ballPpm = (ball.r * 2) / 0.0427;
+        if (ballPpm >= PH.LM.ppm * 0.65 && ballPpm <= PH.LM.ppm * 1.55) {
+          PH.LM.ppm = PH.LM.ppm * 0.7 + ballPpm * 0.3;
+        }
+      }
+    }
+  }
   await seek(curTime);
   if (!wasPaused) v.play();
 }
@@ -3502,8 +3517,24 @@ function fix(k) {
   if (k === 'im' && (PH.im <= PH.top || (PH.fin && PH.im >= PH.fin))) { showToast('El Impacto debe ser entre Top y Finish'); PH.im = o; return; }
   if (k === 'fin' && PH.fin <= PH.im) { showToast('El Finish debe ser posterior al Impacto'); PH.fin = o; return; }
 
+  // Capture current frame for this phase
+  if (!PH.frameImages) PH.frameImages = {};
+  const c = document.createElement('canvas');
+  c.width = v.videoWidth || 640;
+  c.height = v.videoHeight || 360;
+  c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+  PH.frameImages[k] = c;
+
+  if (k === 'ad') {
+    PH.detectedBall = null;
+    if (F[PH.ad]) {
+      const ball = detectBallInVideo(c, F[PH.ad], PH);
+      if (ball && ball.detected) PH.detectedBall = ball;
+    }
+  }
+
   M = metrics();
-  const curLM = computeLaunchMonitor(F, PH);
+  const curLM = computeLaunchMonitor(F, PH, c);
   PH.LM = curLM;
   const swIdx = +$('sw').value || 0;
   if (SW[swIdx]) {
@@ -3514,14 +3545,6 @@ function fix(k) {
   render();
   renderLaunchMonitor();
   renderCmp();
-
-  // Capture current frame for this phase
-  if (!PH.frameImages) PH.frameImages = {};
-  const c = document.createElement('canvas');
-  c.width = v.videoWidth || 640;
-  c.height = v.videoHeight || 360;
-  c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
-  PH.frameImages[k] = c;
   jump(k);
 }
 window.fixPhase = function(k){
@@ -4154,21 +4177,198 @@ function simulateBallFlight(v0_ms, launch_deg, spin_rpm, azimuth_deg=0){
  };
 }
 
-function computeLaunchMonitor(curF, curPH){
+function detectBallInVideo(source, f0, curPH) {
+ if (!source || !f0 || !curPH) return null;
+ const S = sides();
+ const leadAnkle = f0[S.lead.a] || f0[27], trailAnkle = f0[S.trail.a] || f0[28];
+ if (!leadAnkle || !trailAnkle) return null;
+ const floorY = Math.max(leadAnkle.y, trailAnkle.y, (f0[31] ? f0[31].y : 0), (f0[32] ? f0[32].y : 0));
+ const handsX = mid(f0, 15, 16).x;
+ const TL = curPH.TL || 200;
+
+ const w = source.videoWidth || source.width;
+ const h = source.videoHeight || source.height;
+ if (!w || !h) return null;
+
+ const shoulderMid = mid(f0, 11, 12);
+ const ankleMid = mid(f0, 27, 28);
+ const bodyHeightPx = dist(shoulderMid, ankleMid) * 1.25;
+ const ppm = bodyHeightPx / (calibConfig.golferHeight || 1.78);
+ const expectedR = Math.max(3.5, (ppm * 0.0427) / 2);
+ const minR = Math.max(2.5, expectedR * 0.35);
+ const maxR = Math.max(22.0, expectedR * 2.8);
+
+ const minX = Math.max(0, Math.floor(handsX - TL * 0.85));
+ const maxX = Math.min(w - 1, Math.ceil(handsX + TL * 0.85));
+ const minY = Math.max(0, Math.floor(floorY - TL * 0.5));
+ const maxY = Math.min(h - 1, Math.ceil(floorY + TL * 0.35));
+ const roiW = maxX - minX + 1;
+ const roiH = maxY - minY + 1;
+ if (roiW < 12 || roiH < 12) return null;
+
+ if (!detectBallInVideo._cv) {
+  detectBallInVideo._cv = document.createElement('canvas');
+ }
+ const scv = detectBallInVideo._cv;
+ scv.width = roiW;
+ scv.height = roiH;
+ const sctx = scv.getContext('2d', { willReadFrequently: true });
+ sctx.drawImage(source, minX, minY, roiW, roiH, 0, 0, roiW, roiH);
+
+ let imgData;
+ try {
+  imgData = sctx.getImageData(0, 0, roiW, roiH);
+ } catch (e) {
+  return null;
+ }
+ const data = imgData.data;
+
+ const labels = new Int32Array(roiW * roiH);
+ let nextLabel = 1;
+ const comps = [];
+
+ for (let y = 0; y < roiH; y++) {
+  for (let x = 0; x < roiW; x++) {
+   const pPos = y * roiW + x;
+   if (labels[pPos] !== 0) continue;
+
+   const idx = pPos * 4;
+   const r = data[idx], g = data[idx + 1], b = data[idx + 2];
+
+   const isWhite = (r > 165 && g > 165 && b > 155 && Math.abs(r - g) < 45 && Math.abs(r - b) < 55);
+   const isYellow = (r > 155 && g > 140 && b < 150 && ((r + g) / 2 - b) > 30);
+   if (!isWhite && !isYellow) continue;
+
+   const q = [x, y];
+   labels[pPos] = nextLabel;
+   let cMinX = x, cMaxX = x, cMinY = y, cMaxY = y;
+   let count = 0, sumX = 0, sumY = 0;
+   let yellowVotes = 0;
+   let qHead = 0;
+
+   while (qHead < q.length) {
+    const qx = q[qHead++];
+    const qy = q[qHead++];
+    count++;
+    sumX += qx;
+    sumY += qy;
+    if (qx < cMinX) cMinX = qx;
+    if (qx > cMaxX) cMaxX = qx;
+    if (qy < cMinY) cMinY = qy;
+    if (qy > cMaxY) cMaxY = qy;
+
+    const qIdx = (qy * roiW + qx) * 4;
+    const qr = data[qIdx], qg = data[qIdx + 1], qb = data[qIdx + 2];
+    if (qr > 155 && qg > 140 && qb < 150 && ((qr + qg) / 2 - qb) > 30) yellowVotes++;
+
+    const nbrs = [qx + 1, qy, qx - 1, qy, qx, qy + 1, qx, qy - 1];
+    for (let n = 0; n < 8; n += 2) {
+     const nx = nbrs[n], ny = nbrs[n + 1];
+     if (nx >= 0 && nx < roiW && ny >= 0 && ny < roiH) {
+      const nPos = ny * roiW + nx;
+      if (labels[nPos] === 0) {
+       const nIdx = nPos * 4;
+       const nr = data[nIdx], ng = data[nIdx + 1], nb = data[nIdx + 2];
+       const nWhite = (nr > 165 && ng > 165 && nb > 155 && Math.abs(nr - ng) < 45 && Math.abs(nr - nb) < 55);
+       const nYellow = (nr > 155 && ng > 140 && nb < 150 && ((nr + ng) / 2 - nb) > 30);
+       if (nWhite || nYellow) {
+        labels[nPos] = nextLabel;
+        q.push(nx, ny);
+       }
+      }
+     }
+    }
+   }
+
+   comps.push({
+    cw: cMaxX - cMinX + 1,
+    ch: cMaxY - cMinY + 1,
+    cx: sumX / count,
+    cy: sumY / count,
+    count,
+    isYellow: yellowVotes > count * 0.4
+   });
+   nextLabel++;
+  }
+ }
+
+ let bestCand = null;
+ let bestScore = -1;
+
+ for (let k = 0; k < comps.length; k++) {
+  const c = comps[k];
+  const aspect = c.cw / c.ch;
+  if (aspect < 0.55 || aspect > 1.8) continue;
+
+  const rEff = (c.cw + c.ch) / 4;
+  if (rEff < minR || rEff > maxR) continue;
+
+  const circleArea = Math.PI * (c.cw / 2) * (c.ch / 2);
+  const fillRatio = c.count / circleArea;
+  if (fillRatio < 0.48 || fillRatio > 1.35) continue;
+
+  const gx = minX + c.cx;
+  const gy = minY + c.cy;
+
+  const sizeDiff = Math.abs(rEff - expectedR) / expectedR;
+  const circScore = 1.0 - Math.abs(aspect - 1.0);
+  const floorDist = Math.abs(gy - floorY) / TL;
+  const score = (fillRatio * 0.35) + (circScore * 0.35) + (Math.max(0, 1.0 - sizeDiff) * 0.2) + (Math.max(0, 1.0 - floorDist) * 0.1);
+
+  if (score > bestScore) {
+   bestScore = score;
+   bestCand = {
+    x: Math.round(gx * 10) / 10,
+    y: Math.round(gy * 10) / 10,
+    r: Math.round(rEff * 10) / 10,
+    color: c.isYellow ? 'yellow' : 'white',
+    confidence: Math.round(score * 100),
+    detected: true
+   };
+  }
+ }
+
+ return bestCand;
+}
+
+function computeLaunchMonitor(curF, curPH, imgSource){
  if(!curF || !curPH) return null;
  const S = sides(), f0 = curF[curPH.ad], fi = curF[curPH.im], TL = curPH.TL;
  const club = getClubPhysics();
- const leadAnkle = f0[S.lead.a], trailAnkle = f0[S.trail.a];
- const floorY = Math.max(leadAnkle.y, trailAnkle.y);
+ const leadAnkle = f0[S.lead.a] || f0[27], trailAnkle = f0[S.trail.a] || f0[28];
+ const floorY = Math.max(leadAnkle.y, trailAnkle.y, (f0[31] ? f0[31].y : 0), (f0[32] ? f0[32].y : 0));
  const handsX = mid(f0, 15, 16).x;
  // In face-on view:
  // If Zurdo (left-handed): player stands facing camera, target is to the LEFT (-x)
  // If Diestro (right-handed): target is to the RIGHT (+x)
  const dirSign = lefty() ? -1 : 1;
- const ballOrigin = { x: handsX + dirSign * TL * 0.12, y: floorY - 8 };
 
  const bodyHeightPx = dist(mid(f0, 11, 12), mid(f0, 27, 28)) * 1.25;
- const ppm = bodyHeightPx / (calibConfig.golferHeight || 1.78);
+ let ppm = bodyHeightPx / (calibConfig.golferHeight || 1.78);
+
+ // Real optical ball detection on video frame
+ let ballOrigin = null;
+ if (curPH.detectedBall && curPH.detectedBall.detected) {
+  ballOrigin = { ...curPH.detectedBall };
+ } else {
+  const src = imgSource || (curPH.frameImages && curPH.frameImages['ad']) || (typeof v !== 'undefined' && v && v.readyState >= 2 ? v : null) || (typeof cv !== 'undefined' ? cv : null);
+  const detected = detectBallInVideo(src, f0, curPH);
+  if (detected && detected.detected) {
+   curPH.detectedBall = detected;
+   ballOrigin = { ...detected };
+  } else {
+   const expectedR = Math.max(4, Math.round((ppm * 0.0427 / 2) * 10) / 10);
+   ballOrigin = { x: Math.round(handsX + dirSign * TL * 0.12), y: Math.round(floorY - 8), r: expectedR, detected: false, color: 'white', confidence: 0 };
+  }
+ }
+
+ // Optical scale calibration refinement if ball size is physically plausible
+ if (ballOrigin.detected && ballOrigin.r) {
+  const ballPpm = (ballOrigin.r * 2) / 0.0427;
+  if (ballPpm >= ppm * 0.65 && ballPpm <= ppm * 1.55) {
+   ppm = ppm * 0.7 + ballPpm * 0.3;
+  }
+ }
 
  const im = curPH.im;
  const h_prev = curPH.H[Math.max(0, im - 2)];
@@ -4232,7 +4432,11 @@ function renderLaunchMonitor(){
  $('lm-apex-m').textContent = LM.flight.apex_m;
  $('lm-apex-ft').textContent = LM.flight.apex_ft + ' ft';
  $('lm-spin').textContent = LM.spinRate;
- $('lm-hang-time').textContent = 'Tiempo de vuelo: ' + LM.flight.flight_time_s + 's · Descenso: ' + LM.flight.descent_deg + '°';
+ const orig = LM.ballOrigin;
+ const ballDetText = orig && orig.detected
+   ? ` · <span style="color:var(--lime);font-weight:700">● Bola detectada (${orig.color === 'yellow' ? 'amarilla' : 'blanca'} ${orig.r ? (orig.r * 2).toFixed(0) + 'px' : '42.7mm'})</span>`
+   : ' · <span style="color:#94a3b8">○ Bola estimada</span>';
+ $('lm-hang-time').innerHTML = 'Tiempo de vuelo: ' + LM.flight.flight_time_s + 's · Descenso: ' + LM.flight.descent_deg + '°' + ballDetText;
  drawFlightTrajectory($('lm-traj-cv'), LM.flight);
  renderGolfboyHUD();
 }
@@ -4320,40 +4524,151 @@ function drawFlightTrajectory(canvas, flight){
 }
 
 function drawBallFlightOverlay(targetCtx, width, height, i, curPH, lw){
- if(!curPH.LM || i < curPH.im) return;
+ if(!curPH.LM || !curPH.LM.ballOrigin) return;
  const lm = curPH.LM, orig = lm.ballOrigin;
- const framesSince = i - curPH.im;
- const maxShowFrames = Math.round(FPS * 0.7);
- if(framesSince > maxShowFrames) return;
 
- const progress = Math.min(1.0, framesSince / (FPS * 0.45));
- const launchRad = lm.launchAngle * Math.PI / 180;
- const maxDistPx = width * 0.75;
- const curDistPx = maxDistPx * Math.pow(progress, 0.85);
+ // 1. PRE-IMPACT AND AT IMPACT (Address -> Takeaway -> Top -> Downswing -> Impact):
+ // Display TrackMan-style optical target reticle on the detected ball
+ if (i <= curPH.im) {
+  targetCtx.save();
+  const bx = orig.x, by = orig.y;
+  const br = Math.max(5, orig.r || (lw * 1.6));
+  const isYellow = orig.color === 'yellow';
+  const reticleColor = isYellow ? '#D2FF28' : (orig.detected ? '#00e6a4' : '#38bdf8');
+  const reticleGlow = isYellow ? 'rgba(210, 255, 40, 0.25)' : (orig.detected ? 'rgba(0, 230, 164, 0.25)' : 'rgba(56, 189, 248, 0.2)');
 
- // For a Zurdo (left-handed), dirSign is -1 (shoots left towards the net)
- // For a Diestro (right-handed), dirSign is +1 (shoots right)
- const endX = orig.x + lm.dirSign * curDistPx * Math.cos(launchRad);
- const endY = orig.y - curDistPx * Math.sin(launchRad) + (curDistPx * curDistPx * 0.00035);
+  // Outer target ring
+  targetCtx.beginPath();
+  targetCtx.strokeStyle = reticleColor;
+  targetCtx.lineWidth = Math.max(1.2, lw * 0.5);
+  targetCtx.arc(bx, by, br * 1.75, 0, Math.PI * 2);
+  targetCtx.stroke();
 
- // Glowing tracer line
- targetCtx.save();
- targetCtx.beginPath();
- targetCtx.strokeStyle = 'rgba(0, 230, 164, 0.85)';
- targetCtx.lineWidth = lw * 1.5;
- targetCtx.lineCap = 'round';
- targetCtx.moveTo(orig.x, orig.y);
- targetCtx.lineTo(endX, endY);
- targetCtx.stroke();
+  // Subtle circular glow fill
+  targetCtx.fillStyle = reticleGlow;
+  targetCtx.beginPath();
+  targetCtx.arc(bx, by, br * 1.75, 0, Math.PI * 2);
+  targetCtx.fill();
 
- // Ball projectile head
- targetCtx.fillStyle = '#ffffff';
- targetCtx.shadowColor = '#00e6a4';
- targetCtx.shadowBlur = 12;
- targetCtx.beginPath();
- targetCtx.arc(endX, endY, lw * 1.6, 0, 7);
- targetCtx.fill();
- targetCtx.restore();
+  // Inner ring wrapping the ball contour
+  targetCtx.beginPath();
+  targetCtx.strokeStyle = '#ffffff';
+  targetCtx.lineWidth = Math.max(1, lw * 0.35);
+  targetCtx.arc(bx, by, br, 0, Math.PI * 2);
+  targetCtx.stroke();
+
+  // Crosshairs (+)
+  const chLen = br * 2.3;
+  targetCtx.strokeStyle = reticleColor;
+  targetCtx.lineWidth = Math.max(1, lw * 0.35);
+  // horizontal
+  targetCtx.beginPath();
+  targetCtx.moveTo(bx - chLen, by); targetCtx.lineTo(bx - br * 1.1, by);
+  targetCtx.moveTo(bx + br * 1.1, by); targetCtx.lineTo(bx + chLen, by);
+  // vertical
+  targetCtx.moveTo(bx, by - chLen); targetCtx.lineTo(bx, by - br * 1.1);
+  targetCtx.moveTo(bx, by + br * 1.1); targetCtx.lineTo(bx, by + chLen);
+  targetCtx.stroke();
+
+  // Corner brackets [ · ] around the reticle
+  const bSize = br * 1.9, tick = br * 0.5;
+  targetCtx.lineWidth = Math.max(1.2, lw * 0.4);
+  targetCtx.beginPath();
+  // Top-left
+  targetCtx.moveTo(bx - bSize, by - bSize + tick); targetCtx.lineTo(bx - bSize, by - bSize); targetCtx.lineTo(bx - bSize + tick, by - bSize);
+  // Top-right
+  targetCtx.moveTo(bx + bSize - tick, by - bSize); targetCtx.lineTo(bx + bSize, by - bSize); targetCtx.lineTo(bx + bSize, by - bSize + tick);
+  // Bottom-left
+  targetCtx.moveTo(bx - bSize, by + bSize - tick); targetCtx.lineTo(bx - bSize, by + bSize); targetCtx.lineTo(bx - bSize + tick, by + bSize);
+  // Bottom-right
+  targetCtx.moveTo(bx + bSize - tick, by + bSize); targetCtx.lineTo(bx + bSize, by + bSize); targetCtx.lineTo(bx + bSize, by + bSize - tick);
+  targetCtx.stroke();
+
+  // Center optical lock dot
+  targetCtx.fillStyle = '#ffffff';
+  targetCtx.beginPath();
+  targetCtx.arc(bx, by, Math.max(1.5, lw * 0.4), 0, Math.PI * 2);
+  targetCtx.fill();
+
+  // Tag Badge: "● BOLA (42.7mm)" with optical detection indicator
+  const badgeText = orig.detected 
+    ? (isYellow ? '● BOLA (42.7mm · AMARILLA)' : '● BOLA (42.7mm · ÓPTICA)')
+    : '○ BOLA (ESTIMADA)';
+  const bFs = Math.max(10, Math.round(lw * 1.7));
+  targetCtx.font = `bold ${bFs}px system-ui, -apple-system, sans-serif`;
+  const tMetrics = targetCtx.measureText(badgeText);
+  const pillW = tMetrics.width + 12;
+  const pillH = bFs + 8;
+  const pillX = Math.max(6, Math.min(width - pillW - 6, bx - pillW / 2));
+  const pillY = (by + br * 2.1 + pillH < height - 20) ? (by + br * 2.1) : (by - br * 2.1 - pillH);
+
+  targetCtx.fillStyle = 'rgba(7, 10, 19, 0.88)';
+  targetCtx.strokeStyle = reticleColor;
+  targetCtx.lineWidth = 1;
+  targetCtx.beginPath();
+  roundRect(targetCtx, pillX, pillY, pillW, pillH, 4);
+  targetCtx.fill();
+  targetCtx.stroke();
+
+  targetCtx.fillStyle = reticleColor;
+  targetCtx.textAlign = 'center';
+  targetCtx.textBaseline = 'middle';
+  targetCtx.fillText(badgeText, pillX + pillW / 2, pillY + pillH / 2);
+
+  // Impact strike burst flash
+  if (Math.abs(i - curPH.im) <= 1) {
+    targetCtx.beginPath();
+    targetCtx.strokeStyle = '#ffffff';
+    targetCtx.lineWidth = lw * 1.2;
+    targetCtx.shadowColor = isYellow ? '#D2FF28' : '#00e6a4';
+    targetCtx.shadowBlur = 14;
+    targetCtx.arc(bx, by, br * 2.6, 0, Math.PI * 2);
+    targetCtx.stroke();
+  }
+  targetCtx.restore();
+ }
+
+ // 2. POST-IMPACT (Impact -> Follow-Through -> Finish):
+ // Launch 3D Trajectory Tracer from the detected ball position
+ if (i >= curPH.im) {
+  const framesSince = i - curPH.im;
+  const maxShowFrames = Math.round(FPS * 0.7);
+  if(framesSince > maxShowFrames) return;
+
+  const progress = Math.min(1.0, framesSince / (FPS * 0.45));
+  const launchRad = lm.launchAngle * Math.PI / 180;
+  const maxDistPx = width * 0.75;
+  const curDistPx = maxDistPx * Math.pow(progress, 0.85);
+
+  const endX = orig.x + lm.dirSign * curDistPx * Math.cos(launchRad);
+  const endY = orig.y - curDistPx * Math.sin(launchRad) + (curDistPx * curDistPx * 0.00035);
+
+  targetCtx.save();
+  // Ground tee origin ring
+  targetCtx.beginPath();
+  targetCtx.strokeStyle = orig.color === 'yellow' ? 'rgba(210, 255, 40, 0.4)' : 'rgba(0, 230, 164, 0.4)';
+  targetCtx.lineWidth = lw * 0.7;
+  targetCtx.arc(orig.x, orig.y, orig.r || (lw * 1.4), 0, Math.PI * 2);
+  targetCtx.stroke();
+
+  // Glowing tracer line
+  targetCtx.beginPath();
+  targetCtx.strokeStyle = orig.color === 'yellow' ? 'rgba(210, 255, 40, 0.88)' : 'rgba(0, 230, 164, 0.88)';
+  targetCtx.lineWidth = lw * 1.5;
+  targetCtx.lineCap = 'round';
+  targetCtx.moveTo(orig.x, orig.y);
+  targetCtx.lineTo(endX, endY);
+  targetCtx.stroke();
+
+  // Ball projectile head
+  targetCtx.fillStyle = '#ffffff';
+  targetCtx.shadowColor = orig.color === 'yellow' ? '#D2FF28' : '#00e6a4';
+  targetCtx.shadowBlur = 12;
+  targetCtx.beginPath();
+  targetCtx.arc(endX, endY, lw * 1.6, 0, Math.PI * 2);
+  targetCtx.fill();
+  targetCtx.restore();
+ }
 }
 
 
