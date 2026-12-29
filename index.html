@@ -427,6 +427,7 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
         <div>
           <button id="go" class="main" disabled onclick="analyze()">Analizar swing</button>
           <button id="go-dual" class="main" hidden disabled onclick="analyzeDual()">Analizar cámaras</button>
+          <button id="go-cancel" type="button" class="btn" style="width:100%" hidden onclick="stopAnalysis()">Cancelar análisis</button>
           <div class="pb" style="margin-top:14px"><i id="bar"></i></div>
           <p id="st" role="status"></p>
         </div>
@@ -1026,6 +1027,55 @@ const med=a=>[...a].sort((x,y)=>x-y)[a.length>>1];
 const ang=(a,b,c)=>{let d=Math.abs((Math.atan2(c.y-b.y,c.x-b.x)-Math.atan2(a.y-b.y,a.x-b.x))*180/Math.PI);return d>180?360-d:d};
 const seek=t=>new Promise(r=>{if(Math.abs(v.currentTime-t)<1e-4)return r();let d=0;const cb=()=>{if(!d){d=1;v.removeEventListener('seeked',cb);r()}};v.addEventListener('seeked',cb,{once:true});v.currentTime=Math.min(v.duration-0.001,Math.max(0,t));setTimeout(cb,1500)});
 const safeSeek=t=>new Promise(r=>{if(Math.abs(v.currentTime-t)<1e-4)return r();let d=0;const cb=()=>{if(!d){d=1;v.removeEventListener('seeked',cb);r()}};v.addEventListener('seeked',cb,{once:true});v.currentTime=Math.min(v.duration-0.001,Math.max(0,t));setTimeout(cb,600)});
+// Safari en iPhone: un vídeo que nunca se ha reproducido puede dar fotogramas vacíos, y «seeked» puede llegar antes que la imagen.
+let IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1),VIA=IOS?'lienzo':'vídeo',CANCEL=false,noFrame=0;
+const WORK=document.createElement('canvas');
+async function wakeVideo(){
+ v.muted=true;
+ try{await Promise.race([v.play(),new Promise(r=>setTimeout(r,2500))])}catch(e){}
+ await new Promise(r=>setTimeout(r,120));v.pause();
+}
+async function seekFrame(t){
+ if(!IOS||!v.requestVideoFrameCallback)return seek(t);
+ if(Math.abs(v.currentTime-t)<1e-4)return;
+ let ok=0,id;const shown=new Promise(r=>{id=v.requestVideoFrameCallback(()=>{ok=1;r()})});
+ await seek(t);await Promise.race([shown,new Promise(r=>setTimeout(r,noFrame>5?40:250))]);
+ if(ok)noFrame=0;else{noFrame++;v.cancelVideoFrameCallback(id)}
+}
+function drawWork(){
+ const k=Math.min(1,1280/Math.max(v.videoWidth,v.videoHeight)),w=Math.round(v.videoWidth*k),h=Math.round(v.videoHeight*k);
+ if(WORK.width!==w||WORK.height!==h){WORK.width=w;WORK.height=h}
+ WORK.getContext('2d').drawImage(v,0,0,w,h);
+}
+async function sendFrame(){
+ if(CANCEL)throw Error('cancelado');
+ last=null;lastWorld=null;
+ if(VIA==='lienzo'){drawWork();await pose.send({image:WORK})}else await pose.send({image:v});
+}
+function frameIsEmpty(){
+ const c=document.createElement('canvas');c.width=c.height=16;const g=c.getContext('2d');g.drawImage(v,0,0,16,16);
+ const d=g.getImageData(0,0,16,16).data;let lo=255,hi=0;for(let i=0;i<d.length;i+=4)for(let k=0;k<3;k++){lo=Math.min(lo,d[i+k]);hi=Math.max(hi,d[i+k])}
+ return hi-lo<6;
+}
+// Antes de recorrer el vídeo entero, comprueba en unos pocos puntos que se lee la imagen y que hay alguien
+async function probeVideo(){
+ const ways=VIA==='lienzo'?['lienzo','vídeo']:['vídeo','lienzo'];let empty=0,seen=0;
+ for(const w of ways){
+  VIA=w;
+  for(let i=0;i<12;i++){
+   await seekFrame(v.duration*(((i*5)%12)+.5)/12);seen++;if(frameIsEmpty())empty++;
+   try{await sendFrame()}catch(e){if(CANCEL)throw e;console.warn('Detección por '+w+':',e);break}
+   if(last)return;
+  }
+  if(empty===seen)await wakeVideo();
+ }
+ VIA=ways[0];
+ throw Error((empty>seen/2?'El navegador no consigue leer la imagen de este vídeo. Cierra la app, vuelve a abrirla y prueba otra vez; si sigue igual, guarda el vídeo en Archivos y elígelo desde ahí.':'No se detecta a la persona en el vídeo.')+` (Detalle: ${v.videoWidth}×${v.videoHeight}, ${Math.round(v.duration)} s, ${empty} de ${seen} imágenes vacías)`);
+}
+let ANALYZING=false,BUSY=false;
+async function stopAnalysis(){CANCEL=true;$('st').textContent='Cancelando…';while(ANALYZING||BUSY)await new Promise(r=>setTimeout(r,50))}
+function analysisUI(on){$('go-cancel').hidden=!on;if(on){$('go').hidden=$('go-dual').hidden=true}else{$('go').hidden=stagedUploads.length>1;$('go-dual').hidden=stagedUploads.length<2}}
+
 const arg=(a,lo,hi,fn)=>{let b=lo;for(let i=lo;i<=hi;i++)if(fn(a[i])>fn(a[b]))b=i;return b};
 const frame=()=>Math.min(F.length-1,Math.max(0,Math.round((v.currentTime-OFF)*FPS)));
 
@@ -1096,7 +1146,7 @@ function remeasure(){
 }
 // Impacto real: último fotograma en que la bola sigue en su sitio. Si no se ve la bola, se mantiene la estimación por las manos.
 async function refineImpact(t0,D){
- const n=F.length,at=i=>seek(snap(t0+i/FPS)),full=document.createElement('canvas');full.width=v.videoWidth;full.height=v.videoHeight;
+ const n=F.length,at=i=>seekFrame(snap(t0+i/FPS)),full=document.createElement('canvas');full.width=v.videoWidth;full.height=v.videoHeight;
  await at(PH.ad);full.getContext('2d').drawImage(v,0,0);
  const C=(detectBallInVideo(full,F[PH.ad],PH,true)||[]).slice(0,12);if(!C.length)return;
  const P=C.map(b=>{const R=Math.max(3,Math.ceil(b.r)),c=document.createElement('canvas');c.width=c.height=2*R;return{b,R,g:c.getContext('2d',{willReadFrequently:true})}});
@@ -1124,8 +1174,8 @@ async function grab(t0,t1){
  let prev=-1;
  for(let i=0;i<n;i++){
   const ts=snap(t0+i/FPS);if(i&&ts===prev){raw.push(raw[i-1]);continue}prev=ts;
-  await seek(ts);if(!i)for(let k=0;k<4;k++)await pose.send({image:v}); // el seguimiento tarda unos fotogramas en asentarse tras un salto
-  last=null;lastWorld=null;await pose.send({image:v});
+  await seekFrame(ts);if(!i)for(let k=0;k<4;k++)await sendFrame(); // el seguimiento tarda unos fotogramas en asentarse tras un salto
+  await sendFrame();
   let p=last&&last.map((q,idx)=>({
    x:q.x*W,y:q.y*H,z:q.z,v:q.visibility,
    w:lastWorld&&lastWorld[idx]?{x:lastWorld[idx].x,y:lastWorld[idx].y,z:lastWorld[idx].z}:null
@@ -1147,7 +1197,7 @@ function collapseStudioCard(collapse) {
     summary.hidden = false;
     fullBody.hidden = true;
     card.classList.add('collapsed');
-    const vidName = (typeof multiFiles !== 'undefined' && multiFiles.face ? multiFiles.face.name : (typeof multiFiles !== 'undefined' && multiFiles.dtl ? multiFiles.dtl.name : ($('file')?.files[0]?.name || 'Vídeo analizado')));
+    const vidName = (typeof multiFiles !== 'undefined' && multiFiles.face ? multiFiles.face.name : (typeof multiFiles !== 'undefined' && multiFiles.dtl ? multiFiles.dtl.name : (stagedUploads[0]?.name || 'Vídeo analizado')));
     const summaryNameEl = $('summary-video-name');
     const summaryTagsEl = $('summary-setup-tags');
     if (summaryNameEl) summaryNameEl.textContent = vidName;
@@ -1210,7 +1260,7 @@ async function capturePhaseFrames() {
   for (const ph of phases) {
     if (PH[ph] === undefined || PH[ph] === null) continue;
     const targetTime = Math.max(0, Math.min(v.duration, snap(OFF + PH[ph] / FPS)));
-    await seek(targetTime);
+    await seekFrame(targetTime);
     const c = document.createElement('canvas');
     c.width = v.videoWidth || 640;
     c.height = v.videoHeight || 360;
@@ -1223,7 +1273,6 @@ async function capturePhaseFrames() {
 }
 
 /* ---------- Comprobar el encuadre con la cámara, antes de grabar ---------- */
-let ANALYZING=false;
 const LIVE={on:0,run:0,want:'dtl',stream:null,balls:[],ball:null,tBall:0,grav:null,said:'',tSaid:0,cand:'',tCand:0,lock:null};
 async function ensurePose(){
  if(!pose){const p=new Pose({locateFile:f=>`https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5.1675469404/${f}`});
@@ -1339,14 +1388,17 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&LIVE.on)cl
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(e=>console.warn('Sin uso sin conexión:',e));
 
 async function analyzeInternal(deductCredit=true){
- ANALYZING=true;$('go').disabled=true;SW=[];$('out').hidden=true;
+ if(ANALYZING)return;
+ ANALYZING=true;CANCEL=false;noFrame=0;analysisUI(true);SW=[];let lock=null;$('out').hidden=true;
  const opt=c=>pose.setOptions({modelComplexity:c,smoothLandmarks:false,minDetectionConfidence:.5,minTrackingConfidence:.5});
  try{
-  await ensurePose();
+  if(IOS)await wakeVideo();
+  try{lock=await navigator.wakeLock.request('screen')}catch(e){} // que no se apague la pantalla a medias
+  $('st').textContent='Preparando el análisis…';await ensurePose();
   opt(1);v.pause();if(v.readyState<1)await new Promise((r,j)=>{v.onloadedmetadata=r;v.onerror=()=>j(Error(HEV))});
   SRC=await readVideoTiming();if(!SRC){const f=await playbackFps();SRC={nominal:f,avg:f,pts:null}}FPS=Math.min(120,Math.max(10,Math.round(SRC.nominal)));
-  const W=cv.width=v.videoWidth,H=cv.height=v.videoHeight,dt=.1,n=Math.floor(v.duration/dt);let P=[];
-  for(let i=0;i<n;i++){await seek(i*dt);last=null;lastWorld=null;await pose.send({image:v});const q=last;
+  const W=cv.width=v.videoWidth,H=cv.height=v.videoHeight,dt=.1,n=Math.floor(v.duration/dt);let P=[];await probeVideo();
+  for(let i=0;i<n;i++){await seekFrame(i*dt);await sendFrame();const q=last;
    P.push(q?{x:(q[15].x+q[16].x)/2*W,y:(q[15].y+q[16].y)/2*H,sy:(q[11].y+q[12].y)/2*H,tl:Math.hypot((q[11].x+q[12].x-q[23].x-q[24].x)/2*W,(q[11].y+q[12].y-q[23].y-q[24].y)/2*H)}:null);
    $('bar').style.width=(50*i/n)+'%';$('st').textContent=`Buscando swings… ${Math.round(100*i/n)}%`}
   const first=P.find(Boolean);if(!first)throw Error('No se detecta a la persona en el vídeo.');let pv=first;const Pf=P.map(p=>pv=p||pv);
@@ -1420,8 +1472,9 @@ async function analyzeInternal(deductCredit=true){
     const target = $('res');
     if (target) target.scrollIntoView({behavior:'smooth', block:'start'});
   }, 150);
- }catch(e){$('st').textContent='Error: '+e.message}
- ANALYZING=false;$('go').disabled=false;
+ }catch(e){SW=[];$('bar').style.width=0;$('st').textContent=CANCEL?'Análisis cancelado.':'Error: '+e.message}
+ if(lock)lock.release().catch(()=>0);
+ ANALYZING=false;$('go').disabled=false;analysisUI(BUSY);
 }
 function pick(i){const s=SW[i];F=s.F;PH=s.PH;M=s.M;LM=s.LM;OFF=s.off;miss=s.miss;$('sw').value=i;$('sc').max=F.length-1;render();renderLaunchMonitor();renderCmp();jump('im')}
 function renderCmp(){const c=+$('sw').value,tv=s=>tempoOf(s.PH),tm=SW.reduce((a,s)=>a+tv(s),0)/SW.length,n1=x=>x.toFixed(1).replace('.',',');
@@ -2877,6 +2930,7 @@ function openTwoPhonesHelpModal() { $('two-phones-modal').hidden = false; }
 function closeTwoPhonesHelpModal() { $('two-phones-modal').hidden = true; }
 
 function resetUpload() {
+ if (ANALYZING || BUSY) return stopAnalysis().then(resetUpload);
  stagedUploads = [];
  if ($('upload-manager-box')) $('upload-manager-box').hidden = true;
  multiFiles = { face: null, dtl: null, impact: null };
@@ -2899,6 +2953,10 @@ let stagedUploads = [];
 
 function handleSmartUpload(fileList) {
   if (!fileList || !fileList.length) return;
+  fileList = Array.from(fileList); $('file').value = ''; // permite volver a elegir el mismo vídeo
+  if (ANALYZING || BUSY) return stopAnalysis().then(() => handleSmartUpload(fileList));
+  $('cam-switcher-bar').hidden = true; $('bar').style.width = 0;
+  if (fileList.length > 3) showToast('Como mucho 3 vídeos: se usan los 3 primeros.');
   stagedUploads = [];
   Array.from(fileList).slice(0, 3).forEach((f, idx) => {
     let role = fileList.length === 1 ? 'auto' : 'face'; // con un solo vídeo, el encuadre se detecta al analizar
@@ -2913,6 +2971,9 @@ function handleSmartUpload(fileList) {
 
 function handleAppendUpload(fileList) {
   if (!fileList || !fileList.length) return;
+  fileList = Array.from(fileList);
+  if (ANALYZING || BUSY) return stopAnalysis().then(() => handleAppendUpload(fileList));
+  if (stagedUploads.length + fileList.length > 3) showToast('Como mucho 3 vídeos del mismo swing.');
   stagedUploads.forEach(u => { if (u.role === 'auto') u.role = 'face'; });
   Array.from(fileList).forEach(f => {
     if (stagedUploads.length < 3) {
@@ -2924,6 +2985,7 @@ function handleAppendUpload(fileList) {
 }
 
 function removeUploadedVideo(idx) {
+  if (ANALYZING || BUSY) return stopAnalysis().then(() => removeUploadedVideo(idx));
   stagedUploads.splice(idx, 1);
   if (stagedUploads.length === 0) {
     resetUpload();
@@ -3059,7 +3121,7 @@ async function analyzeDual() {
   return;
  }
 
- $('go-dual').disabled = true;
+ BUSY = true; analysisUI(true);
  $('res').hidden = false;
  $('out').hidden = true;
 
@@ -3075,6 +3137,7 @@ async function analyzeDual() {
    VIEW = c.id;
    $('view').value = c.id;
    await analyzeInternal(false);
+   if (CANCEL) throw Error('cancelado');
    DATA[c.id] = SW.slice();
   }
 
@@ -3102,9 +3165,9 @@ async function analyzeDual() {
    updateCreditsUI();
   }
  } catch (e) {
-  $('st').textContent = 'Error en análisis multi-cámara: ' + e.message;
+  $('st').textContent = CANCEL ? 'Análisis cancelado.' : 'Error en análisis multi-cámara: ' + e.message;
  }
- $('go-dual').disabled = false;
+ BUSY = false; analysisUI(false); $('go-dual').disabled = false;
 }
 
 

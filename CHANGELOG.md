@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [6.0.1] - 2026-12-29
+### Fixed
+- **iPhone, «No se detecta a la persona» al acabar la búsqueda**: en iPhone el vídeo se activa antes de saltar por él, se espera a que cada fotograma esté pintado y se analiza a través de un lienzo. Causa probable, sin confirmar todavía en un iPhone.
+- Antes de recorrer el vídeo se comprueba en 12 puntos que se lee la imagen y que hay alguien. Si no, avisa en segundos, con el detalle para diagnosticarlo.
+- Cambiar o quitar un vídeo a medio análisis ya no mezcla los dos: primero se detiene el análisis.
+- Se puede volver a elegir el mismo vídeo después de quitarlo.
+### Added
+- Botón **Cancelar análisis**.
+- La pantalla no se apaga mientras analiza, si el navegador lo permite.
+
 ## [6.0.0] - 2026-12-29
 ### Added
 - **Instalable en el iPhone**: icono, pantalla completa y uso sin conexión después del primer análisis (`manifest.webmanifest`, `sw.js`, `icons/`).
