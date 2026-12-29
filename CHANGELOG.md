@@ -2,6 +2,40 @@
 
 All notable changes to this project will be documented in this file.
 
+## [6.0.0] - 2026-12-29
+### Added
+- **Instalable en el iPhone**: icono, pantalla completa y uso sin conexión después del primer análisis (`manifest.webmanifest`, `sw.js`, `icons/`).
+- **Comprobar encuadre**: usa la cámara antes de grabar para revisar cuerpo entero, distancia, vista (de frente o desde atrás), inclinación del móvil y bola, con avisos por voz. Sustituye a «Grabar ahora», que no grababa a cámara lenta.
+### Changed
+- **Tempo estable**: nuevo cálculo del top (punto medio del tramo alto de las manos) y del inicio de la subida (último instante con las manos quietas). Contrastado con 56 clips de profesionales con fases marcadas a mano (GolfDB): el error mediano baja de 1,32 a 0,49. Los mismos clips sirvieron para el ajuste.
+- **Rangos de referencia**: tempo 2,7-4,5 (percentiles 10-90 de 642 swings profesionales a cámara lenta). Columna, postura y cabeza ajustados con los mismos clips.
+- **Interfaz nueva**: una pantalla de inicio, resultados en dos columnas en escritorio, menú único y pestañas Postura, Fotos, Profesionales y Vuelo.
+- De frente, los giros, el brazo y la rodilla al inicio pasan a ser orientativos: una cámara no los mide bien.
+- El swing de ejemplo ya no gasta créditos.
+### Fixed
+- Cifras fijas que parecían medidas en la tira de fotos y en el comparador (columna 36°, giro 88°, smash 1.48).
+- "Descargar ficha" ahora descarga una imagen; antes solo mostraba un aviso.
+- Se puede corregir a mano el inicio de la subida.
+- El aviso de vídeo no compatible ya no recomienda el formato «Más compatible», que impide grabar a 240 fps en 1080p.
+### Documentación
+- **Web nueva** (`landing.html`): explica qué mide la app, dónde poner los móviles, los ajustes del iPhone y cómo usar dos a la vez. Fuera los precios, la comparativa con TrackMan y las promesas de medir la bola sin hardware.
+- **Documentación técnica** (`DOCUMENTACION.md` y `AGENTS.md`) para que otra persona u otra IA pueda continuar.
+- **README** reescrito para uso personal, con las limitaciones reales. Fuera el distintivo MIT: el repositorio no incluye ese archivo de licencia.
+- **Guía de colocación** de la app con las mismas distancias y alturas que la web.
+### Nota
+- Los datos de GolfDB (McNally et al., 2019) tienen licencia CC BY-NC 4.0: uso no comercial.
+
+## [5.9.6] - 2026-12-29
+### Fixed
+- **Datos de palo y bola**: se eliminan las cifras inventadas (velocidad fija de 59 mph, smash, spin, ángulo y dirección). Sin datos de un monitor se muestra `--`. Se pueden introducir los del monitor por swing y la app calcula el vuelo.
+- **Balística**: Cd/Cl reajustados con las medias PGA Tour de TrackMan (carry dentro de ±4 %). El viento ahora sí se aplica. Spin típico propio para cada palo.
+- **Error `fpsQuickEl is not defined`** al terminar cada análisis.
+- **Tiempos del vídeo**: se leen los instantes reales de cada fotograma del MP4/MOV; análisis hasta 120 fps y factor de cámara lenta por swing.
+- **Impacto**: se marca con la salida real de la bola cuando se ve; si no, con las manos (antes, unos 110 ms tarde en vídeo a velocidad real).
+- **Encuadre**: un único vídeo ya no se fuerza a "Frente"; se detecta en el address.
+- Cambiar de mano recalcula cada swing con sus propios datos. La estela de palo simulada queda desactivada.
+- Retirados de los ajustes tipo de bola, superficie y tee, que no medían nada.
+
 ## [5.9.5-beta.6] - 2026-10-27
 ### Fixed & First-Class Slow-Motion (Slo-Mo) Engine
 - **Auto-Detección Cinemática Biomecánica de FPS y Soporte Nativo Slo-Mo (Zero-Config)**:

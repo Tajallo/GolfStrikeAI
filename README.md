@@ -1,47 +1,67 @@
-# ⛳ GolfStrike AI · 3D Swing Radar & Launch Monitor
+# GolfStrike AI
 
-> **GolfStrike AI** es un sistema inteligente de telemetría y análisis biomecánico de swing de golf para iPhone, iPad, Android y Web. Utiliza visión por computador avanzada e inteligencia artificial (MediaPipe Pose) junto con balística aerodinámica 3D para medir velocidades, distancias, compresión e impacto sin necesidad de hardware externo ni sensores costosos.
+Aplicación web para medir el tempo y la postura del swing de golf a partir de vídeos a cámara lenta. Funciona en el navegador, sin instalar nada. Proyecto de uso personal, no comercial.
 
-[![Deploy to GitHub Pages](https://github.com/Tajallo/GolfStrikeAI/actions/workflows/deploy.yml/badge.svg)](https://tajallo.github.io/GolfStrikeAI/)
-[![Version](https://img.shields.io/badge/version-5.5.0-brightgreen.svg)](CHANGELOG.md)
-[![Platform](https://img.shields.io/badge/platform-iOS%20%7C%20Android%20%7C%20Web%20PWA-blue.svg)](https://tajallo.github.io/GolfStrikeAI/)
-[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[Abrir la app](https://tajallo.github.io/GolfStrikeAI/) · [Guía de grabación](https://tajallo.github.io/GolfStrikeAI/landing.html) · [Cambios](CHANGELOG.md) (versión 6.0.0) · [Documentación técnica](DOCUMENTACION.md)
 
----
+## Qué hace
 
-## 🚀 Características Principales
+- Detecta a la persona con MediaPipe Pose y localiza inicio, top, impacto y final. Las fases se pueden corregir a mano.
+- Comprueba el encuadre con la cámara antes de grabar: cuerpo entero, distancia, vista, móvil recto y bola, con avisos por voz.
+- Calcula el tempo con su margen y las medidas de postura.
+- Busca la bola en el vídeo y, si la ve, fija el impacto cuando sale. Si no, lo estima con las manos.
+- Compara dos cámaras: de frente y desde atrás.
+- Exporta vídeo e imágenes y guarda swings en el navegador.
+- Sirve para zurdos y diestros.
 
-### 1. Launch Monitor Balístico 3D (Estilo TrackMan / Golfboy)
-* **Distancia Total y Carry**: Simulación aerodinámica con ecuación de sustentación de Magnus y resistencia cuadrática de Reynolds ($C_D$ y $C_L$).
-* **Métricas Clave de Salida**: Ball Speed, Club Speed, Smash Factor, Launch Angle, Launch Direction (con prefijo $L$ para zurdos y $R$ para diestros), Apex (altura máxima) y tiempo de vuelo.
-* **Estela Estroboscópica (Strobe Club Path)**: Cronofotografía multi-frame compuesta de 15 posiciones de la cabeza del palo barriendo la alfombrilla/césped hacia la bola.
+## Qué no hace
 
-### 2. Soporte Multi-Cámara Simultáneo (1, 2 o hasta 3 Móviles a la vez)
-* 👤 **Cámara 1 (Frente / Face-on)**: Biomecánica corporal completa (hombros a 90°, caderas a 45°, X-Factor y sway).
-* 🏌️ **Cámara 2 (Atrás / DTL)**: Plano del swing (shaft plane), postura de columna y detección de *Early Extension* de pelvis.
-* 🎯 **Cámara 3 (Impacto Golfboy)**: Zoom a la bola/alfombrilla para análisis óptico de impacto a 240 fps.
-* **Subida Inteligente en 1 Toque**: Selecciona 1, 2 o 3 vídeos a la vez de tu galería fotográfica. La IA clasifica y sincroniza automáticamente las vistas.
-* **Conmutador Rápido de Cámaras**: Alterna entre las perspectivas de vídeo en tiempo real sin perder el fotograma del swing ni los trazadores.
+- **No mide la bola ni el palo.** Velocidad, smash, spin y lanzamiento necesitan un monitor. Si escribes sus datos, la app calcula el vuelo.
+- **No graba.** El navegador no llega a 240 fps, así que se graba con la app Cámara. «Comprobar encuadre» solo ayuda a colocar el móvil.
+- **No reconstruye el swing en 3D** ni sincroniza los relojes de los móviles.
+- De frente, los giros de hombros y caderas, el brazo guía y la rodilla al inicio son orientativos.
+- El inicio de sesión, los créditos y la revisión del profesor son simulados.
 
-### 3. Los 5 Pilares de Experiencia
-1. **01. Auto-Record**: Detección manos libres de colocación en el Address.
-2. **02. Ajustes Pro de Cámara**: 240 fps en cámara lenta, selección de bola real vs bola de red/espuma con compensación a vuelo real, y altura de tee.
-3. **03. Tira de Fotogramas Clave**: Secuencia congelada de 4 fases (Address ➔ Top ➔ Impacto ➔ Finish) exportable en alta definición.
-4. **04. Comparador Pro Tour**: Comparación lado a lado y superposición con leyendas del PGA Tour (Phil Mickelson para Zurdos, Rory McIlroy, Tiger Woods y Jon Rahm).
-5. **05. Ficha Social Share**: Generador de tarjeta gráfica vertical optimizada para Instagram Stories y compartir directo por WhatsApp.
+## Instalarla en el iPhone
 
-### 4. Autenticación y Perfil en la Nube
-* **Sign In with Apple ()** oficial y **Google Sign In**.
-* Menú de perfil de usuario, créditos IA y sincronización de sesiones.
+1. Abre la web en Safari.
+2. Pulsa Compartir → **Añadir a pantalla de inicio** y deja activado «Abrir como app web» si aparece.
+3. Ábrela desde el icono y analiza el swing de ejemplo una vez con wifi. Así quedan guardadas las librerías y podrás usarla sin conexión.
 
----
+Las versiones nuevas se descargan solas al abrirla con conexión.
 
-## 🏌️ Configuración y Calibración
-1. **Zurdos y Diestros**: Soporte nativo para jugadores zurdos (orientación de vectores y palo calibrada).
-2. **Palos soportados**: Driver, Maderas de calle, Híbridos, Hierros (2 al 9) y Wedges (PW, GW, SW, LW).
+## Cómo grabar
 
----
+| Móvil | Distancia | Altura de la lente | Posición |
+|---|---|---|---|
+| De frente | 3,5–4 m | 1,1 m | Mirando al pecho, a 90° de la línea de tiro |
+| Desde atrás | 3,5–4 m | 1 m | En la línea de las manos, apuntando al objetivo |
 
-## 📄 Licencia y Créditos
-Desarrollado con MediaPipe Pose, Canvas 2D/3D y Vanilla JavaScript.
-© 2026 GolfStrike AI Team.
+Pulsa **Comprobar encuadre** en la app con el móvil ya en el trípode y espera al aviso «Todo listo». Necesita permiso de cámara y abrir la web por https (o en `localhost`).
+
+Móvil en vertical, en trípode, nivelado y con la lente 1×. Deben verse la cabeza, los pies, las manos en el top y la bola.
+
+**iPhone:** Ajustes → Cámara → Formatos → Alta eficiencia. Después, Grabar a cámara lenta → 1080p a 240 fps. Graba con la app Cámara, a pleno sol y con enfoque y exposición bloqueados.
+
+**Dos móviles:** graba un golpe por vídeo, junta los originales con AirDrop y elígelos a la vez. El impacto es la referencia común, así que no hace falta empezar a grabar al mismo tiempo.
+
+## Precisión del tempo
+
+En 56 clips de profesionales con las fases marcadas a mano, el error mediano es de 0,49. Es algo optimista, porque casi todos esos clips se usaron también para ajustar el cálculo. El tempo de referencia es 2,7–4,5, con 3,4 de mediana.
+
+## Privacidad
+
+El vídeo se analiza en el dispositivo y no se sube a ningún servidor. La página descarga de internet MediaPipe, mp4-muxer y la tipografía, y las guarda para poder usarla después sin conexión.
+
+## Uso en local
+
+```
+python -m http.server 8000
+```
+
+Abre `http://localhost:8000`. GitHub Pages publica la rama `main` con cada push.
+
+## Créditos
+
+- [MediaPipe Pose](https://github.com/google-ai-edge/mediapipe)
+- [GolfDB](https://github.com/wmcnally/golfdb), McNally et al., 2019. Licencia CC BY-NC 4.0, solo uso no comercial.
