@@ -18,7 +18,7 @@ El objetivo inicial era acercarse a un TrackMan. La conclusión del análisis fu
 | `README.md`, `CHANGELOG.md` | Resumen y cambios |
 | `AGENTS.md` | Reglas breves para la IA que continúe |
 | `manifest.webmanifest`, `icons/` | Nombre, icono y pantalla completa al instalarla |
-| `sw.js` | Uso sin conexión: la app se pide primero a la red; las librerías, a la copia guardada |
+| `sw.js` | Uso sin conexión: la app se pide primero a la red, sin caché del navegador; las librerías, a la copia guardada. **En cada publicación hay que subir `APP_VERSION` en `index.html`**: con ese número la app instalada sabe que hay versión nueva |
 | `404.html` | Redirección a la app |
 | `.github/workflows/deploy.yml` | Publica la carpeta entera en GitHub Pages con cada push a `main` |
 | `tools_and_scripts/`, `codigo ccs styles…txt` | Restos de versiones anteriores. No se usan |

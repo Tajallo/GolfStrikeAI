@@ -4,13 +4,13 @@ const APP = 'golfstrike-app-v1', LIBS = 'golfstrike-libs-v1';
 const SHELL = ['./', 'index.html', 'landing.html', 'manifest.webmanifest', 'icons/icon-180.png'];
 const HOSTS = ['cdn.jsdelivr.net', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 
-self.addEventListener('install', e => e.waitUntil(caches.open(APP).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
+self.addEventListener('install', e => e.waitUntil(caches.open(APP).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(
   caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('golfstrike-') && k !== APP && k !== LIBS).map(k => caches.delete(k)))).then(() => self.clients.claim())
 ));
 
 async function networkFirst(req) {
-  const cache = await caches.open(APP), net = fetch(req).then(r => { if (r.ok) cache.put(req, r.clone()); return r; });
+  const cache = await caches.open(APP), net = fetch(req, { cache: 'no-cache' }).then(r => { if (r.ok) cache.put(req, r.clone()); return r; });
   net.catch(() => {});
   try {
     // con mala cobertura no se espera más de 4 s si hay copia guardada

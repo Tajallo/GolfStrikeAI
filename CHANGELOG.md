@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [6.0.2] - 2026-12-29
+### Fixed
+- La app instalada podía seguir abriendo la versión anterior hasta 10 minutos. Ahora comprueba siempre con la web si hay una nueva, al abrirse y al volver a ella, y se actualiza sola si no hay ningún vídeo cargado. Si lo hay, muestra «Hay una versión nueva».
+### Added
+- Número de versión y **Buscar actualización** en el menú.
+
 ## [6.0.1] - 2026-12-29
 ### Fixed
 - **iPhone, «No se detecta a la persona» al acabar la búsqueda**: en iPhone el vídeo se activa antes de saltar por él, se espera a que cada fotograma esté pintado y se analiza a través de un lienzo. Causa probable, sin confirmar todavía en un iPhone.

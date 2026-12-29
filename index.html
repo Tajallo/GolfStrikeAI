@@ -317,11 +317,13 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
           <div class="menu-sep"></div>
           <button type="button" class="menu-item" onclick="openProReviewModal()"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.7A8.4 8.4 0 1 1 21 11.500Z"/></svg><span>Revisión con profesor (50 €)</span></button>
           <a class="menu-item" href="landing.html"><svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>Web de presentación</span></a>
+          <button type="button" class="menu-item" onclick="checkUpdate(true)"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg><span>Buscar actualización<small id="app-version" style="display:block"></small></span></button>
         </div>
       </div>
     </div>
   </header>
 
+  <div id="update-bar" class="card" hidden style="display:none;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;margin-bottom:12px"><span>Hay una versión nueva</span><button type="button" class="btn" onclick="location.reload()">Actualizar</button></div>
   <section id="studio-ingest-card">
     <div id="studio-collapsed-summary" class="studio-collapsed-summary" hidden>
       <div class="summary-left">
@@ -1385,7 +1387,23 @@ function liveStopStream(){
 }
 function closeLiveCheck(){LIVE.run++;liveStopStream();if('speechSynthesis' in window)speechSynthesis.cancel();$('live-modal').hidden=true}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&LIVE.on)closeLiveCheck()});
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(e=>console.warn('Sin uso sin conexión:',e));
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(e=>console.warn('Sin uso sin conexión:',e));
+// Número de versión: súbelo en cada publicación. La app lo compara con el de la web al abrirse y al volver a ella.
+const APP_VERSION='6.0.2';let tUpdate=0;
+async function checkUpdate(manual){
+ if(!manual&&Date.now()-tUpdate<60000)return;tUpdate=Date.now();
+ try{
+  const r=await fetch('./',{cache:'no-cache'});if(!r.ok)throw 0;
+  const m=(await r.text()).match(/const APP_VERSION='([\d.]+)'/);if(!m)throw 0;
+  if(m[1]===APP_VERSION){$('update-bar').style.display='none';if(manual)showToast(navigator.onLine===false?'Sin conexión: no se puede comprobar.':`Tienes la última versión (${APP_VERSION}).`);return}
+  $('update-bar').hidden=false;$('update-bar').style.display='flex';
+  // sin nada a medias se actualiza sola, una vez por versión para no entrar en bucle
+  if(!ANALYZING&&!BUSY&&!LIVE.on&&!stagedUploads.length&&!SW.length&&sessionStorage.getItem('upd')!==m[1]){sessionStorage.setItem('upd',m[1]);location.reload()}
+ }catch(e){if(manual)showToast('No se ha podido comprobar. ¿Tienes conexión?')}
+}
+$('app-version').textContent='Versión '+APP_VERSION;
+window.addEventListener('load',()=>checkUpdate());
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
 
 async function analyzeInternal(deductCredit=true){
  if(ANALYZING)return;
