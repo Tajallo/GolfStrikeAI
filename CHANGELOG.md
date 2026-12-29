@@ -2,6 +2,29 @@
 
 All notable changes to this project will be documented in this file.
 
+## [6.2.0] - 2026-12-29
+### Added
+- **Trazado de la bola y de la cabeza del palo** sobre el vídeo, en el vídeo exportado y en la foto de impacto de la ficha. Solo se dibuja lo que se ve: si no se distingue, no aparece nada. Botones **Bola** y **Palo** en «Qué se dibuja» y casillas al exportar.
+- De frente y a 240 fps, **estimación** de la velocidad y el ángulo de salida de la bola en la pestaña Vuelo. No está contrastada con un monitor y no se usa para calcular el vuelo.
+### Fixed
+- La bola no se reconocía si el palo la tapaba en la colocación, y el impacto se estimaba con las manos. Ahora se busca también en el top.
+### Removed
+- La línea de vuelo que se dibujaba sobre el vídeo a partir de los datos del monitor: no era la trayectoria real.
+
+## [6.1.0] - 2026-12-29
+### Added
+- **Compartir en imagen**: ficha con las cuatro fases en foto, siluetas, tempo y todas las medidas. Se comparte como imagen (WhatsApp, Fotos…); antes WhatsApp solo recibía texto.
+- **Comparación con Rory McIlroy** en la ficha y en la pestaña Profesionales. Medido con la propia app en 6 tomas (4 desde atrás y 2 de frente) de los vídeos de `ExampleSwing/`, que no se publican: solo se incluyen los números y los puntos del cuerpo.
+### Fixed
+- Al cambiar de vídeo se conservaba la vista (de frente o desde atrás) del anterior, sobre todo después de analizar varias cámaras.
+
+## [6.0.3] - 2026-12-29
+### Fixed
+- **Exportar vídeo en iPhone** (`track.info.decoderConfig.colorSpace`): el codificador de Safari no entregaba los datos que necesita el MP4. Ahora se prueba con un fotograma antes de empezar y, si falla, se usa otro formato. Probado en Chromium imitando ese fallo; falta confirmarlo en un iPhone.
+- La exportación ya no acumula fotogramas en memoria y mantiene la pantalla encendida.
+### Changed
+- En iPhone, al terminar aparece **Guardar vídeo**, que abre el menú Compartir para guardarlo en Fotos.
+
 ## [6.0.2] - 2026-12-29
 ### Fixed
 - La app instalada podía seguir abriendo la versión anterior hasta 10 minutos. Ahora comprueba siempre con la web si hay una nueva, al abrirse y al volver a ella, y se actualiza sola si no hay ningún vídeo cargado. Si lo hay, muestra «Hay una versión nueva».

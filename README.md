@@ -10,13 +10,14 @@ Aplicación web para medir el tempo y la postura del swing de golf a partir de v
 - Comprueba el encuadre con la cámara antes de grabar: cuerpo entero, distancia, vista, móvil recto y bola, con avisos por voz.
 - Calcula el tempo con su margen y las medidas de postura.
 - Busca la bola en el vídeo y, si la ve, fija el impacto cuando sale. Si no, lo estima con las manos.
+- Dibuja la salida de la bola y el paso de la cabeza del palo por el impacto, cuando se distinguen en el vídeo.
 - Compara dos cámaras: de frente y desde atrás.
 - Exporta vídeo e imágenes y guarda swings en el navegador.
 - Sirve para zurdos y diestros.
 
 ## Qué no hace
 
-- **No mide la bola ni el palo.** Velocidad, smash, spin y lanzamiento necesitan un monitor. Si escribes sus datos, la app calcula el vuelo.
+- **No sustituye a un monitor.** De frente y a 240 fps estima la velocidad y la salida de la bola, sin contrastar. Velocidad exacta, smash, spin y lanzamiento necesitan un monitor. Si escribes sus datos, la app calcula el vuelo.
 - **No graba.** El navegador no llega a 240 fps, así que se graba con la app Cámara. «Comprobar encuadre» solo ayuda a colocar el móvil.
 - **No reconstruye el swing en 3D** ni sincroniza los relojes de los móviles.
 - De frente, los giros de hombros y caderas, el brazo guía y la rodilla al inicio son orientativos.

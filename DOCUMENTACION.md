@@ -47,7 +47,7 @@ La cámara y la exportación necesitan https o `localhost`.
 4. **Medición:** `grab()` recorre cada swing y guarda los 33 puntos del cuerpo por fotograma, suavizados.
 5. `phases()` estima las fases y `tempoPoints()` afina el top y el inicio.
 6. `autoView()` decide la vista: de frente si el ancho de hombros supera 0,5 torsos.
-7. `refineImpact()` busca la bola y fija el impacto en el último fotograma en que sigue en su sitio. Si no la ve, vale la estimación por las manos.
+7. `refineImpact()` busca la bola en el top y en la colocación, donde el palo puede taparla, y fija el impacto en el último fotograma en que sigue en su sitio. Si no la ve, vale la estimación por las manos.
 8. `metrics()` calcula las medidas y `render()` las muestra.
 
 Con dos o tres cámaras, `analyzeDual()` repite el proceso por vídeo. Los swings se emparejan por orden y coinciden en el impacto. No hay sincronización por reloj ni por sonido, ni reconstrucción 3D.
@@ -61,6 +61,8 @@ Con dos o tres cámaras, `analyzeDual()` repite el proceso por vídeo. Los swing
 | `PH.tp` | Resultado de `tempoPoints()` con decimales: `{tk, top, r}` |
 | `PH.TL` | Largo del torso en píxeles. Es la unidad de casi todas las distancias («torsos») |
 | `PH.slowF`, `PH.cap` | Factor de cámara lenta y fps de captura |
+| `PH.trace` | `{ball,club}`: puntos vistos `P[{t,x,y,f}]` en píxeles del vídeo; `f` es el fotograma analizado. `null` si no se ven |
+| `PH.vball` | Velocidad y salida estimadas de frente. Nunca alimenta `LM` ni el vuelo |
 | `PH.imBall` | `true` si el impacto se fijó con la bola |
 | `PH.measured` | Datos escritos desde el monitor |
 | `M` | Medidas: `{id, l, val, u, ok, d, st, tip}`; `st` es `ok`, `warn`, `bad` o `info` |
@@ -90,6 +92,11 @@ De frente, `kAd`, `arm`, `sh`, `hp` y `xf` son solo orientativos: en los clips d
 
 **Vuelo, `simulateBallFlight()`.** Integra resistencia y sustentación con coeficientes ajustados a las medias PGA Tour de TrackMan; los palos comprobados quedan a ±4 % de carry. Si falta el spin usa el típico del palo y lo indica. El rodado es una aproximación sin contrastar.
 
+**Trazado, `traceShot()`.** Se ejecuta después de `refineImpact()` y solo si el impacto se fijó con la bola. Lee todos los fotogramas reales (`SRC.pts`) alrededor del impacto.
+- *Desde atrás, `trackBallAway()`*: diferencia con ±3 fotogramas, manchas pequeñas y búsqueda por haces de una pista suave que se aleja y se encoge. Mínimo 9 puntos.
+- *De frente, `trackBallAcross()`*: busca por color una recta de 3 o más puntos que salga del sitio de la bola en el instante del impacto. Con el diámetro de la bola (42,67 mm) como regla estima la velocidad; sin contrastar.
+- *Palo, `trackClub()`*: desde las manos, la línea de píxeles en movimiento más larga; su extremo es la cabeza. Válido unas centésimas antes y después del impacto. Es 2D.
+
 **Comprobar encuadre, `openLiveCheck()` y `checkFrame()`.** Usa `getUserMedia`, la misma instancia de MediaPipe y el sensor de movimiento. Límites: altura del cuerpo entre el 24 % y el 55 % de la imagen, giro de hasta 2,5° e inclinación de hasta 8°. La bola debe aparecer en el mismo sitio en 3 de 5 intentos.
 
 ## 7. Superposición y profesionales
@@ -110,6 +117,10 @@ Para superponer un profesional real haría falta extraer los puntos de un vídeo
 | Vuelo, hierro 7 a 120 mph y 16,3° | Unas 170 yd de carry (TrackMan: 172) |
 | Encuadre | Vista y bola correctas en 6 vídeos, simulando la cámara |
 | Guardar y exportar MP4 | Funcionan en Chromium de escritorio |
+| Trazado desde atrás con hierro, 4 vídeos | Bola con 37-38 puntos (unos 0,2 s) y palo con 10-13 |
+| Trazado de frente con hierro, 3 vídeos | Bola con 4-5 puntos y palo con 8-13 |
+| Trazado con madera o driver, 3 vídeos | No se dibuja la bola: de frente sale en solo 1 o 2 fotogramas y desde atrás no se reconoce |
+| Velocidad de bola de frente | Entre 100 y 114 mph en 3 vídeos; el mismo vídeo dio 103 y 112 según el punto de partida. Sin contrastar |
 
 Los parámetros del tempo se ajustaron con 48 de esos 56 clips, así que el error real será algo mayor. Los clips son de 160 px.
 
@@ -126,9 +137,11 @@ El script contiene una copia en Python de `tempoPoints()`. Si cambias una, cambi
 ## 9. Problemas conocidos
 
 - Dos vídeos de abril (terminados en `063935000` y `063947000`) dan un tempo de 7,3 y 7,5. En uno, el palo está lejos de la bola poco antes de empezar: puede que se cuente un movimiento previo.
+- Comparación con Rory (`RORY`, `CMP`, `roryRows`, `drawShareCard` en `index.html`): mediana y rango de 6 tomas de `ExampleSwing/RORY MCILROY`, solo con hierros. El tempo es el de GolfDB (2,87), porque los clips no siempre empiezan antes de la subida; medido en ellos sale 2,3-2,6 desde atrás y 3,0-3,4 de frente. El brazo guía se excluye: variaba entre 122° y 164°. «Parecido» = dentro de su rango más el margen de `CMP`.
 - Lectura de fotogramas en iPhone: `wakeVideo`, `seekFrame`, `sendFrame` y `probeVideo` en `index.html`. Solo cambian algo si `IOS` es verdadero; en el ordenador se puede forzar desde la consola con `IOS=true;VIA='lienzo'`. El 29-12-2026 un iPhone 12 no detectó a nadie en `20261120_104554000_iOS.MOV`, que en el ordenador sí funciona. La corrección está probada solo en Chromium.
 - Los iPhone probados graban unos 178 fps de media en modo 240: faltan fotogramas. La app usa los tiempos reales, pero baja la precisión.
-- El análisis tarda: unos 3 minutos para un vídeo de 48 s.
+- El análisis tarda: unos 3 minutos para un vídeo de 48 s. El trazado añade unos 10-15 s por swing en el ordenador.
+- Trazado (`traceShot`): depende de que `refineImpact()` reconozca la bola. Con madera o driver falla casi siempre.
 - Inicio de sesión, compra de créditos y revisión del profesor son simulados. Con 0 créditos, la app pide «comprar» más, sin cobrar.
 - Queda código heredado: `drawInVideoStrobeEffect()` está desactivada (`opts.strobe` a 0) porque dibujaba una estela de palo simulada, y varias funciones de ventanas están definidas dos veces.
 - La superposición «Swing ideal» sigue mal los brazos en el top visto desde atrás.

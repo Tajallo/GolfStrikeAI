@@ -221,6 +221,10 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .photostrip-card canvas{width:100%;height:auto;display:block;border-radius:var(--r-s);background:#0c1113}
 @media (max-width:560px){.photostrip-grid{grid-template-columns:1fr 1fr}}
 
+.rory-row{display:grid;grid-template-columns:1fr 58px 58px 84px;gap:8px;align-items:center;min-height:44px;font-size:15px;border-top:1px solid var(--bd)}
+.rory-row b{text-align:right;font-variant-numeric:tabular-nums;font-weight:500;white-space:nowrap}.rory-row .d{color:var(--mu);font-weight:400}.rory-row.far .d{color:var(--wa);font-weight:600}
+.rory-row.head{border:0;min-height:32px;font-size:14px;color:var(--mu)}.rory-say{margin-top:12px;font-weight:500}
+.share-prev{background:var(--sunk);border-radius:12px;min-height:200px;max-height:52vh;overflow-y:auto}.share-prev img{display:block;width:100%;border-radius:12px}
 .pros{display:flex;flex-direction:column}
 .pro-row{display:grid;grid-template-columns:minmax(110px,150px) 1fr 52px;gap:12px;align-items:center;min-height:42px;font-size:15px}
 .pro-row .trk{position:relative;height:2px;background:var(--bd)}
@@ -480,6 +484,7 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
             <button type="button" class="on" data-o="sk">Esqueleto</button>
             <button type="button" class="on" data-o="tr">Manos</button>
             <button type="button" class="on" data-o="bt">Bola</button>
+            <button type="button" class="on" data-o="cl">Palo</button>
             <button type="button" data-o="gd">Guías</button>
             <button type="button" data-o="gh">Swing ideal</button>
           </div>
@@ -527,6 +532,7 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
     </div>
 
     <div class="analysis-pane" id="tab-pane-compare" hidden>
+      <div class="card" style="margin-bottom:16px"><h3>Tú frente a Rory McIlroy</h3><div id="rory-cmp"></div></div>
       <div class="card"><h3>Tu tempo frente a profesionales</h3><div class="pros" id="pros"></div>
         <p class="tempo-note">Mediana de cada jugador en vídeos a cámara lenta con las fases marcadas a mano (GolfDB, McNally et al., 2019).</p></div>
     </div>
@@ -657,54 +663,18 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
 <!-- 04. Pro Tour Comparison Modal -->
 
 
-<!-- 05. Social Share Shot Card Modal (Instagram Stories / WhatsApp) -->
+<!-- Ficha para compartir -->
 <div id="share-card-modal" class="modal-backdrop" hidden>
   <div class="modal-card" style="max-width:440px">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
-      <h3 style="display:flex;align-items:center;gap:8px">Ficha para Instagram Stories
-      </h3>
-      <button type="button" onclick="closeShareShotCardModal()" class="x" aria-label="Cerrar"><svg class="icon-svg sm" viewBox="0 0 24 24" style="stroke:currentColor"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <h3>Compartir mi swing</h3>
+      <button type="button" onclick="closeShareShotCardModal()" class="x" aria-label="Cerrar">✕</button>
     </div>
-
-    <!-- Preview Box in 9:16 vertical story format -->
-    <div style="background:linear-gradient(180deg,#0a1222 0%,#050811 100%);border:1.5px solid #1e2e4a;border-radius:16px;padding:16px;text-align:center;margin-bottom:14px;box-shadow:0 15px 35px rgba(0,0,0,0.8)">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-        <div style="display:flex;align-items:center;gap:6px">
-          <svg class="icon-svg sm" viewBox="0 0 24 24" style="stroke:var(--lime);fill:var(--lime)"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-          <b style="font-size:14px;color:#fff">GolfStrike AI</b>
-        </div>
-        <span style="font-size:10px;color:var(--lime);background:rgba(198,255,0,0.15);padding:2px 6px;border-radius:4px;font-weight:700">MODO ZURDO · 8I</span>
-      </div>
-
-      <div style="font-size:42px;font-weight:900;color:var(--lime);font-family:monospace;margin:6px 0" id="sc-total-val">
-        --
-      </div>
-
-      <canvas id="share-card-canvas" width="340" height="160" style="width:100%;height:auto;border-radius:8px;background:#000;margin:6px 0"></canvas>
-
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#060912;padding:8px;border-radius:8px;border:1px solid #141c2c;margin-top:8px">
-        <div>
-          <span style="display:block;font-size:9px;color:var(--mu);text-transform:uppercase">Smash Factor</span>
-          <b style="font-size:14px;color:var(--ok)" id="sc-smash">--</b>
-        </div>
-        <div>
-          <span style="display:block;font-size:9px;color:var(--mu);text-transform:uppercase">Ball Speed</span>
-          <b style="font-size:14px;color:#fff" id="sc-ball-spd">--</b>
-        </div>
-        <div>
-          <span style="display:block;font-size:9px;color:var(--mu);text-transform:uppercase">Launch</span>
-          <b style="font-size:14px;color:#fff" id="sc-launch">--</b>
-        </div>
-      </div>
-    </div>
-
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-      <button type="button" class="main" onclick="downloadShareCard()" style="margin-top:0">
-        <svg class="icon-svg sm" viewBox="0 0 24 24" style="margin-right:4px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Guardar Imagen
-      </button>
-      <button type="button" class="btn-action-tile demo" onclick="shareToWhatsApp()" style="margin-top:0">
-        <svg class="icon-svg sm" viewBox="0 0 24 24" style="margin-right:4px"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Enviar WhatsApp
-      </button>
+    <label id="share-rory-l" style="display:flex;align-items:center;gap:8px;min-height:44px"><input type="checkbox" id="share-rory" checked onchange="buildShareCard()"> Comparar con Rory McIlroy</label>
+    <div class="share-prev"><img id="share-img" alt="Vista previa de la ficha de tu swing"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px">
+      <button type="button" id="share-dl" onclick="downloadShareCard()">Descargar</button>
+      <button type="button" id="share-go" class="main" onclick="shareCard()">Compartir</button>
     </div>
   </div>
 </div>
@@ -739,6 +709,8 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
    <div class="chk-grid">
     <label><input type="checkbox" id="exp-sk" checked> Esqueleto y articulaciones</label>
     <label><input type="checkbox" id="exp-tr" checked> Trayectoria manos (A, T, I, F)</label>
+    <label><input type="checkbox" id="exp-bt" checked> Trazado de la bola</label>
+    <label><input type="checkbox" id="exp-cl" checked> Trazado del palo</label>
     <label><input type="checkbox" id="exp-gd"> Guías columna y caderas</label>
     <label><input type="checkbox" id="exp-gh"> Swing ideal (Ghost + cara)</label>
     <label><input type="checkbox" id="exp-hud" checked> Telemetría HUD (Fase y tempo)</label>
@@ -755,7 +727,8 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
   </div>
   <div style="display:flex;gap:10px;margin-top:16px">
    <button id="exp-cancel-btn" onclick="cancelOrCloseExport()" style="flex:1">Cancelar</button>
-   <button id="exp-go-btn" class="main" style="flex:2;padding:11px" onclick="runExport()">Generar y Descargar MP4</button>
+   <button id="exp-go-btn" class="main" style="flex:2;padding:11px" onclick="runExport()">Generar vídeo</button>
+   <button id="exp-share-btn" class="main" style="flex:2;padding:11px" hidden onclick="shareExport()">Guardar vídeo</button>
   </div>
  </div>
 </div>
@@ -1018,7 +991,7 @@ function syncCanvasToVideo() {
 }
 if (v) v.addEventListener('loadedmetadata', syncCanvasToVideo);
 window.addEventListener('resize', syncCanvasToVideo);
-let F=[],PH=null,M=[],miss=0,pose,last=null,lastWorld=null,opts={sk:1,tr:1,gd:0,gh:0,bt:1,strobe:0},SW=[],OFF=0,VIEW='dtl';
+let F=[],PH=null,M=[],miss=0,pose,last=null,lastWorld=null,opts={sk:1,tr:1,gd:0,gh:0,bt:1,cl:1,strobe:0},SW=[],OFF=0,VIEW='dtl';
 let credits=parseInt(localStorage.getItem('swingCredits')||'3');
 const updateCreditsUI=()=>{const el=$('credit-count');if(el)el.textContent=credits;localStorage.setItem('swingCredits',credits)};
 const lefty=()=>$('hand').value==='L',view=()=>$('view').value==='auto'?VIEW:$('view').value;
@@ -1149,18 +1122,20 @@ function remeasure(){
 // Impacto real: último fotograma en que la bola sigue en su sitio. Si no se ve la bola, se mantiene la estimación por las manos.
 async function refineImpact(t0,D){
  const n=F.length,at=i=>seekFrame(snap(t0+i/FPS)),full=document.createElement('canvas');full.width=v.videoWidth;full.height=v.videoHeight;
- await at(PH.ad);full.getContext('2d').drawImage(v,0,0);
- const C=(detectBallInVideo(full,F[PH.ad],PH,true)||[]).slice(0,12);if(!C.length)return;
+ // En la colocación el palo puede tapar la bola: se busca también en el top, cuando está despejada
+ const find=async i=>{await at(i);full.getContext('2d').drawImage(v,0,0);return(detectBallInVideo(full,F[PH.ad],PH,true)||[]).slice(0,12)};
+ const C=await find(PH.top);for(const b of await find(PH.ad))if(!C.some(c=>Math.hypot(c.x-b.x,c.y-b.y)<c.r+b.r))C.push(b);
+ if(!C.length)return;
  const P=C.map(b=>{const R=Math.max(3,Math.ceil(b.r)),c=document.createElement('canvas');c.width=c.height=2*R;return{b,R,g:c.getContext('2d',{willReadFrequently:true})}});
  const take=()=>P.map(({b,R,g})=>{g.drawImage(v,Math.round(b.x)-R,Math.round(b.y)-R,2*R,2*R,0,0,2*R,2*R);return g.getImageData(0,0,2*R,2*R).data});
  const diff=(a,b)=>{let d=0;for(let i=0;i<a.length;i+=4)d+=Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2]);return d/(a.length*.75)};
- const ad=take();await at(PH.top);const ref=take();
+ const ad=take();await at(Math.round((PH.tk+PH.top)/2));const half=take();await at(PH.top);const ref=take();
  const end=Math.min(n-1,PH.top+Math.round(Math.max(.6*PH.slowF,1.6*D)*FPS)),S=P.map(()=>[]);
  for(let k=PH.top;k<=end;k++){await at(k);take().forEach((x,j)=>S[j].push(diff(ref[j],x)))}
  let best=null;
  P.forEach(({b},j)=>{
   const d=S[j],gone=med(d.slice(-7));
-  if(gone<18||diff(ad[j],ref[j])>gone)return; // no desaparece, o no era la bola (en el address el palo puede taparla en parte)
+  if(gone<18||Math.min(diff(ad[j],ref[j]),diff(half[j],ref[j]))>gone*.6)return; // no desaparece, o no estaba ahí antes de bajar
   let last=0;d.forEach((x,i)=>{if(x<gone*.5)last=i});
   const im=PH.top+last;
   if(last<2||Math.abs(im-PH.im)>.06*PH.slowF*FPS)return; // a más de 60 ms reales de la estimación por las manos no es creíble
@@ -1168,8 +1143,138 @@ async function refineImpact(t0,D){
   const q=gone*b.confidence;if(!best||q>best.q)best={b,im,q};
  });
  if(!best)return;
- PH.detectedBall=best.b;PH.im=Math.min(n-2,best.im);PH.imBall=true;setTempo(PH);
+ // color de la bola en el top: en el impacto el palo puede tapar su centro
+ const j=P.findIndex(p=>p.b===best.b),R=P[j].R,rgb=[[],[],[]];for(let y=R-2;y<=R+1;y++)for(let x=R-2;x<=R+1;x++)rgb.forEach((c,k)=>c.push(ref[j][(y*2*R+x)*4+k]));
+ best.b.rgb=rgb.map(med);PH.detectedBall=best.b;PH.im=Math.min(n-2,best.im);PH.imBall=true;setTempo(PH);
  const g3=Math.round(Math.max(.15,.4*D)*FPS);PH.fin=PH.im+g3<n?arg(PH.H,PH.im+g3,n-1,p=>-p.y):n-1;
+}
+/* ---------- Trazado de la bola y del palo, fotograma a fotograma ---------- */
+const BALL_M=.04267; // diámetro reglamentario: sirve de regla
+// Regiones conectadas de una máscara: [cx,cy,ancho,alto,área]
+function regions(m,w,h,minA,maxA){
+ const out=[],st=new Int32Array(w*h);
+ for(let s=0;s<m.length;s++){
+  if(m[s]!==1)continue;let n=0,a=0,sx=0,sy=0,x0=w,x1=0,y0=h,y1=0;st[n++]=s;m[s]=2;
+  while(n){const p=st[--n],x=p%w,y=(p-x)/w;a++;sx+=x;sy+=y;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;
+   for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const X=x+dx,Y=y+dy;if(X<0||Y<0||X>=w||Y>=h)continue;const q=Y*w+X;if(m[q]===1){m[q]=2;st[n++]=q}}}
+  if(a>=minA&&a<=maxA)out.push([sx/a,sy/a,x1-x0+1,y1-y0+1,a]);
+ }
+ return out;
+}
+// Instantes reales de los fotogramas entre a y b
+function frameTimes(a,b){
+ if(SRC.pts)return SRC.pts.filter(t=>t>=a&&t<=b);
+ const d=1/SRC.nominal,o=[];for(let t=Math.ceil(a/d)*d;t<=b;t+=d)o.push(t);return o;
+}
+function makeReader(x0,y0,w,h){
+ const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d',{willReadFrequently:true});
+ return async t=>{if(CANCEL)throw Error('cancelado');await seekFrame(t+.0005);g.drawImage(v,x0,y0,w,h,0,0,w,h);return g.getImageData(0,0,w,h).data};
+}
+const pxDiff=(a,b,i)=>Math.max(Math.abs(a[i]-b[i]),Math.abs(a[i+1]-b[i+1]),Math.abs(a[i+2]-b[i+2]));
+
+// Desde atrás la bola se aleja: cada vez más pequeña y más lenta en la imagen. Se siguen varias hipótesis y gana la más larga y suave.
+async function trackBallAway(ti,ball,sf){
+ const W=v.videoWidth,H=v.videoHeight,r=ball.r,X0=Math.max(0,Math.round(ball.x-.32*W)),w=Math.min(W,Math.round(ball.x+.32*W))-X0,h=Math.min(H,Math.round(ball.y+3*r)),K=3;
+ const T=frameTimes(ti-.0005,ti+.24*sf),rd=makeReader(X0,0,w,h);if(T.length<12)return null;
+ const buf=[],m=new Uint8Array(w*h);let tr=[{P:[{t:T[0],x:ball.x,y:ball.y,s:2*r}],q:0}],col=null;
+ for(let j=0;j<T.length;j++){
+  buf[j]=await rd(T[j]);
+  if(!j&&ball.rgb)col=ball.rgb;else if(!j){const p=(Math.round(ball.y)*w+Math.round(ball.x-X0))*4;col=[buf[0][p],buf[0][p+1],buf[0][p+2]]}
+  const i=j-K;if(i<1)continue;
+  const A=buf[i],B=i>=K?buf[i-K]:buf[0],C=buf[j];if(i>K)buf[i-K-1]=null;
+  for(let p=0,k=0;p<m.length;p++,k+=4)m[p]=pxDiff(A,C,k)>13&&pxDiff(A,B,k)>13?1:0;
+  const R=regions(m,w,h,3,12*r*r).filter(b=>Math.max(b[2],b[3])<=3.2*r&&b[2]<=2.4*b[3]+2&&b[3]<=2.4*b[2]+2+r),nw=[];
+  for(const H0 of tr){
+   nw.push(H0);const L=H0.P[H0.P.length-1],dt=(T[i]-L.t)/sf;if(H0.P.length>1&&dt>.022||dt>.03)continue;
+   for(const b of R){
+    const x=b[0]+X0,y=b[1],dx=x-L.x,dy=y-L.y,s=Math.sqrt(b[2]*b[3]);let pen;if(dy>1.5*r||Math.hypot(dx,dy)<.5)continue;
+    if(H0.P.length===1){
+     const ds=Math.hypot(dx,dy);if(ds<1.2*r||ds>40*r*Math.max(1,dt/.006)||s<.8*r)continue;
+     const k=(Math.round(b[1])*w+Math.round(b[0]))*4,cd=Math.abs(A[k]-col[0])+Math.abs(A[k+1]-col[1])+Math.abs(A[k+2]-col[2]);if(cd>190)continue;pen=cd/190;
+    }else{
+     const Q=H0.P[H0.P.length-2],p0=(L.t-Q.t)/sf;let e=1e9,tol=1;
+     // la bola puede salir hasta 12 ms después del fotograma marcado como impacto: solo afecta a la primera velocidad
+     for(const late of H0.P.length===2?[0,.004,.008,.012]:[0]){const pd=p0-late;if(pd<.003)break;const vx=(L.x-Q.x)/pd,vy=(L.y-Q.y)/pd,tl=Math.max(3.5,.33*Math.hypot(vx,vy)*dt),er=Math.hypot(dx-vx*dt*.93,dy-vy*dt*.93);if(er/tl<e/tol){e=er;tol=tl}}
+     if(e>tol||s>1.45*L.s+1.5||s<.35*L.s-1)continue;pen=.8*e/tol+.3*Math.abs(s-L.s)/Math.max(L.s,3);
+    }
+    let gap=0;for(let k=i-1;k>0&&T[k]>L.t+1e-6;k--)gap++;
+    nw.push({P:[...H0.P,{t:T[i],x,y,s}],q:H0.q+1-pen-.4*gap});
+   }
+  }
+  nw.sort((a,b)=>b.q-a.q);tr=nw.slice(0,60);
+ }
+ const P=tr[0].P,n=P.length;if(n<9||tr[0].q<4)return null;
+ const z=(a,b)=>med(P.slice(a,b).map(p=>p.s)),third=Math.floor(n/3);
+ if(z(n-third)>.85*z(1,1+third))return null; // si no se aleja, no es la bola
+ return{kind:'away',P};
+}
+// De frente la bola cruza la imagen en línea recta: se busca por color y se exige que la recta salga del sitio de la bola en el instante del impacto
+async function trackBallAcross(ti,ball,sf,dir){
+ const W=v.videoWidth,H=v.videoHeight,r=ball.r,y0=Math.max(0,Math.round(ball.y-26*r)),h=Math.min(H,Math.round(ball.y+5*r))-y0,rd=makeReader(0,y0,W,h);
+ const T0=frameTimes(ti-.05*sf,ti+.0005),T1=frameTimes(ti+.001,ti+.06*sf).slice(0,14);if(!T0.length||T1.length<3)return null;
+ const f0=await rd(T0[0]),bx=Math.round(ball.x),by=Math.round(ball.y)-y0,px=(d,x,y)=>{const k=(Math.min(h-1,Math.max(0,y))*W+Math.min(W-1,Math.max(0,x)))*4;return[d[k],d[k+1],d[k+2]]};
+ const C=[],G=[],q=Math.max(1,Math.round(r*.3)),R=Math.round(2.6*r);
+ for(let a=-q;a<=q;a++)for(let b=-q;b<=q;b++)C.push(px(f0,bx+a,by+b));
+ for(let a=-R;a<=R;a++)G.push(px(f0,bx+a,by-R),px(f0,bx+a,by+R),px(f0,bx-R,by+a),px(f0,bx+R,by+a));
+ const md=L=>[0,1,2].map(i=>med(L.map(p=>p[i]))),c=md(C),g=md(G),u=c.map((x,i)=>x-g[i]),uu=u.reduce((s,x)=>s+x*x,0);if(uu<4900)return null; // la bola no destaca sobre el suelo
+ const m=new Uint8Array(W*h),find=(d,xa,xb,ya,yb)=>{
+  m.fill(0);for(let y=ya;y<yb;y++)for(let x=xa;x<xb;x++){const k=(y*W+x)*4,p0=d[k]-g[0],p1=d[k+1]-g[1],p2=d[k+2]-g[2],a=(p0*u[0]+p1*u[1]+p2*u[2])/uu;if(a>.5&&Math.abs(p0-a*u[0])+Math.abs(p1-a*u[1])+Math.abs(p2-a*u[2])<110)m[y*W+x]=1}
+  return regions(m,W,h,r*r*.8,r*r*12);
+ };
+ const D=[];let ox=bx,oy=by;
+ for(const t of T0.slice(0,5)){const b=find(t===T0[0]?f0:await rd(t),Math.max(0,bx-R),Math.min(W,bx+R),Math.max(0,by-R),Math.min(h,by+R)).sort((a,b)=>Math.hypot(a[0]-bx,a[1]-by)-Math.hypot(b[0]-bx,b[1]-by))[0];if(b&&Math.hypot(b[0]-bx,b[1]-by)<r){D.push(2*Math.sqrt(b[4]/Math.PI));ox=b[0];oy=b[1]}}
+ if(D.length<2)return null;const dia=med(D),N=[];
+ for(const t of T1){const d=await rd(t);find(d,0,W,0,h).forEach(b=>{if(b[4]>.45*dia*dia&&b[4]<2.6*dia*dia&&b[3]<1.7*dia&&(b[0]-ox)*dir>.3*dia)N.push({t,x:b[0],y:b[1],s:b[3],w:b[2]})})}
+ let best=null;const t0=T0[T0.length-1];
+ for(const a of N)for(const b of N){
+  if(b.t<=a.t)continue;const dt=b.t-a.t,vx=(b.x-a.x)/dt,vy=(b.y-a.y)/dt,sp=Math.hypot(vx,vy),mps=sp/dia*BALL_M*sf;if(vx*dir<=0||mps<8||mps>95)continue;
+  const th=((ox-a.x)*vx+(oy-a.y)*vy)/(sp*sp),off=Math.hypot(a.x+vx*th-ox,a.y+vy*th-oy),hit=a.t+th; // cuándo y a qué distancia pasa por el sitio de la bola
+  if(off>.9*dia||hit<t0-.004*sf||hit>T1[0]+.004*sf)continue;
+  const I=[];for(const t of T1){let k=null,e=.4*dia;for(const n of N)if(n.t===t){const q=Math.hypot(n.x-a.x-vx*(t-a.t),n.y-a.y-vy*(t-a.t));if(q<e){e=q;k=n}}if(k)I.push({...k,e})}
+  const q=I.length-I.reduce((s,n)=>s+n.e,0)/dia;if(I.length>=3&&(!best||q>best.q))best={q,I};
+ }
+ if(!best)return null;
+ // recta por mínimos cuadrados; el primer punto suele tocar aún la cara del palo
+ const I=best.I,n=I.length,mt=I.reduce((s,p)=>s+p.t,0)/n,mx=I.reduce((s,p)=>s+p.x,0)/n,my=I.reduce((s,p)=>s+p.y,0)/n,tt=I.reduce((s,p)=>s+(p.t-mt)**2,0);
+ const vx=I.reduce((s,p)=>s+(p.t-mt)*(p.x-mx),0)/tt,vy=I.reduce((s,p)=>s+(p.t-mt)*(p.y-my),0)/tt,mps=Math.hypot(vx,vy)/dia*BALL_M*sf;
+ return{kind:'across',P:[{t:t0,x:ox,y:oy+y0,s:dia},...I.map(p=>({t:p.t,x:p.x,y:p.y+y0,s:p.s}))],mps,launch:Math.atan2(-vy,Math.abs(vx))*180/Math.PI,rel:Math.hypot(1.2/dia,.03),n};
+}
+// Cabeza del palo: extremo de lo que se mueve en línea recta desde las manos, avanzando desde el impacto hacia los dos lados
+async function trackClub(ti,ball,hands,sf,face){ // de frente el palo se ve siempre casi igual de largo; desde atrás, no
+ const W=v.videoWidth,H=v.videoHeight,T=frameTimes(ti-.075*sf,ti+.095*sf),n=T.length;if(n<9)return null;
+ let i0=0;T.forEach((t,i)=>{if(Math.abs(t-ti)<Math.abs(T[i0]-ti))i0=i});
+ const k=Math.min(1,960/H),w=Math.round(W*k),h=Math.round(H*k),c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d',{willReadFrequently:true}),G=[];
+ for(const t of T){if(CANCEL)throw Error('cancelado');await seekFrame(t+.0005);g.drawImage(v,0,0,w,h);const d=g.getImageData(0,0,w,h).data,o=new Uint8Array(w*h*3);for(let p=0,q=0;p<d.length;p+=4){o[q++]=d[p];o[q++]=d[p+1];o[q++]=d[p+2]}G.push(o)}
+ const h0=hands(ti),L=Math.hypot(ball.x-h0.x,ball.y-h0.y)*k,a0=Math.atan2(ball.y-h0.y,ball.x-h0.x);if(L<40*k)return null;
+ const mv=(i,x,y)=>{if(x<1||y<1||x>=w-1||y>=h-1)return 0;const p=(y*w+x)*3,A=G[i];let r=255;for(const j of[i-2,i+2]){const B=G[j];if(B)r=Math.min(r,Math.max(Math.abs(A[p]-B[p]),Math.abs(A[p+1]-B[p+1]),Math.abs(A[p+2]-B[p+2])))}return r>22?1:0};
+ const look=(i,a1,span,len)=>{
+  const q=hands(T[i]),hx=q.x*k,hy=q.y*k;let best=null;
+  for(let a=a1-span;a<=a1+span;a+=.0125){
+   const cx=Math.cos(a),sy=Math.sin(a);let run=0,miss=0,hit=0,end=0;
+   for(let s=.22*L;s<1.45*L;s++){const x=Math.round(hx+cx*s),y=Math.round(hy+sy*s),on=mv(i,x,y)||mv(i,Math.round(x-sy),Math.round(y+cx))||mv(i,Math.round(x+sy),Math.round(y-cx));run++;if(on){hit++;end=s;miss=0}else if(++miss>(face?.35:.09)*L)break}
+   if(end<(face?.88:.45)*L||(face&&end>1.3*L))continue;const cov=hit/(end-.22*L+1),sc=cov*Math.min(1.1,end/len)-.25*Math.abs(a-a1)/span-.5*Math.max(0,Math.abs(end/len-1)-.15);
+   if(cov>(face?.5:.72)&&(!best||sc>best.sc))best={sc,a,end,x:(hx+cx*end)/k,y:(hy+sy*end)/k,t:T[i]};
+  }
+  return best;
+ };
+ const c0=look(i0,a0,face?.35:.22,L)||look(Math.max(0,i0-1),a0,.3,L);if(!c0)return null;
+ const side=s=>{const O=[];let a=c0.a,da=0,len=c0.end,miss=0;for(let i=i0+s;i>=0&&i<n&&miss<2;i+=s){const dt=Math.abs(T[i]-T[i-s])/sf,b=look(i,a+da*dt,Math.min(.6,.1+38*dt),len);if(!b||b.sc<.45){miss++;continue}const e=Math.abs(T[i]-(O.length?O[O.length-1].t:c0.t))/sf;da=(b.a-a)/e*.6+da*.4;a=b.a;if(!face)len=.6*len+.4*b.end;miss=0;O.push(b)}return O};
+ const A=side(-1).reverse(),B=side(1),Q=[...A,c0,...B];
+ // fuera los puntos sueltos que se apartan de sus vecinos
+ const P=Q.filter((p,i)=>{const a=Q[i-1],b=Q[i+1];if(!a||!b)return true;const u=(p.t-a.t)/(b.t-a.t);return Math.hypot(p.x-a.x-(b.x-a.x)*u,p.y-a.y-(b.y-a.y)*u)<.22*L/k});
+ return P.length>=7?{P:P.map(p=>({t:p.t,x:p.x,y:p.y})),L:L/k}:null;
+}
+async function traceShot(p,t0){
+ p.trace=p.vball=null;if(!p.imBall||!p.detectedBall||view()==='impact')return;
+ const ti=snap(t0+p.im/FPS)-.0005,sf=p.slowF||1,b=p.detectedBall,face=view()==='face',F0=F;
+ const hands=t=>{const q=Math.min(F0.length-1,Math.max(0,(t-t0)*FPS)),i=Math.floor(q),j=Math.min(F0.length-1,i+1),A=p.H[i],B=p.H[j];return{x:A.x+(B.x-A.x)*(q-i),y:A.y+(B.y-A.y)*(q-i)}};
+ try{
+  const ball=face?await trackBallAcross(ti,b,sf,lefty()?-1:1):await trackBallAway(ti,b,sf),club=await trackClub(ti,b,hands,sf,face);
+  const rel=o=>o&&{...o,P:o.P.map(q=>({...q,f:(q.t-t0)*FPS}))};
+  p.trace={ball:rel(ball),club:rel(club)};
+  // Velocidad solo a tiempo real y con los instantes exactos del archivo
+  if(ball&&ball.kind==='across'&&!p.slow&&SRC.pts&&SRC.nominal>=100&&ball.launch>-5&&ball.launch<60)p.vball={ball:Math.round(ball.mps/.44704),launch:Math.round(ball.launch*10)/10,spin:null,dir:null,club:null,video:true,rel:ball.rel};
+ }catch(e){if(CANCEL)throw e;console.warn('Sin trazado:',e)}
 }
 async function grab(t0,t1){
  const W=cv.width,H=cv.height,n=Math.floor((t1-t0)*FPS);let raw=[];miss=0;
@@ -1389,7 +1494,7 @@ function closeLiveCheck(){LIVE.run++;liveStopStream();if('speechSynthesis' in wi
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&LIVE.on)closeLiveCheck()});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(e=>console.warn('Sin uso sin conexión:',e));
 // Número de versión: súbelo en cada publicación. La app lo compara con el de la web al abrirse y al volver a ella.
-const APP_VERSION='6.0.2';let tUpdate=0;
+const APP_VERSION='6.2.0';let tUpdate=0;
 async function checkUpdate(manual){
  if(!manual&&Date.now()-tUpdate<60000)return;tUpdate=Date.now();
  try{
@@ -1477,7 +1582,7 @@ async function analyzeInternal(deductCredit=true){
     const t0=Math.max(k?K[k-1].b*dt+.3:0,(k===0&&K.length===1&&a*dt<7.0)?0:a*dt-Math.max(3.0,8.5*D));
     const t1=Math.min(v.duration-.05,b*dt+Math.max(.8,1.5*D));
     $('st').textContent=`Midiendo swing ${k+1} de ${K.length}…`;$('bar').style.width=(50+50*k/K.length)+'%';
-    const f=await grab(t0,t1);if(!f)continue;F=f;PH=phases(Math.round((tp-t0)*FPS),Math.round(Math.max(.25,.6*D)*FPS),D);if(!PH)continue;if(!vset&&$('view').value==='auto'){VIEW=autoView(f,PH.ad);vset=1}applyTiming(PH,D);PH.view=view();await refineImpact(t0,D);PH.G=ghostDims();OFF=t0;M=metrics();const curLM=computeLaunchMonitor(F,PH);PH.LM=curLM;SW.push({F,PH,M,LM:curLM,off:t0,miss})}
+    const f=await grab(t0,t1);if(!f)continue;F=f;PH=phases(Math.round((tp-t0)*FPS),Math.round(Math.max(.25,.6*D)*FPS),D);if(!PH)continue;if(!vset&&$('view').value==='auto'){VIEW=autoView(f,PH.ad);vset=1}applyTiming(PH,D);PH.view=view();await refineImpact(t0,D);$('st').textContent=`Siguiendo la bola del swing ${k+1}…`;await traceShot(PH,t0);PH.G=ghostDims();OFF=t0;M=metrics();const curLM=computeLaunchMonitor(F,PH);PH.LM=curLM;SW.push({F,PH,M,LM:curLM,off:t0,miss})}
   if(!SW.length)throw Error('No pude medir ningún swing completo.');
   $('sw').innerHTML=SW.map((_,i)=>`<option value="${i}">Swing ${i+1}</option>`).join('');
   $('bar').style.width='100%';$('ctl').hidden=$('ctl2').hidden=$('ctl-export').hidden=$('ph').hidden=false;$('out').hidden=false;
@@ -1664,7 +1769,7 @@ function render(){
   const alert=x.st==='bad'||x.st==='warn';
   return `<div class="m ${x.st}"><span class="m-title">${x.l}</span><span class="m-val">${f(x)}<span class="m-unit">${u(x)}</span></span>${g}<span class="m-sub">${x.ok?`Referencia: ${String(x.ok[0]).replace('.',',')} a ${String(x.ok[1]).replace('.',',')}${u(x)}. `:''}${alert||!x.ok?x.tip||'':''}</span></div>`}).join('');
  $('dg').innerHTML=diag().map(([c,t])=>`<div class="dg ${c}">${t}</div>`).join('');
- renderPros();
+ renderPros();renderRory();
 }
 
 function updateScrubberTelemetry(i) {
@@ -1834,6 +1939,7 @@ function renderOverlays(targetCtx,width,height,i,curF,curPH,curOpts,hudInfo=null
  if(curOpts.bt&&curPH.LM&&curPH.LM.ballOrigin){
   drawBallFlightOverlay(targetCtx,width,height,i,curPH,lw);
  }
+ drawTrace(targetCtx,curPH.trace,i,lw,curOpts.bt,curOpts.cl);
  if(curOpts.strobe&&curPH.LM){
   drawInVideoStrobeEffect(targetCtx,width,height,i,curPH,lw);
  }
@@ -1994,11 +2100,13 @@ function openExportModal(){
  if(!SW.length)return;
  $('exp-modal').hidden=false;
  $('exp-prog-wrap').hidden=true;
- $('exp-go-btn').disabled=false;
+ $('exp-go-btn').disabled=false;$('exp-go-btn').hidden=false;$('exp-share-btn').hidden=true;EXPFILES=[];
  $('exp-cancel-btn').textContent='Cancelar';
  $('exp-sk').checked=!!opts.sk;
  $('exp-tr').checked=!!opts.tr;
  $('exp-gd').checked=!!opts.gd;
+ $('exp-bt').checked=!!opts.bt;
+ $('exp-cl').checked=!!opts.cl;
  $('exp-gh').checked=!!opts.gh;
 }
 function closeExportModal(){
@@ -2014,14 +2122,44 @@ function cancelOrCloseExport(){
  }
 }
 
-async function getSupportedAvcCodec(width,height,fps){
- if(!window.VideoEncoder)return null;
- const codecs=['avc1.4d002a','avc1.640028','avc1.42e01f','avc1.4d001f'];
- for(const c of codecs){
+// H.264 en formato Annex B (con los datos del códec dentro del propio vídeo): separa sus unidades
+function nalUnits(d){
+ const at=[];for(let i=0;i+2<d.length;i++)if(!d[i]&&!d[i+1]&&d[i+2]===1){at.push(i);i+=2}
+ return at.map((a,k)=>{let e=k+1<at.length?at[k+1]:d.length;while(k+1<at.length&&e>a+3&&!d[e-1])e--;return d.subarray(a+3,e)}).filter(u=>u.length);
+}
+function toAvc(d,cfg){
+ const U=nalUnits(d),sps=U.find(u=>(u[0]&31)===7),pps=U.find(u=>(u[0]&31)===8);
+ if(!cfg.description&&sps&&pps)cfg.description=new Uint8Array([1,sps[1],sps[2],sps[3],255,225,sps.length>>8,sps.length&255,...sps,1,pps.length>>8,pps.length&255,...pps]);
+ const K=U.filter(u=>![7,8,9].includes(u[0]&31)),out=new Uint8Array(K.reduce((a,u)=>a+4+u.length,0));let o=0;
+ for(const u of K){new DataView(out.buffer).setUint32(o,u.length);out.set(u,o+4);o+=4+u.length}
+ return out;
+}
+// Codificador que entrega cada trozo listo para el MP4, con la ficha técnica (description) que necesita el archivo
+function makeEncoder(cfg,onChunk){
+ const annexb=cfg.avc?.format==='annexb',own={codec:cfg.codec,codedWidth:cfg.width,codedHeight:cfg.height},E={err:null,n:0,ready:false};
+ E.enc=new VideoEncoder({error:e=>{E.err=e;console.error(e)},output:(c,meta)=>{
   try{
-   const res=await VideoEncoder.isConfigSupported({codec:c,width,height,bitrate:6000000,framerate:fps});
-   if(res&&res.supported)return c;
-  }catch(e){}
+   let d=new Uint8Array(c.byteLength),dc=meta&&meta.decoderConfig;c.copyTo(d);
+   if(annexb){d=toAvc(d,own);dc=own.description?own:null}else if(!dc?.description)dc=null;
+   if(dc)E.ready=true;E.n++;onChunk&&onChunk(d,c.type,c.timestamp,c.duration||0,dc?{decoderConfig:dc}:undefined);
+  }catch(e){E.err=e}
+ }});
+ E.enc.configure(cfg);return E;
+}
+// Safari puede decir que admite un formato y luego no entregar nada útil: se prueba con un fotograma de verdad
+async function findEncoderConfig(width,height,framerate,bitrate){
+ if(!window.VideoEncoder||typeof Mp4Muxer==='undefined')return null;
+ const c=document.createElement('canvas');c.width=width;c.height=height;c.getContext('2d').fillRect(0,0,width,height);
+ for(const format of['avc','annexb'])for(const codec of['avc1.4d002a','avc1.640028','avc1.640033','avc1.42e01f','avc1.4d001f']){
+  const cfg={codec,width,height,bitrate,framerate,avc:{format}};let E;
+  try{
+   if(!(await VideoEncoder.isConfigSupported(cfg)).supported)continue;
+   E=makeEncoder(cfg);
+   for(let i=0;i<2;i++){const f=new VideoFrame(c,{timestamp:i*33333});E.enc.encode(f,{keyFrame:!i});f.close()}
+   await Promise.race([E.enc.flush(),new Promise((_,no)=>setTimeout(()=>no(Error('sin respuesta')),4000))]);
+   if(E.ready&&!E.err)return cfg;
+  }catch(e){console.warn('Codificador descartado:',codec,format,e)}
+  finally{try{E&&E.enc.close()}catch(e){}}
  }
  return null;
 }
@@ -2050,30 +2188,19 @@ async function exportSingleSwing(swingIdx,totalCount,userOpts){
  const frameDurationUs=Math.round(1000000/(FPS*speed));
  const totalFrames=s.F.length;
 
- const avcCodec=typeof Mp4Muxer!=='undefined'?await getSupportedAvcCodec(encW,encH,outputFps):null;
+ const encCfg=await findEncoderConfig(encW,encH,outputFps,Math.min(12000000,Math.max(3000000,encW*encH*3)));
 
- if(avcCodec&&typeof Mp4Muxer!=='undefined'&&window.VideoEncoder){
+ if(encCfg){
   const muxer=new Mp4Muxer.Muxer({
    target:new Mp4Muxer.ArrayBufferTarget(),
    video:{codec:'avc',width:encW,height:encH},
    fastStart:'in-memory'
   });
-  let encErr=null;
-  const videoEncoder=new VideoEncoder({
-   output:(chunk,meta)=>muxer.addVideoChunk(chunk,meta),
-   error:e=>{encErr=e;console.error(e)}
-  });
-  videoEncoder.configure({
-   codec:avcCodec,
-   width:encW,
-   height:encH,
-   bitrate:Math.min(12000000,Math.max(3000000,encW*encH*3)),
-   framerate:outputFps
-  });
+  const E=makeEncoder(encCfg,(d,type,ts,dur,meta)=>muxer.addVideoChunkRaw(d,type,ts,dur||frameDurationUs,meta)),videoEncoder=E.enc;
 
   for(let i=0;i<totalFrames;i++){
    if(abortExport)break;
-   await safeSeek(s.off+i/FPS);
+   await (IOS?seekFrame:safeSeek)(s.off+i/FPS);
    expCtx.drawImage(v,0,0,encW,encH);
    if(scale!==1){
     expCtx.save();
@@ -2083,6 +2210,8 @@ async function exportSingleSwing(swingIdx,totalCount,userOpts){
    }else{
     renderOverlays(expCtx,encW,encH,i,s.F,s.PH,userOpts.opts,userOpts.hud?s:null);
    }
+   if(E.err)throw E.err;
+   while(videoEncoder.encodeQueueSize>4&&!E.err)await new Promise(r=>setTimeout(r,5)); // sin esto el móvil acumula fotogramas en memoria
    const timestampUs=i*frameDurationUs;
    const vf=new VideoFrame(expCv,{timestamp:timestampUs});
    videoEncoder.encode(vf,{keyFrame:i%Math.max(1,outputFps)===0});
@@ -2103,9 +2232,11 @@ async function exportSingleSwing(swingIdx,totalCount,userOpts){
   }
   $('exp-prog-sub').textContent='Finalizando empaquetado MP4...';
   await videoEncoder.flush();
-  muxer.finalize();
+  if(E.err)throw E.err;
+  if(!E.ready)throw Error(`el codificador no ha entregado un vídeo válido (${encCfg.codec}, ${E.n} de ${totalFrames} fotogramas)`);
+  videoEncoder.close();muxer.finalize();
   const blob=new Blob([muxer.target.buffer],{type:'video/mp4'});
-  downloadBlob(blob,`golf-swing-${swingIdx+1}-${speed}x.mp4`);
+  deliverVideo(blob,`golf-swing-${swingIdx+1}-${speed}x.mp4`);
  }else{
   $('exp-prog-sub').textContent='Grabando mediante MediaRecorder...';
   const stream=expCv.captureStream(outputFps);
@@ -2117,7 +2248,7 @@ async function exportSingleSwing(swingIdx,totalCount,userOpts){
    rec.onstop=()=>{
     const ext=(mime&&mime.includes('mp4'))?'mp4':'webm';
     const blob=new Blob(chunks,{type:mime||'video/webm'});
-    downloadBlob(blob,`golf-swing-${swingIdx+1}-${speed}x.${ext}`);
+    if(!abortExport)deliverVideo(blob,`golf-swing-${swingIdx+1}-${speed}x.${ext}`);
     resolve();
    };
   });
@@ -2125,7 +2256,7 @@ async function exportSingleSwing(swingIdx,totalCount,userOpts){
   rec.start();
   for(let i=0;i<totalFrames;i++){
    if(abortExport)break;
-   await safeSeek(s.off+i/FPS);
+   await (IOS?seekFrame:safeSeek)(s.off+i/FPS);
    expCtx.drawImage(v,0,0,encW,encH);
    if(scale!==1){
     expCtx.save();
@@ -2145,9 +2276,19 @@ async function exportSingleSwing(swingIdx,totalCount,userOpts){
  }
 }
 
+// En iPhone el vídeo se guarda desde el menú Compartir, que solo se abre con un toque: se deja preparado un botón
+let EXPFILES=[];
+function deliverVideo(blob,name){
+ const f=new File([blob],name,{type:blob.type.split(';')[0]});
+ if(IOS&&navigator.canShare&&navigator.canShare({files:[f]}))EXPFILES.push(f);else downloadBlob(blob,name);
+}
+async function shareExport(){
+ try{await navigator.share({files:EXPFILES});closeExportModal()}
+ catch(e){if(e.name!=='AbortError')EXPFILES.forEach(f=>downloadBlob(f,f.name))}
+}
 async function runExport(){
  if(isExporting||!SW.length)return;
- isExporting=true;
+ isExporting=true;EXPFILES=[];$('exp-share-btn').hidden=true;let lock=null;try{lock=await navigator.wakeLock.request('screen')}catch(e){}
  abortExport=false;
  $('exp-go-btn').disabled=true;
  $('exp-cancel-btn').textContent='Cancelar';
@@ -2166,6 +2307,8 @@ async function runExport(){
    sk:$('exp-sk').checked?1:0,
    tr:$('exp-tr').checked?1:0,
    gd:$('exp-gd').checked?1:0,
+   bt:$('exp-bt').checked?1:0,
+   cl:$('exp-cl').checked?1:0,
    gh:$('exp-gh').checked?1:0
   }
  };
@@ -2179,18 +2322,25 @@ async function runExport(){
    await exportSingleSwing(swingsToExport[sIdx],swingsToExport.length,userOpts);
   }
   if(!abortExport){
-   $('exp-prog-lbl').textContent='¡Vídeo exportado y descargado con éxito!';
-   $('exp-prog-sub').textContent='El archivo MP4 se ha guardado en tu equipo.';
-   setTimeout(()=>{closeExportModal()},2000);
+   if(EXPFILES.length){
+    $('exp-prog-lbl').textContent='Vídeo listo';
+    $('exp-prog-sub').textContent='Pulsa el botón y, en el menú de compartir, elige «Guardar vídeo» para tenerlo en Fotos.';
+    $('exp-share-btn').hidden=false;$('exp-go-btn').hidden=true;$('exp-share-btn').scrollIntoView({block:'end',behavior:'smooth'});
+   }else{
+    $('exp-prog-lbl').textContent='¡Vídeo exportado y descargado con éxito!';
+    $('exp-prog-sub').textContent='El archivo se ha guardado en tu equipo.';
+    setTimeout(()=>{closeExportModal()},2000);
+   }
   }else{
    $('exp-prog-lbl').textContent='Exportación cancelada.';
    $('exp-prog-sub').textContent='';
   }
  }catch(err){
   console.error(err);
-  alert('Error durante la exportación: '+err.message);
+  $('exp-prog-lbl').textContent='No se ha podido exportar';$('exp-prog-sub').textContent='';
+  alert('Error durante la exportación: '+(err.message||err.name));
  }finally{
-  isExporting=false;
+  isExporting=false;if(lock)lock.release().catch(()=>0);
   abortExport=false;
   $('exp-go-btn').disabled=false;
   $('exp-cancel-btn').textContent='Cerrar';
@@ -2585,12 +2735,18 @@ function renderLaunchMonitor(){
  const f = LM.flight || {};
  $('lm-spin').textContent = orDash(LM.spinRate) + (LM.spinTypical ? ' (típico)' : '');
  $('lm-hang-time').textContent = LM.flight ? `Vuelo de ${String(f.flight_time_s).replace('.',',')} s, con un descenso de ${String(f.descent_deg).replace('.',',')}°.`
-  : LM.measured ? 'Falta el spin para calcular el vuelo.' : 'El vídeo no puede medir la bola. Si tienes un monitor de lanzamiento, introduce sus datos y verás aquí el vuelo de este swing.';
+  : LM.measured ? 'Falta el spin para calcular el vuelo.' : shotText();
  $('lm-traj-cv').hidden = !LM.flight;
  drawFlightTrajectory($('lm-traj-cv'), LM.flight);
  renderGolfboyHUD();
 }
 
+// Lo que se ha podido ver de la bola en el vídeo. La velocidad es una estimación sin contrastar con un monitor: nunca alimenta el vuelo
+function shotText(){
+ const b=PH&&PH.trace&&PH.trace.ball,e=PH&&PH.vball,m='Para calcular el vuelo, introduce los datos de un monitor de lanzamiento.';
+ if(e){const imp=calibConfig.units==='imperial',u=imp?e.ball:e.ball*1.60934,r=Math.max(.1,e.rel);return `Estimado con el vídeo, sin contrastar con un monitor: bola a ${Math.round(u*(1-r)/5)*5}–${Math.round(u*(1+r)/5)*5} ${imp?'mph':'km/h'} y salida a unos ${Math.round(e.launch)}°. Solo vale con la cámara recta y de frente. ${m}`}
+ return b?`La trayectoria de la bola está dibujada sobre el vídeo. Desde esta vista no se puede medir su velocidad. ${m}`:`En este vídeo no se ha podido seguir la bola. ${m}`;
+}
 function recalcFlight(){
  if(SW.length && PH){
   LM = computeLaunchMonitor(F, PH);
@@ -2679,10 +2835,25 @@ function drawFlightTrajectory(canvas, flight){
  ctx.fillText(flight.carry_m + ' m', carryX, groundY - 8);
 }
 
+// Trazado medido: solo puntos en los que se ha visto la bola o la cabeza del palo
+function drawTrace(g,tr,i,lw,ball,club){
+ if(!tr)return;
+ const go=(o,color,dots)=>{
+  const P=o.P.filter(p=>p.f<=i+.5);if(P.length<2)return;
+  const S=P.map((p,k)=>{const a=P[k-1],b=P[k+1];return a&&b&&k>1?{x:(a.x+2*p.x+b.x)/4,y:(a.y+2*p.y+b.y)/4}:p});
+  g.save();g.lineCap=g.lineJoin='round';
+  for(const[c,w]of[['rgba(0,0,0,.35)',lw*2.1],[color,lw*1.2]]){g.strokeStyle=c;g.lineWidth=w;g.beginPath();S.forEach((p,k)=>k?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y));g.stroke()}
+  if(dots){const e=S[S.length-1];g.fillStyle='#fff';g.beginPath();g.arc(e.x,e.y,lw*1.3,0,7);g.fill()}
+  g.restore();
+ };
+ if(club&&tr.club)go(tr.club,'#ff8a3d',false);
+ if(ball&&tr.ball)go(tr.ball,'#ffe14a',true);
+}
+
 function drawBallFlightOverlay(targetCtx, width, height, i, curPH, lw){
  if(!curPH.LM || !curPH.LM.ballOrigin || !curPH.LM.ballOrigin.detected) return;
  const lm = curPH.LM, orig = lm.ballOrigin;
- if(i > curPH.im && !lm.flight) return; // sin datos del monitor no se inventa la trayectoria
+ if(i > curPH.im) return; // después del impacto se dibuja solo lo que se ha visto: drawTrace
 
  // 1. PRE-IMPACT AND AT IMPACT (Address -> Takeaway -> Top -> Downswing -> Impact):
  // Display TrackMan-style optical target reticle on the detected ball
@@ -2782,146 +2953,9 @@ function drawBallFlightOverlay(targetCtx, width, height, i, curPH, lw){
   }
   targetCtx.restore();
  }
-
- // 2. POST-IMPACT (Impact -> Follow-Through -> Finish):
- // Launch 3D Trajectory Tracer from the detected ball position
- if (i >= curPH.im && lm.flight) {
-  const framesSince = i - curPH.im;
-  const maxShowFrames = Math.round(FPS * 0.7);
-  if(framesSince > maxShowFrames) return;
-
-  const progress = Math.min(1.0, framesSince / (FPS * 0.45));
-  const launchRad = lm.launchAngle * Math.PI / 180;
-  const maxDistPx = width * 0.75;
-  const curDistPx = maxDistPx * Math.pow(progress, 0.85);
-
-  const endX = orig.x + lm.dirSign * curDistPx * Math.cos(launchRad);
-  const endY = orig.y - curDistPx * Math.sin(launchRad) + (curDistPx * curDistPx * 0.00035);
-
-  targetCtx.save();
-  // Ground tee origin ring
-  targetCtx.beginPath();
-  targetCtx.strokeStyle = orig.color === 'yellow' ? 'rgba(210, 255, 40, 0.4)' : 'rgba(0, 230, 164, 0.4)';
-  targetCtx.lineWidth = lw * 0.7;
-  targetCtx.arc(orig.x, orig.y, orig.r || (lw * 1.4), 0, Math.PI * 2);
-  targetCtx.stroke();
-
-  // Glowing tracer line
-  targetCtx.beginPath();
-  targetCtx.strokeStyle = orig.color === 'yellow' ? 'rgba(210, 255, 40, 0.88)' : 'rgba(0, 230, 164, 0.88)';
-  targetCtx.lineWidth = lw * 1.5;
-  targetCtx.lineCap = 'round';
-  targetCtx.moveTo(orig.x, orig.y);
-  targetCtx.lineTo(endX, endY);
-  targetCtx.stroke();
-
-  // Ball projectile head
-  targetCtx.fillStyle = '#ffffff';
-  targetCtx.shadowColor = orig.color === 'yellow' ? '#D2FF28' : '#00e6a4';
-  targetCtx.shadowBlur = 12;
-  targetCtx.beginPath();
-  targetCtx.arc(endX, endY, lw * 1.6, 0, Math.PI * 2);
-  targetCtx.fill();
-  targetCtx.restore();
- }
 }
 
 
-
-function drawGolfboyStrobeCanvas(canvas, curLM) {
- if (!canvas) return;
- const ctx = canvas.getContext('2d');
- const w = canvas.width, h = canvas.height;
- ctx.clearRect(0, 0, w, h);
-
- // Turf grass background
- const gradGrass = ctx.createLinearGradient(0, 0, 0, h);
- gradGrass.addColorStop(0, '#166534');
- gradGrass.addColorStop(0.5, '#15803d');
- gradGrass.addColorStop(1, '#14532d');
- ctx.fillStyle = gradGrass;
- ctx.fillRect(0, 0, w, h);
-
- // Mat mat texture grid lines
- ctx.strokeStyle = 'rgba(255,255,255,0.06)';
- ctx.lineWidth = 1;
- for (let x = 0; x < w; x += 25) {
-  ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
- }
-
- // Ball position (left center or center depending on handedness)
- const ballX = lefty() ? w * 0.32 : w * 0.68;
- const ballY = h * 0.52;
- const ballR = 9;
-
- // Draw Clubhead Strobe multi-frame positions (14 frames entering and leaving)
- const numFrames = 15;
- const dir = lefty() ? -1 : 1; // Lefty swings right-to-left through ball
-
- for (let f = 0; f < numFrames; f++) {
-  const t = (f - 8) / 7.0; // t from -1.14 (entry) to +0.86 (follow through)
-  // Parabolic swing path curve
-  const cx = ballX + t * (w * 0.36) * dir;
-  const cy = ballY + Math.pow(t, 2) * (h * 0.28) - (t * 6);
-  const angle = (t * 0.55) * dir;
-  const alpha = Math.max(0.2, 1.0 - Math.abs(t) * 0.65);
-
-  ctx.save();
-  ctx.translate(cx, cy);
-  ctx.rotate(angle);
-  ctx.globalAlpha = alpha;
-
-  // Club head iron profile
-  ctx.fillStyle = f === 8 ? '#f8fafc' : '#94a3b8';
-  ctx.strokeStyle = '#0f172a';
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.roundRect(-7, -14, 15, 28, 4);
-  ctx.fill();
-  ctx.stroke();
-
-  // Grooves on face
-  ctx.strokeStyle = 'rgba(0,0,0,0.5)';
-  ctx.lineWidth = 1;
-  for (let g = -8; g <= 8; g += 4) {
-   ctx.beginPath(); ctx.moveTo(-4, g); ctx.lineTo(5, g); ctx.stroke();
-  }
-
-  // Shaft hint
-  ctx.strokeStyle = 'rgba(226,232,240,0.4)';
-  ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.moveTo(0, 14); ctx.lineTo(-dir * 25, 45); ctx.stroke();
-
-  ctx.restore();
- }
-
- // Draw White Golf Ball on mat
- ctx.save();
- ctx.shadowColor = 'rgba(0,0,0,0.6)';
- ctx.shadowBlur = 10;
- ctx.shadowOffsetY = 4;
- ctx.fillStyle = '#ffffff';
- ctx.beginPath();
- ctx.arc(ballX, ballY, ballR, 0, 7);
- ctx.fill();
-
- // Ball dimples texture
- ctx.fillStyle = 'rgba(203,213,225,0.7)';
- ctx.beginPath(); ctx.arc(ballX - 3, ballY - 2, 2, 0, 7); ctx.fill();
- ctx.beginPath(); ctx.arc(ballX + 2, ballY + 3, 1.8, 0, 7); ctx.fill();
- ctx.beginPath(); ctx.arc(ballX + 3, ballY - 3, 1.5, 0, 7); ctx.fill();
- ctx.restore();
-
- // Target line pointer arrow
- ctx.strokeStyle = 'rgba(198,255,0,0.75)';
- ctx.lineWidth = 2;
- ctx.setLineDash([5, 4]);
- ctx.beginPath();
- ctx.moveTo(ballX, ballY);
- ctx.lineTo(ballX + dir * 60, ballY - 12);
- ctx.stroke();
- ctx.setLineDash([]);
-}
 
 function renderGolfboyHUD() {
  if (!LM) return;
@@ -2949,6 +2983,7 @@ function closeTwoPhonesHelpModal() { $('two-phones-modal').hidden = true; }
 
 function resetUpload() {
  if (ANALYZING || BUSY) return stopAnalysis().then(resetUpload);
+ $('view').value = 'auto';
  stagedUploads = [];
  if ($('upload-manager-box')) $('upload-manager-box').hidden = true;
  multiFiles = { face: null, dtl: null, impact: null };
@@ -2975,6 +3010,7 @@ function handleSmartUpload(fileList) {
   if (ANALYZING || BUSY) return stopAnalysis().then(() => handleSmartUpload(fileList));
   $('cam-switcher-bar').hidden = true; $('bar').style.width = 0;
   if (fileList.length > 3) showToast('Como mucho 3 vídeos: se usan los 3 primeros.');
+  if (stagedUploads.length) $('view').value = 'auto'; // al cambiar de vídeo no se arrastra la vista del anterior
   stagedUploads = [];
   Array.from(fileList).slice(0, 3).forEach((f, idx) => {
     let role = fileList.length === 1 ? 'auto' : 'face'; // con un solo vídeo, el encuadre se detecta al analizar
@@ -3386,41 +3422,152 @@ function downloadPhotoStrip() {
 }
 
 /* ==========================================================
-   📤 05. SHARE SHOT CARD FOR SOCIAL NETWORKS
+   📤 05. FICHA PARA COMPARTIR Y COMPARACIÓN CON RORY
    ========================================================== */
 const tempoText = () => { const t = M.find(x => x.id === 'tempo'); return t ? t.val.toFixed(1) + ':1' : '--'; };
-function openShareShotCardModal() {
- if (!LM) recalcFlight();
- $('share-card-modal').hidden = false;
- if (LM) {
-  $('sc-total-val').textContent = LM.flight ? LM.flight.total_yd + ' yd' : 'Tempo ' + tempoText();
-  $('sc-ball-spd').textContent = LM.ballSpeed_mph == null ? '--' : LM.ballSpeed_mph + ' mph';
-  $('sc-smash').textContent = orDash(LM.smash, 2);
-  $('sc-launch').textContent = LM.launchAngle == null ? '--' : LM.launchAngle.toFixed(1) + '°';
-  drawGolfboyStrobeCanvas($('share-card-canvas'), LM);
+// Rory McIlroy con hierros, medido con esta misma app en vídeos públicos a cámara lenta: 4 tomas desde atrás y 2 de frente.
+// [mediana, mínimo, máximo]. El tempo es la mediana de GolfDB. El brazo guía no se incluye: variaba 40° entre tomas suyas.
+const RORY={
+ dtl:{n:4,tempo:[2.87,2.34,2.87],spAd:[33.6,33.1,39.5],spLoss:[3.7,3.1,3.8],kAd:[160.7,158.1,162],kIm:[158.9,152.1,165.7],hr:[.15,.11,.17],ee:[-.01,-.12,.06],ho:[.02,-.06,.05]},
+ face:{n:2,tempo:[2.87,2.87,3.43],spAd:[1.8,.2,3.4],hs:[.09,.04,.14],hr:[.19,.16,.22]},
+ // Silueta en inicio, top, impacto y final: x,y de cabeza, hombros, codos, muñecas, caderas, rodillas, tobillos y pies (milésimas de su altura al inicio)
+ pose:{dtl:[[372,-1000,196,-980,224,-956,160,-777,204,-717,209,-572,235,-516,-24,-621,-37,-604,52,-332,31,-271,31,-60,-31,60,160,13,119,116],[353,-986,285,-915,166,-1008,105,-1005,49,-1051,-34,-1145,-25,-1158,30,-604,-78,-634,147,-313,-19,-302,27,-44,-48,68,146,48,82,138],[314,-927,165,-983,186,-921,181,-794,146,-715,234,-626,242,-547,-27,-632,-22,-592,62,-355,38,-266,15,-91,-35,58,148,-13,110,116],[261,-1137,101,-1070,249,-1034,-98,-1147,109,-1178,-108,-1324,-7,-1324,-21,-660,96,-644,-9,-349,108,-358,-16,-42,176,-48,-42,6,184,18]],
+  face:[[-78,-1000,122,-1005,-192,-951,67,-742,-138,-706,26,-523,-28,-494,70,-645,-100,-628,115,-309,-142,-305,162,4,-162,-4,161,123,-195,113],[-133,-1020,42,-1030,-154,-997,-143,-985,-246,-1077,-236,-1178,-260,-1212,86,-579,-68,-587,95,-242,-141,-282,161,25,-145,-7,165,136,-182,116],[-15,-912,182,-991,-105,-924,179,-701,-52,-698,65,-475,9,-486,200,-607,42,-590,217,-274,-1,-260,204,28,-126,3,201,141,-171,121],[160,-1128,108,-1052,147,-1047,37,-1234,110,-1179,-34,-1343,-12,-1319,175,-601,197,-581,150,-264,161,-250,140,23,-25,39,178,148,-114,160]]}
+};
+const POSE_PTS=[0,11,12,13,14,15,16,23,24,25,26,27,28,31,32],POSE_BONES=[[1,2],[1,3],[3,5],[2,4],[4,6],[1,7],[2,8],[7,8],[7,9],[9,11],[8,10],[10,12],[11,13],[12,14]],PH_KEYS=['ad','top','im','fin'],PH_NAMES=['Inicio','Top','Impacto','Final'];
+// Margen propio de la medida, etiqueta corta y frase cuando Rory hace menos o más que tú (solo se destaca lo que conviene trabajar)
+const CMP={
+ tempo:[.4,'Tempo','Subida más lenta respecto a la bajada.','Subida más rápida respecto a la bajada.'],
+ spAd:[3,'Columna al inicio','Columna más inclinada al inicio.','Columna menos inclinada al inicio.'],
+ spLoss:[3,'Postura perdida al impacto','El cuerpo cambia más de inclinación hasta el impacto.',''],
+ kAd:[5,'Rodilla guía al inicio','Rodilla guía más estirada al inicio.','Rodilla guía más flexionada al inicio.'],
+ kIm:[6,'Rodilla guía al impacto','Rodilla guía más estirada en el impacto.','Rodilla guía más flexionada en el impacto.'],
+ hs:[.06,'Cabeza a un lado en el top','La cabeza se va más hacia un lado al subir.',''],
+ hr:[.05,'Cabeza arriba o abajo','La cabeza cambia más de altura hasta el impacto.',''],
+ ee:[.06,'Caderas hacia la bola','Las caderas se acercan más a la bola en la bajada.',''],
+ ho:[.06,'Manos lejos del cuerpo','Las manos llegan más separadas del cuerpo al impacto.','']
+};
+function roryRows(){
+ const R=RORY[view()];if(!R)return[];
+ return M.filter(m=>R[m.id]&&CMP[m.id]).map(m=>{
+  const[mid,lo,hi]=R[m.id],[tol,name,more,less]=CMP[m.id],d=m.val-mid,far=m.val>hi+tol?1:m.val<lo-tol?-1:0,num=x=>x.toFixed(m.d).replace('-','−').replace('.',',')+(m.u==='TL'?'':unit(m).replace(':1',' : 1'));
+  const r=+d.toFixed(m.d);
+  return{id:m.id,name,you:num(m.val),rory:num(mid),diff:(r>0?'+':'')+num(r).replace(' : 1',''),far,say:far>0?more:far<0?less:'',rank:Math.abs(d)/tol};
+ });
+}
+const roryAdvice=rows=>rows.filter(r=>r.say).sort((a,b)=>b.rank-a.rank).slice(0,2).map(r=>r.say);
+const roryNote=()=>`Rory McIlroy con hierros, medido con esta misma app en ${RORY[view()].n} vídeos a cámara lenta. El tempo es su mediana en GolfDB. Es una referencia, no un objetivo: con una sola cámara, las diferencias pequeñas no cuentan.`;
+function renderRory(){
+ const rows=roryRows(),el=$('rory-cmp');if(!el)return;
+ if(!rows.length){el.innerHTML='<p class="tempo-note">Disponible con vídeos de frente o desde atrás.</p>';return}
+ const adv=roryAdvice(rows);
+ el.innerHTML=`<div class="rory-row head"><span></span><b>Tú</b><b>Rory</b><b>Diferencia</b></div>`+rows.map(r=>`<div class="rory-row ${r.say?'far':''}"><span>${r.name}</span><b>${r.you}</b><b>${r.rory}</b><b class="d">${r.far?r.diff:'Parecido'}</b></div>`).join('')
+ +(adv.length?`<p class="rory-say">Lo que más os separa: ${adv.map(a=>a[0].toLowerCase()+a.slice(1).replace(/\.$/,'')).join('; ')}.</p>`:'')+`<p class="tempo-note">${roryNote()} Cabeza, caderas y manos, en proporción al torso.</p>`;
+}
+function wrapText(g,text,x,y,w,lh){let l='';for(const t of text.split(' ')){if(l&&g.measureText(l+' '+t).width>w){g.fillText(l,x,y);y+=lh;l=t}else l=l?l+' '+t:t}if(l)g.fillText(l,x,y);return y+lh}
+function drawPose(g,P,cx,cy,k,color,lw){
+ const p=i=>[cx+P[2*i]*k,cy+P[2*i+1]*k];
+ g.strokeStyle=g.fillStyle=color;g.lineWidth=lw;g.lineCap=g.lineJoin='round';
+ for(const[a,b]of POSE_BONES){g.beginPath();g.moveTo(...p(a));g.lineTo(...p(b));g.stroke()}
+ g.beginPath();g.arc(...p(0),lw*2.6,0,7);g.fill();
+}
+async function drawShareCard(withRory){
+ try{await Promise.all(['400','500','600'].map(w=>document.fonts.load(w+' 30px Geist')))}catch(e){}
+ const W=1080,X=54,IW=W-2*X,c=document.createElement('canvas');c.width=W;c.height=2600;const g=c.getContext('2d');
+ const BG='#10171b',CARD='#1a2328',TX='#fff',MU='#9fadb4',ME='#c8f267',RO='#7cc4ff',FAR='#ffb95c';
+ const T=(s,x,y,size,color=TX,weight=400,align='left')=>{g.fillStyle=color;g.font=`${weight} ${size}px Geist, system-ui, sans-serif`;g.textAlign=align;g.fillText(s,x,y)};
+ const box=(x,y,w,h,r,f)=>{g.fillStyle=f;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()};
+ g.fillStyle=BG;g.fillRect(0,0,W,c.height);
+ const rows=withRory?roryRows():[],cmp=rows.length>0,n1=x=>x.toFixed(1).replace('.',','),n2=x=>x.toFixed(2).replace('.',',');
+ // Cabecera
+ const club=$('club').options[$('club').selectedIndex]?.text.split(' (')[0]||'';
+ T(cmp?'Mi swing frente a Rory McIlroy':'Mi swing',X,104,50,TX,600);
+ T([club,lefty()?'Zurdo':'Diestro',view()==='face'?'De frente':view()==='dtl'?'Desde atrás':'Junto a la bola',new Date().toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'})].join(' · '),X,154,29,MU);
+ // Fotos: mismo recorte en las cuatro fases, centrado en el cuerpo
+ const gap=12,tw=(IW-3*gap)/4,th=430;let y=196;
+ const B=PH_KEYS.map(k=>{const q=POSE_PTS.map(i=>F[PH[k]][i]),xs=q.map(p=>p.x),ys=q.map(p=>p.y);return[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]});
+ const ch=Math.max(...B.map(b=>Math.max((b[3]-b[1])*1.22,(b[2]-b[0])*1.25*th/tw))),cw=ch*tw/th;
+ PH_KEYS.forEach((k,i)=>{
+  const x=X+i*(tw+gap),im=PH.frameImages&&PH.frameImages[k],b=B[i],s=tw/cw,ox=(b[0]+b[2])/2-cw/2,oy=(b[1]+b[3])/2-ch/2;
+  g.save();g.beginPath();g.roundRect(x,y,tw,th,18);g.clip();g.fillStyle=CARD;g.fillRect(x,y,tw,th);
+  if(im){const vw=v.videoWidth||im.width,q=im.width/vw,cx=im.width<cw*q?(im.width-cw*q)/2:Math.min(im.width-cw*q,Math.max(0,ox*q)),cy=im.height<ch*q?(im.height-ch*q)/2:Math.min(im.height-ch*q,Math.max(0,oy*q));g.drawImage(im,x-cx*s/q,y-cy*s/q,im.width*s/q,im.height*s/q);
+   if(k==='im'&&PH.trace){g.save();g.translate(x-cx*s/q,y-cy*s/q);g.scale(s,s);drawTrace(g,PH.trace,1e9,3.4/s,1,1);g.restore()}}
+  const sh=g.createLinearGradient(0,y+th-90,0,y+th);sh.addColorStop(0,'rgba(0,0,0,0)');sh.addColorStop(1,'rgba(0,0,0,.75)');g.fillStyle=sh;g.fillRect(x,y+th-90,tw,90);g.restore();
+  T(PH_NAMES[i],x+16,y+th-20,28,TX,600);
+ });
+ y+=th+gap;
+ // Siluetas superpuestas, igualadas por altura y con los tobillos del inicio en el mismo punto
+ if(cmp){
+  const a=F[PH.ad],fx=(a[27].x+a[28].x)/2,fy=(a[27].y+a[28].y)/2,h=Math.max(1,fy-a[0].y),hh=350,m=lefty()?-1:1;
+  const mine=PH_KEYS.map(k=>POSE_PTS.flatMap(i=>[(F[PH[k]][i].x-fx)/h*1000,(F[PH[k]][i].y-fy)/h*1000]));
+  const his=RORY.pose[view()].map(p=>p.map((n,i)=>i%2?n:n*m));
+  // una sola escala para las cuatro; cada pareja se centra por sus caderas
+  const cxOf=i=>(mine[i][14]+mine[i][16]+his[i][14]+his[i][16])/4;
+  let half=1,top=1;mine.forEach((p,i)=>[p,his[i]].forEach(q=>q.forEach((n,j)=>{if(j%2)top=Math.max(top,-n);else half=Math.max(half,Math.abs(n-cxOf(i)))})));
+  const k=Math.min((tw/2-20)/half,(hh-80)/top);
+  PH_KEYS.forEach((_,i)=>{
+   const x=X+i*(tw+gap);box(x,y,tw,hh,18,CARD);g.save();g.beginPath();g.roundRect(x,y,tw,hh,18);g.clip();
+   const cx=x+tw/2-cxOf(i)*k,cy=y+hh-46;drawPose(g,his[i],cx,cy,k,RO,7);drawPose(g,mine[i],cx,cy,k,ME,7);g.restore();
+  });
+  y+=hh+44;
+  g.fillStyle=ME;g.beginPath();g.arc(X+10,y-9,10,0,7);g.fill();T('Yo',X+32,y,28,TX,500);
+  g.fillStyle=RO;g.beginPath();g.arc(X+110,y-9,10,0,7);g.fill();T('Rory',X+132,y,28,TX,500);
+  T('Igualados por altura',W-X,y,26,MU,400,'right');y+=28;
+ }else y+=12;
+ // Tempo
+ const t=tempoOf(PH),sf=PH.slowF||1,up=(PH.top-PH.tk)/FPS/sf,dn=(PH.im-PH.top)/FPS/sf;
+ box(X,y,IW,196,22,CARD);
+ const big=(val,x,label,col)=>{T(label,x,y+52,28,MU);T(n1(val),x,y+142,92,col,600);const w=g.measureText(n1(val)).width;T(': 1',x+w+12,y+142,44,MU,500)};
+ big(t,X+36,cmp?'Mi tempo':'Tempo (subida : bajada)',ME);if(cmp)big(RORY[view()].tempo[0],X+346,'Tempo de Rory',RO);
+ const tx=W-X-36;T('Mi subida',tx-130,y+72,28,MU,400,'right');T(n2(up)+' s',tx,y+72,32,TX,600,'right');T('Mi bajada',tx-130,y+126,28,MU,400,'right');T(n2(dn)+' s',tx,y+126,32,TX,600,'right');
+ y+=196+20;
+ // Medidas
+ const list=cmp?rows.filter(r=>r.id!=='tempo'):M.filter(m=>m.ok&&m.id!=='tempo'),rh=62;
+ if(list.length){
+  const h=76+list.length*rh+12;box(X,y,IW,h,22,CARD);
+  const c1=X+36,c2=cmp?W-X-420:W-X-300,c3=W-X-236,c4=W-X-36;
+  T(cmp?'Yo':'Medida',c2,y+50,26,cmp?ME:MU,600,'right');if(cmp)T('Rory',c3,y+50,26,RO,600,'right');T(cmp?'Diferencia':'Referencia',c4,y+50,26,MU,500,'right');
+  list.forEach((r,i)=>{
+   const yy=y+76+i*rh;g.fillStyle='rgba(255,255,255,.09)';g.fillRect(c1,yy,IW-72,1.5);
+   if(cmp){T(r.name,c1,yy+42,30);T(r.you,c2,yy+42,31,TX,600,'right');T(r.rory,c3,yy+42,31,TX,400,'right');T(r.far?r.diff:'Parecido',c4,yy+42,r.far?31:28,r.say?FAR:MU,r.say?600:400,'right')}
+   else{T(CMP[r.id]?CMP[r.id][1]:r.l,c1,yy+42,30);T(fmtVal(r).replace(' torsos',''),c2,yy+42,31,r.st==='ok'?TX:FAR,600,'right');T(`${String(r.ok[0]).replace('.',',')} a ${String(r.ok[1]).replace('.',',')}${r.u==='TL'?'':unit(r)}`,c4,yy+42,28,MU,400,'right')}
+  });
+  y+=h+20;
  }
+ // Vuelo: solo si hay datos de un monitor
+ if(LM&&LM.flight&&LM.ballSpeed_mph!=null){
+  box(X,y,IW,130,22,CARD);
+  [['Distancia total',LM.flight.total_yd+' yd'],['Vuelo',LM.flight.carry_yd+' yd'],['Velocidad de bola',LM.ballSpeed_mph+' mph']].forEach(([l,val],i)=>{T(l,X+36+i*320,y+48,26,MU);T(val,X+36+i*320,y+96,40,TX,600)});y+=150;
+ }
+ const adv=cmp?roryAdvice(rows):[];
+ if(adv.length){y+=34;T('Lo que más nos separa',X,y,32,FAR,600);y+=46;g.font='400 30px Geist, system-ui, sans-serif';g.fillStyle=TX;for(const s of adv){g.fillStyle=TX;g.font='400 30px Geist, system-ui, sans-serif';y=wrapText(g,s,X,y,IW,40)}}
+ y+=26;g.fillStyle=MU;g.font='400 23px Geist, system-ui, sans-serif';g.textAlign='left';
+ y=wrapText(g,(cmp?roryNote():'Medido con una sola cámara: sirve para compararte contigo.')+' Cabeza, caderas y manos, en proporción al torso.',X,y,IW,32);
+ y+=26;T('GolfStrike AI',X,y,28,TX,600);T('tajallo.github.io/GolfStrikeAI',W-X,y,25,MU,400,'right');y+=44;
+ const o=document.createElement('canvas');o.width=W;o.height=Math.round(y);o.getContext('2d').drawImage(c,0,0);return o;
 }
-function closeShareShotCardModal() { $('share-card-modal').hidden = true; }
-
-function downloadShareCard() {
- const c = document.createElement('canvas'), g = c.getContext('2d'), im = PH && PH.frameImages && PH.frameImages.im;
- c.width = 1080; c.height = 1350; g.fillStyle = '#0c1113'; g.fillRect(0, 0, 1080, 1350);
- if (im) { const k = Math.max(1080 / im.width, 1000 / im.height), w = 1080 / k, h = 1000 / k; g.drawImage(im, (im.width - w) / 2, (im.height - h) / 2, w, h, 0, 0, 1080, 1000); }
- g.fillStyle = '#fff'; g.font = '600 150px Geist, sans-serif'; g.fillText(LM && LM.flight ? LM.flight.total_yd + ' yd' : tempoText(), 64, 1190);
- g.fillStyle = '#aab4b9'; g.font = '400 36px Geist, sans-serif';
- g.fillText(`${LM && LM.flight ? 'Distancia calculada con mi monitor · Tempo ' + tempoText() : 'Tempo: subida frente a bajada'}`, 64, 1060);
- g.fillText(`${$('club').options[$('club').selectedIndex].text.split(' (')[0]} · GolfStrike AI`, 64, 1280);
- const a = document.createElement('a'); a.download = 'mi-swing.png'; a.href = c.toDataURL('image/png'); a.click(); showToast('Imagen descargada');
+let CARD_FILE=null,cardRun=0;
+async function buildShareCard(){
+ const run=++cardRun;CARD_FILE=null;$('share-go').disabled=$('share-dl').disabled=true;
+ try{
+  if(!PH.frameImages||!PH.frameImages.fin)await capturePhaseFrames();
+  const c=await drawShareCard($('share-rory').checked),b=await new Promise(r=>c.toBlob(r,'image/jpeg',.92));if(run!==cardRun)return;
+  if(!b)throw Error('no hay memoria suficiente');
+  CARD_FILE=new File([b],`mi-swing-${new Date().toISOString().slice(0,10)}.jpg`,{type:'image/jpeg'});
+  const im=$('share-img');if(im.src)URL.revokeObjectURL(im.src);im.src=URL.createObjectURL(b);
+  $('share-go').disabled=$('share-dl').disabled=false;
+ }catch(e){console.error(e);showToast('No se ha podido crear la imagen: '+e.message)}
 }
-
-function shareToWhatsApp() {
- const l = ['🏌️‍♂️ ¡Mira mi swing con GolfStrike AI!', `⏱ Tempo: ${tempoText()}`];
- if (LM && LM.flight) l.push(`🚀 Distancia: ${LM.flight.total_yd} yd`);
- if (LM && LM.ballSpeed_mph != null) l.push(`⚡ Velocidad de bola: ${LM.ballSpeed_mph} mph`);
- if (LM && LM.smash != null) l.push(`💥 Smash Factor: ${LM.smash.toFixed(2)}`);
- l.push(`${lefty() ? 'Zurdo' : 'Diestro'} · ${$('club').options[$('club').selectedIndex]?.text || ''}`);
- const text = encodeURIComponent(l.join('\n'));
- window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank');
+function openShareShotCardModal(){
+ if(!SW.length||!PH)return showToast('Primero analiza un vídeo.');
+ v.pause();const has=!!RORY[view()];$('share-rory-l').hidden=!has;$('share-rory').checked=has;$('share-card-modal').hidden=false;buildShareCard();
+}
+function closeShareShotCardModal(){$('share-card-modal').hidden=true}
+function downloadShareCard(){if(CARD_FILE){downloadBlob(CARD_FILE,CARD_FILE.name);showToast('Imagen descargada')}}
+async function shareCard(){
+ if(!CARD_FILE)return;
+ if(!(navigator.canShare&&navigator.canShare({files:[CARD_FILE]}))){downloadShareCard();showToast('Imagen descargada: adjúntala en WhatsApp');return}
+ try{await navigator.share({files:[CARD_FILE]})}catch(e){if(e.name!=='AbortError')downloadShareCard()}
 }
 
 // Hook session init
