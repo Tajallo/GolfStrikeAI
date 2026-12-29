@@ -125,7 +125,6 @@ El script contiene una copia en Python de `tempoPoints()`. Si cambias una, cambi
 
 ## 9. Problemas conocidos
 
-- A 29 de diciembre de 2026 la dirección de GitHub Pages da error 404 y el repositorio no es accesible públicamente. Falta publicarla.
 - Dos vídeos de abril (terminados en `063935000` y `063947000`) dan un tempo de 7,3 y 7,5. En uno, el palo está lejos de la bola poco antes de empezar: puede que se cuente un movimiento previo.
 - Los iPhone probados graban unos 178 fps de media en modo 240: faltan fotogramas. La app usa los tiempos reales, pero baja la precisión.
 - El análisis tarda: unos 3 minutos para un vídeo de 48 s.
